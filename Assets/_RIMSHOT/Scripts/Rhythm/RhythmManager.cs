@@ -30,7 +30,12 @@ namespace Rimshot
         [SerializeField] private DrumPad[] pads;
 
         public event Action<RhythmJudgment> Judged;
-        public float Bpm => Mathf.Max(1f, bpm);
+        private float? songBpm;
+        private double songStart;
+        private double songEnd;
+        private bool songWindowOpen;
+        public float Bpm => Mathf.Max(1f, songBpm ?? bpm);
+        public bool BeatGuideRunning => !songBpm.HasValue || songWindowOpen;
         public double BeatInterval => 60d / Bpm;
         public double BeatZeroDspTime { get; private set; }
 
@@ -64,6 +69,25 @@ namespace Rimshot
         // 이후 음악을 PlayScheduled로 시작할 때 첫 기준 박자의 DSP 시각을 전달할 수 있다.
         public void SetBeatOrigin(double firstBeatDspTime) => BeatZeroDspTime = firstBeatDspTime;
 
+        public void SetSongClock(float tempo, double firstBeatDspTime)
+        {
+            songBpm = tempo;
+            SetBeatOrigin(firstBeatDspTime);
+        }
+
+        public void SetSongJudgmentWindow(bool open, double start, double end)
+        {
+            songWindowOpen = open;
+            songStart = start;
+            songEnd = end;
+        }
+
+        public void ClearSongClock()
+        {
+            songBpm = null;
+            SetBeatOrigin(AudioSettings.dspTime);
+        }
+
         public double GetBeatPosition(double dspTime) => (dspTime - BeatZeroDspTime) / BeatInterval;
 
         public RhythmJudgment Evaluate(DrumHit hit)
@@ -85,7 +109,8 @@ namespace Rimshot
 
         private void OnDrumHit(DrumHit hit)
         {
-            if (JudgmentsEnabled)
+            if (JudgmentsEnabled && (!songBpm.HasValue ||
+                (songWindowOpen && hit.DspTime >= songStart && hit.DspTime < songEnd)))
                 Judged?.Invoke(Evaluate(hit));
         }
     }

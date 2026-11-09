@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Rimshot
 {
-    public enum BattlePhase { Ready, FreePlay, Prepare, Qte, Recovery, Victory, Defeat }
+    public enum BattlePhase { Ready, FreePlay, Prepare, Qte, Recovery, Victory, Defeat, SongEnded }
     public enum BossState { Idle, Prepare, Attack, Stunned, Defeated }
 
     public sealed class BossBattle : MonoBehaviour
@@ -21,6 +21,8 @@ namespace Rimshot
         private bool appPaused;
         private bool focused;
         private bool skipResumeFrame;
+        private bool songMode;
+        private bool songInputBlocked;
 
         public event Action Changed;
         public event Action Restarted;
@@ -32,8 +34,8 @@ namespace Rimshot
         public int BossMaxHp => bossMaxHp;
         public int PlayerMaxHp => playerMaxHp;
         public float RemainingSeconds { get; private set; }
-        public bool IsFinished => Phase == BattlePhase.Victory || Phase == BattlePhase.Defeat;
-        public bool CanAcceptInput => focused && !appPaused && Time.timeScale > 0f;
+        public bool IsFinished => Phase == BattlePhase.Victory || Phase == BattlePhase.Defeat || Phase == BattlePhase.SongEnded;
+        public bool CanAcceptInput => focused && !appPaused && !songInputBlocked && Time.timeScale > 0f;
 
         private void Awake()
         {
@@ -43,7 +45,7 @@ namespace Rimshot
 
         private void Update()
         {
-            if (!CanAcceptInput)
+            if (songMode || !CanAcceptInput)
                 return;
             if (skipResumeFrame)
             {
@@ -79,6 +81,39 @@ namespace Rimshot
                     ResolveChallenge(false);
                     break;
             }
+        }
+
+        public void SetSongMode(bool enabled) => songMode = enabled;
+        public void SetSongInputBlocked(bool blocked) => songInputBlocked = blocked;
+
+        public void BeginSong()
+        {
+            if (songMode && Phase == BattlePhase.Ready)
+                Enter(BattlePhase.FreePlay, BossState.Idle, 0f);
+        }
+
+        public void PrepareSongAttack()
+        {
+            if (songMode && Phase == BattlePhase.FreePlay)
+                Enter(BattlePhase.Prepare, BossState.Prepare, 0f);
+        }
+
+        public void StartSongChallenge()
+        {
+            if (songMode && (Phase == BattlePhase.Prepare || Phase == BattlePhase.FreePlay))
+                Enter(BattlePhase.Qte, BossState.Prepare, challengeSeconds);
+        }
+
+        public void AdvanceSong(float elapsed)
+        {
+            if (songMode && (Phase == BattlePhase.Qte || Phase == BattlePhase.Recovery))
+                Advance(elapsed);
+        }
+
+        public void EndSong()
+        {
+            if (songMode && !IsFinished)
+                Enter(BattlePhase.SongEnded, BossState.Idle, 0f);
         }
 
         public bool ResolveChallenge(bool success)

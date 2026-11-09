@@ -85,6 +85,7 @@ namespace Rimshot
                     BattlePhase.Qte => "COUNTER PATTERN",
                     BattlePhase.Victory => "VICTORY",
                     BattlePhase.Defeat => "DEFEAT",
+                    BattlePhase.SongEnded => "SONG COMPLETE",
                     _ => battle.Boss == BossState.Stunned ? "COUNTER!" : "HIT TAKEN"
                 };
                 status.color = battle.Phase == BattlePhase.Victory ? new Color(0.34f, 1f, 0.79f) : color;

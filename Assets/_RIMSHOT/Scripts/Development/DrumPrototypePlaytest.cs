@@ -15,6 +15,7 @@ namespace Rimshot
         private readonly List<InputAction> drumActions = new();
         private readonly List<InputActionReference> simulatorReferences = new();
         private BossBattle battle;
+        private MusicManager music;
         private XROrigin origin;
         private TrackedPose head;
         private GameObject simulator;
@@ -39,6 +40,7 @@ namespace Rimshot
             foreach (var obj in scene.GetRootGameObjects())
             {
                 playtest.battle ??= obj.GetComponentInChildren<BossBattle>();
+                playtest.music ??= obj.GetComponentInChildren<MusicManager>();
                 playtest.origin ??= obj.GetComponentInChildren<XROrigin>();
                 foreach (var pad in obj.GetComponentsInChildren<DrumPad>())
                     playtest.BindPad(pad);
@@ -74,6 +76,8 @@ namespace Rimshot
 
         private void Update()
         {
+            if (Keyboard.current?.pKey.wasPressedThisFrame == true)
+                music?.TogglePause();
             if (Keyboard.current?.f8Key.wasPressedThisFrame != true || head == null || origin.CameraFloorOffsetObject == null)
                 return;
             if (simulator != null)

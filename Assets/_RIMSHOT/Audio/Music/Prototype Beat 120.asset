@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: Prototype Beat 120
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: PROTOTYPE BEAT
+  clip: {fileID: 8300000, guid: aff8a4e7e03afce4cb6b07ed28c04dec, type: 3}
+  bpm: 120
+  firstBeatOffset: 0.25
+  timeline:
+  - type: 0
+    unit: 1
+    position: 16
+  - type: 1
+    unit: 1
+    position: 18
+  - type: 0
+    unit: 1
+    position: 40
+  - type: 1
+    unit: 1
+    position: 42
+  - type: 0
+    unit: 1
+    position: 64
+  - type: 1
+    unit: 1
+    position: 66
+  - type: 0
+    unit: 1
+    position: 88
+  - type: 1
+    unit: 1
+    position: 90
+  - type: 2
+    unit: 1
+    position: 128
+  - type: 0
+    unit: 1
+    position: 130
+  - type: 1
+    unit: 1
+    position: 132
+  - type: 3
+    unit: 1
+    position: 140
+  - type: 4
+    unit: 0
+    position: 72.25

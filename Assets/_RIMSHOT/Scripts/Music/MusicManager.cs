@@ -1,0 +1,262 @@
+using System;
+using System.Linq;
+using UnityEngine;
+
+namespace Rimshot
+{
+    public enum MusicState { Idle, Scheduled, Playing, Paused, Ended }
+    public enum SongEndReason { Completed, Victory, Defeat }
+
+    [DefaultExecutionOrder(-70)]
+    [RequireComponent(typeof(AudioSource))]
+    public sealed class MusicManager : MonoBehaviour
+    {
+        [SerializeField] private SongData song;
+        [SerializeField] private RhythmManager rhythm;
+        [SerializeField] private FlowManager flow;
+        [SerializeField] private BossBattle battle;
+        [SerializeField, Min(0.1f)] private float startLeadSeconds = 1f;
+        [SerializeField, Min(0.1f)] private float resumeLeadSeconds = 0.15f;
+
+        private AudioSource audioSource;
+        private (SongEventType type, double seconds)[] timeline = Array.Empty<(SongEventType, double)>();
+        private int nextEvent;
+        private double position;
+        private double scheduledDspTime;
+        private double scheduledPosition;
+        private bool hasStarted;
+        private bool pausedByPlayer;
+        private bool pausedByApp;
+        private bool focused;
+        private bool initialized;
+        private bool connected;
+
+        public SongData Song => song;
+        public MusicState State { get; private set; }
+        public double Position => position;
+        public double Duration { get; private set; }
+        public double Remaining => Math.Max(0d, Duration - position);
+        public bool FeverCueActive { get; private set; }
+        public SongEndReason? EndReason { get; private set; }
+        public event Action<SongEventType> EventFired;
+        public event Action<SongEndReason> Ended;
+
+        private bool IsPaused => pausedByPlayer || pausedByApp || !focused || Time.timeScale <= 0f;
+
+        private void Awake() => audioSource = GetComponent<AudioSource>();
+
+        private void OnEnable()
+        {
+            if (initialized)
+                Connect();
+        }
+
+        private void Start()
+        {
+            initialized = true;
+            Connect();
+        }
+
+        private void Connect()
+        {
+            if (battle == null || song == null || song.Clip == null || rhythm == null || flow == null)
+                return;
+            focused = Application.isFocused;
+            connected = true;
+            battle.SetSongMode(true);
+            battle.Restarted += RestartSong;
+            battle.Restart();
+        }
+
+        private void OnDisable()
+        {
+            if (!connected)
+                return;
+            connected = false;
+            audioSource.Stop();
+            battle.Restarted -= RestartSong;
+            battle.SetSongMode(false);
+            battle.SetSongInputBlocked(false);
+            rhythm.ClearSongClock();
+            flow.SetTransportPaused(false);
+            State = MusicState.Idle;
+        }
+
+        public void TogglePause() => SetPaused(!pausedByPlayer);
+
+        public void SetPaused(bool paused)
+        {
+            if (State == MusicState.Idle || State == MusicState.Ended)
+                return;
+            pausedByPlayer = paused;
+            UpdatePause(AudioSettings.dspTime);
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            pausedByApp = paused;
+            UpdatePause(AudioSettings.dspTime);
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            focused = hasFocus;
+            UpdatePause(AudioSettings.dspTime);
+        }
+
+        private void Update()
+        {
+            var now = AudioSettings.dspTime;
+            UpdatePause(now);
+            Tick(now);
+        }
+
+        private void RestartSong()
+        {
+            audioSource.Stop();
+            audioSource.clip = song.Clip;
+            audioSource.loop = false;
+            audioSource.pitch = 1f;
+            var clipDuration = (double)song.Clip.samples / song.Clip.frequency;
+            timeline = song.Timeline.Select(e => (type: e.Type, seconds: e.Seconds(song.Bpm, song.FirstBeatOffset)))
+                .Where(e => e.seconds >= 0d && e.seconds <= clipDuration)
+                .OrderBy(e => e.seconds)
+                .ToArray();
+            Duration = timeline.Where(e => e.type == SongEventType.SongEnd)
+                .Select(e => e.seconds).DefaultIfEmpty(clipDuration).Min();
+            nextEvent = 0;
+            position = 0d;
+            hasStarted = false;
+            pausedByPlayer = false;
+            FeverCueActive = false;
+            EndReason = null;
+            if (IsPaused)
+            {
+                State = MusicState.Paused;
+                SetTransportGate(false);
+            }
+            else
+                Schedule(AudioSettings.dspTime, startLeadSeconds);
+        }
+
+        private void Schedule(double now, float lead)
+        {
+            var sample = Math.Clamp((int)Math.Round(position * song.Clip.frequency), 0, song.Clip.samples - 1);
+            scheduledPosition = (double)sample / song.Clip.frequency;
+            scheduledDspTime = now + lead;
+            audioSource.timeSamples = sample;
+            audioSource.PlayScheduled(scheduledDspTime);
+            if (Duration > scheduledPosition)
+                audioSource.SetScheduledEndTime(scheduledDspTime + Duration - scheduledPosition);
+            rhythm.SetSongClock(song.Bpm, scheduledDspTime - scheduledPosition + song.FirstBeatOffset);
+            State = MusicState.Scheduled;
+            SetTransportGate(false);
+        }
+
+        private void UpdatePause(double now)
+        {
+            if ((State == MusicState.Scheduled || State == MusicState.Playing) && IsPaused)
+            {
+                // 정지 시점까지 처리하고 복귀 시 같은 샘플에서 다시 예약한다.
+                Tick(now);
+                if (State == MusicState.Ended)
+                    return;
+                audioSource.Stop();
+                State = MusicState.Paused;
+                SetTransportGate(false);
+            }
+            else if (State == MusicState.Paused && !IsPaused)
+                Schedule(now, hasStarted ? resumeLeadSeconds : startLeadSeconds);
+        }
+
+        private void Tick(double now)
+        {
+            if (State == MusicState.Scheduled && now >= scheduledDspTime)
+            {
+                State = MusicState.Playing;
+                if (!hasStarted)
+                {
+                    hasStarted = true;
+                    battle.BeginSong();
+                }
+                SetTransportGate(true);
+            }
+            if (State != MusicState.Playing || FinishIfBattleEnded())
+                return;
+
+            var target = Math.Min(Duration, Math.Max(position, scheduledPosition + now - scheduledDspTime));
+            while (nextEvent < timeline.Length && timeline[nextEvent].seconds <= target && State == MusicState.Playing)
+            {
+                var cue = timeline[nextEvent++];
+                AdvanceBattle(cue.seconds);
+                if (State != MusicState.Playing || FinishIfBattleEnded())
+                    return;
+                Dispatch(cue.type);
+            }
+            if (State != MusicState.Playing || FinishIfBattleEnded())
+                return;
+            AdvanceBattle(target);
+            if (State == MusicState.Playing && !FinishIfBattleEnded() && position >= Duration)
+                Dispatch(SongEventType.SongEnd);
+        }
+
+        private void AdvanceBattle(double target)
+        {
+            var elapsed = Math.Max(0d, target - position);
+            position = Math.Max(position, target);
+            battle.AdvanceSong((float)elapsed);
+        }
+
+        private void Dispatch(SongEventType type)
+        {
+            switch (type)
+            {
+                case SongEventType.BossAttack:
+                    battle.PrepareSongAttack();
+                    break;
+                case SongEventType.Qte:
+                    battle.StartSongChallenge();
+                    break;
+                case SongEventType.FeverStart:
+                    FeverCueActive = true;
+                    break;
+                case SongEventType.FeverEnd:
+                    FeverCueActive = false;
+                    break;
+                case SongEventType.SongEnd:
+                    Finish(SongEndReason.Completed);
+                    EventFired?.Invoke(type);
+                    return;
+            }
+            EventFired?.Invoke(type);
+        }
+
+        private bool FinishIfBattleEnded()
+        {
+            if (battle.Phase != BattlePhase.Victory && battle.Phase != BattlePhase.Defeat)
+                return false;
+            Finish(battle.Phase == BattlePhase.Victory ? SongEndReason.Victory : SongEndReason.Defeat);
+            return true;
+        }
+
+        private void Finish(SongEndReason reason)
+        {
+            audioSource.Stop();
+            State = MusicState.Ended;
+            EndReason = reason;
+            FeverCueActive = false;
+            SetTransportGate(false);
+            if (reason == SongEndReason.Completed)
+                battle.EndSong();
+            Ended?.Invoke(reason);
+        }
+
+        private void SetTransportGate(bool playing)
+        {
+            rhythm.SetSongJudgmentWindow(playing, scheduledDspTime,
+                scheduledDspTime + Duration - scheduledPosition);
+            flow.SetTransportPaused(!playing);
+            battle.SetSongInputBlocked(!playing && State != MusicState.Ended);
+        }
+    }
+}

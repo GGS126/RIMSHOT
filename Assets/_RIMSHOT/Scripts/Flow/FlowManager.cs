@@ -22,6 +22,7 @@ namespace Rimshot
         private bool appPaused;
         private bool hasFocus;
         private bool rhythmActive = true;
+        private bool transportPaused;
 
         public event Action<float> ValueChanged;
         public event Action<bool> DecayChanged;
@@ -29,7 +30,7 @@ namespace Rimshot
         public float Normalized => Mathf.InverseLerp(minimum, maximum, Current);
         public bool IsDecaying { get; private set; }
 
-        private bool IsSuspended => !rhythmActive || appPaused || !hasFocus || Time.timeScale <= 0f;
+        private bool IsSuspended => transportPaused || !rhythmActive || appPaused || !hasFocus || Time.timeScale <= 0f;
 
         private void Awake() => current = Mathf.Clamp(startingFlow, minimum, maximum);
 
@@ -61,6 +62,14 @@ namespace Rimshot
             rhythmActive = active;
             if (active)
                 idleSeconds = 0d;
+            SuspendClock();
+        }
+
+        public void SetTransportPaused(bool paused)
+        {
+            if (transportPaused == paused)
+                return;
+            transportPaused = paused;
             SuspendClock();
         }
 

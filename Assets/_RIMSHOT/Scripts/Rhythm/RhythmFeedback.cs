@@ -53,7 +53,7 @@ namespace Rimshot
                 var beat = rhythm.GetBeatPosition(AudioSettings.dspTime);
                 var phase = (float)(beat - Math.Floor(beat));
                 var color = beatPulse.color;
-                color.a = Mathf.Lerp(1f, 0.18f, Mathf.Clamp01(phase / 0.32f));
+                color.a = rhythm.BeatGuideRunning ? Mathf.Lerp(1f, 0.18f, Mathf.Clamp01(phase / 0.32f)) : 0.18f;
                 beatPulse.color = color;
             }
         }
