@@ -21,6 +21,8 @@ STEP 1~5를 통합한 Quest 2 APK의 빌드와 기기 설치·실행을 확인�
 
 **기술 스택** · Unity / C# / URP / OpenXR / XR Interaction Toolkit / Android ARM64
 
+Quest 2 없이 테스트하려면 [PC 테스트 가이드](docs/PC-테스트-가이드.md)에서 Unity Play Mode와 키보드·마우스 조작법을 확인하세요.
+
 ## 프로젝트 문서
 
 - [게임 기획서](docs/게임-기획서.md)
