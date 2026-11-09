@@ -5,6 +5,7 @@ namespace Rimshot
     [RequireComponent(typeof(AudioSource))]
     public sealed class DrumPad : MonoBehaviour
     {
+        [SerializeField] private DrumType instrument;
         [SerializeField] private Renderer surfaceRenderer;
         [SerializeField] private AudioClip strikeSound;
         [SerializeField] private Color baseColor = Color.gray;
@@ -16,9 +17,12 @@ namespace Rimshot
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private MaterialPropertyBlock properties;
         private AudioSource audioSource;
+        private readonly System.Collections.Generic.Dictionary<DrumStick, float> lastStickHits = new();
+        private float lastButtonHit = float.NegativeInfinity;
         private float lastHit = float.NegativeInfinity;
         private bool flashing;
 
+        public DrumType Instrument => instrument;
         public event System.Action<DrumHit> Hit;
 
         private void Awake()
@@ -33,6 +37,8 @@ namespace Rimshot
             float minimumNormalSpeed, float minimumDirection, out float fraction)
         {
             fraction = 0;
+            if (instrument == DrumType.Kick)
+                return false;
             var normal = transform.up;
             var normalSpeed = -Vector3.Dot(velocity, normal);
             if (normalSpeed < minimumNormalSpeed || normalSpeed < velocity.magnitude * minimumDirection)
@@ -51,8 +57,19 @@ namespace Rimshot
         public bool TryPlayHit(float speed, DrumStick stick, double hitDspTime)
         {
             var now = Time.unscaledTime;
-            if (now - lastHit < cooldown)
-                return false;
+            // 같은 스틱의 재타격만 제한해 반대 손의 동시 타격을 허용한다.
+            if (stick != null)
+            {
+                if (lastStickHits.TryGetValue(stick, out var previous) && now - previous < cooldown)
+                    return false;
+                lastStickHits[stick] = now;
+            }
+            else
+            {
+                if (now - lastButtonHit < cooldown)
+                    return false;
+                lastButtonHit = now;
+            }
 
             lastHit = now;
             flashing = true;

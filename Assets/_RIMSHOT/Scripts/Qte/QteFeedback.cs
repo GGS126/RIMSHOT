@@ -70,10 +70,14 @@ namespace Rimshot
             patternLabel.Clear();
             for (var i = 0; i < sequence.Pattern.Count; i++)
             {
-                if (i > 0) patternLabel.Append("   ");
-                patternLabel.Append(i < sequence.Progress ? "<color=#71F2BE>" :
-                    i == sequence.Progress ? "<color=#FFD36B>" : "<color=#DEE9F6>");
-                patternLabel.Append(sequence.Pattern[i]);
+                if (i > 0) patternLabel.Append(" > ");
+                var type = sequence.Pattern[i];
+                var current = i == sequence.Progress;
+                var tint = i < sequence.Progress ? "8592A3" : ColorUtility.ToHtmlStringRGB(DrumPresentation.ColorFor(type));
+                patternLabel.Append("<color=#").Append(tint).Append('>');
+                if (current) patternLabel.Append("<b>[");
+                patternLabel.Append(DrumPresentation.Label(type));
+                if (current) patternLabel.Append("]</b>");
                 patternLabel.Append("</color>");
             }
             patternText.text = patternLabel.ToString();

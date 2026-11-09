@@ -49,11 +49,14 @@ namespace Rimshot
 
         private void BindPad(DrumPad pad)
         {
-            var key = pad.name.Split(' ')[0] switch
+            var key = pad.Instrument switch
             {
-                "L" => "l",
-                "C" => "c",
-                "R" => "r",
+                DrumType.HiHat => "a",
+                DrumType.Snare => "s",
+                DrumType.Tom1 => "d",
+                DrumType.Tom2 => "f",
+                DrumType.Crash => "g",
+                DrumType.Kick => "space",
                 _ => null
             };
             if (key == null)
@@ -113,9 +116,9 @@ namespace Rimshot
             device.mouseDeltaAction = Reference(controls.AddAction("Mouse", InputActionType.Value, "<Mouse>/delta", expectedControlLayout: "Vector2"));
             device.negateModeAction = Reference(controls.AddAction("Translate mouse", InputActionType.Button, "<Keyboard>/leftShift"));
             device.resetAction = Reference(controls.AddAction("Reset device", InputActionType.Button, "<Keyboard>/backspace"));
-            device.keyboardXTranslateAction = BindAxis(controls, "Horizontal", "a", "d");
+            device.keyboardXTranslateAction = BindAxis(controls, "Horizontal", "leftArrow", "rightArrow");
             device.keyboardYTranslateAction = BindAxis(controls, "Vertical", "z", "x");
-            device.keyboardZTranslateAction = BindAxis(controls, "Depth", "s", "w");
+            device.keyboardZTranslateAction = BindAxis(controls, "Depth", "downArrow", "upArrow");
             simulator.SetActive(true);
             simulatorActions.Enable();
         }

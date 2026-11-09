@@ -4,30 +4,27 @@ using UnityEngine;
 
 namespace Rimshot
 {
-    public enum DrumLane { L, C, R }
-
     public sealed class QteSequence : MonoBehaviour
     {
         [SerializeField] private BossBattle battle;
         [SerializeField] private RhythmManager rhythm;
         [SerializeField] private FlowManager flow;
-        [SerializeField] private DrumPad left;
-        [SerializeField] private DrumPad center;
-        [SerializeField] private DrumPad right;
+        [SerializeField] private DrumPad[] instruments;
         [SerializeField, Min(0f)] private float successFlow = 10f;
         [SerializeField, Min(0f)] private float failureFlow = 10f;
 
-        private static readonly DrumLane[][] Patterns =
+        private static readonly DrumType[][] Patterns =
         {
-            new[] { DrumLane.L, DrumLane.C, DrumLane.R },
-            new[] { DrumLane.C, DrumLane.C, DrumLane.L },
-            new[] { DrumLane.R, DrumLane.L, DrumLane.C, DrumLane.R }
+            new[] { DrumType.Snare, DrumType.Tom1, DrumType.Tom2 },
+            new[] { DrumType.HiHat, DrumType.Snare, DrumType.Crash },
+            new[] { DrumType.Tom1, DrumType.Tom2, DrumType.Snare, DrumType.Crash },
+            new[] { DrumType.Kick, DrumType.Snare, DrumType.Crash }
         };
 
         private int nextPattern;
-        private DrumLane[] pattern;
+        private DrumType[] pattern;
         public int Progress { get; private set; }
-        public IReadOnlyList<DrumLane> Pattern => pattern ?? Array.Empty<DrumLane>();
+        public IReadOnlyList<DrumType> Pattern => pattern ?? Array.Empty<DrumType>();
         public bool IsActive => pattern != null;
         public float RemainingSeconds => IsActive ? battle.RemainingSeconds : 0f;
 
@@ -39,9 +36,9 @@ namespace Rimshot
             if (battle == null)
                 return;
 
-            if (left != null) left.Hit += OnHit;
-            if (center != null) center.Hit += OnHit;
-            if (right != null) right.Hit += OnHit;
+            if (instruments != null)
+                foreach (var pad in instruments)
+                    if (pad != null) pad.Hit += OnHit;
             battle.Changed += OnPhaseChanged;
             battle.Restarted += OnRestart;
             battle.ChallengeResolved += OnResolved;
@@ -53,9 +50,9 @@ namespace Rimshot
             if (battle == null)
                 return;
 
-            if (left != null) left.Hit -= OnHit;
-            if (center != null) center.Hit -= OnHit;
-            if (right != null) right.Hit -= OnHit;
+            if (instruments != null)
+                foreach (var pad in instruments)
+                    if (pad != null) pad.Hit -= OnHit;
             battle.Changed -= OnPhaseChanged;
             battle.Restarted -= OnRestart;
             battle.ChallengeResolved -= OnResolved;
@@ -92,13 +89,7 @@ namespace Rimshot
             if (!IsActive || !battle.CanAcceptInput)
                 return;
 
-            var expectedPad = pattern[Progress] switch
-            {
-                DrumLane.L => left,
-                DrumLane.C => center,
-                _ => right
-            };
-            if (hit.Pad != expectedPad)
+            if (hit.Instrument != pattern[Progress])
             {
                 battle.ResolveChallenge(false);
                 return;
