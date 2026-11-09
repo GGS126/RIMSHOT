@@ -61,7 +61,7 @@ namespace Rimshot
                     ambience.Play();
                 }
 
-                ambience.volume = Mathf.MoveTowards(ambience.volume, volume * Mathf.Lerp(0.12f, 0.28f, hype.Energy),
+                ambience.volume = Mathf.MoveTowards(ambience.volume, volume * PlayerSettings.Get(PlayerSettings.Option.Crowd) * Mathf.Lerp(0.12f, 0.28f, hype.Energy),
                     0.35f * Time.unscaledDeltaTime);
                 var beat = Mathf.FloorToInt((float)((music.Position - music.Song.FirstBeatOffset) / music.BeatLength));
                 if (beat != lastBeat && beat >= 0 && beat % 4 == 0 && hype.Energy >= 0.55f)
@@ -103,7 +103,7 @@ namespace Rimshot
                 return;
             reaction.Stop();
             reaction.clip = clip;
-            reaction.volume = volume * gain;
+            reaction.volume = volume * gain * PlayerSettings.Get(PlayerSettings.Option.Crowd);
             reaction.Play();
             priority = rank;
         }

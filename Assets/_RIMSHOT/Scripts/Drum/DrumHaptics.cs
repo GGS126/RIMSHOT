@@ -49,6 +49,8 @@ namespace Rimshot
         {
             if (!Application.isFocused || action == null || !action.enabled || action.controls.Count == 0)
                 return false;
+            strength *= PlayerSettings.Get(PlayerSettings.Option.Haptics);
+            if (strength <= 0f) return false;
             OpenXRInput.SendHapticImpulse(action, strength, duration);
             return true;
         }

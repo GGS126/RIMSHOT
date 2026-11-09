@@ -36,7 +36,7 @@ namespace Rimshot
         {
             var clip = active ? feverStart : feverEnd;
             if (clip != null)
-                source.PlayOneShot(clip, effectVolume);
+                source.PlayOneShot(clip, effectVolume * PlayerSettings.Get(PlayerSettings.Option.Sfx));
         }
 
         private void OnPhase()
@@ -55,7 +55,7 @@ namespace Rimshot
                 _ => null
             };
             if (clip != null)
-                source.PlayOneShot(clip, effectVolume);
+                source.PlayOneShot(clip, effectVolume * PlayerSettings.Get(PlayerSettings.Option.Sfx));
         }
     }
 }

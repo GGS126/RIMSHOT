@@ -85,14 +85,15 @@ namespace Rimshot
             var resultWeight = !terminal && !anticipation
                 ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(1f - (float)(music.Position - resultPosition) / 0.9f))
                 : 0f;
+            var effects = intensity * PlayerSettings.Get(PlayerSettings.Option.Stage);
             var tint = Color.Lerp(baseTint, success ? Counter : Failure, resultWeight);
             var brightness = terminal ? 0.90f : Mathf.Lerp(0.82f, 0.98f, pulse);
-            properties.SetColor(StageTint, Color.Lerp(Idle, tint * brightness, intensity));
+            properties.SetColor(StageTint, Color.Lerp(Idle, tint * brightness, effects));
             stageTrim.SetPropertyBlock(properties);
 
             properties.Clear();
             properties.SetFloat(SongBeat, beat);
-            properties.SetFloat(Motion, Mathf.Lerp(0.06f, motion, intensity));
+            properties.SetFloat(Motion, Mathf.Lerp(0.06f, motion, effects));
             audience.SetPropertyBlock(properties);
             properties.Clear();
         }

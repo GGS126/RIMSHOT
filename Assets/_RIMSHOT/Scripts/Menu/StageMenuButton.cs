@@ -54,6 +54,8 @@ namespace Rimshot
             }
         }
 
+        [SerializeField] private AudioSource clickAudio;
+        private readonly System.Collections.Generic.List<UnityEngine.UI.Button> buttons = new();
         private RectTransform target;
         private ControllerInput left;
         private ControllerInput right;
@@ -62,6 +64,7 @@ namespace Rimshot
         private void OnEnable()
         {
             target = (RectTransform)button.transform;
+            Register(button);
             left = new ControllerInput("LeftHand");
             right = new ControllerInput("RightHand");
             button.onClick.AddListener(Navigate);
@@ -91,55 +94,87 @@ namespace Rimshot
             if (menuHead != null && !menuHead.IsTracked)
                 menuHead.transform.SetPositionAndRotation(transform.position + Vector3.up * editorEyeHeight, transform.rotation);
 #endif
-            if (loading || !button.gameObject.activeInHierarchy || (battle != null && !battle.CanAcceptInput))
+            if (loading)
             {
                 if (pointer != null) pointer.enabled = false;
                 return;
             }
 
-            var rightHit = TryHand(rightHand, right, out var rightRay, out var rightDistance);
-            var leftHit = TryHand(leftHand, left, out var leftRay, out var leftDistance);
-            var hover = rightHit || leftHit;
-            var select = (rightHit && right.Trigger.WasPressedThisFrame()) || (leftHit && left.Trigger.WasPressedThisFrame());
+            var rightButton = FindHandButton(rightHand, right, out var rightRay, out var rightDistance);
+            var leftButton = FindHandButton(leftHand, left, out var leftRay, out var leftDistance);
+            var hover = rightButton != null ? rightButton : leftButton;
+            var selected = rightButton != null && right.Trigger.WasPressedThisFrame() ? rightButton :
+                leftButton != null && left.Trigger.WasPressedThisFrame() ? leftButton : null;
+            var hasButtons = buttons.Exists(candidate => candidate.gameObject.activeInHierarchy && candidate.interactable);
             if (pointer != null)
             {
-                var useRight = rightHit || (!leftHit && rightHand != null && rightHand.IsTracked);
-                pointer.enabled = useRight || (leftHand != null && leftHand.IsTracked);
+                var useRight = rightButton != null || (leftButton == null && rightHand != null && rightHand.IsTracked);
+                pointer.enabled = hasButtons && (useRight || (leftHand != null && leftHand.IsTracked));
                 if (pointer.enabled)
                 {
                     var ray = useRight ? rightRay : leftRay;
                     var distance = useRight ? rightDistance : leftDistance;
                     pointer.SetPosition(0, ray.origin);
                     pointer.SetPosition(1, ray.GetPoint(distance));
-                    pointer.startColor = pointer.endColor = hover ? hoverColor : idleColor;
+                    pointer.startColor = pointer.endColor = hover != null ? hoverColor : idleColor;
                 }
             }
 
 #if UNITY_EDITOR || UNITY_STANDALONE
             var mouse = Mouse.current;
-            if (mouse != null && HitsButton(view.ScreenPointToRay(mouse.position.ReadValue()), out _))
+            if (mouse != null)
             {
-                hover = true;
-                select |= mouse.leftButton.wasPressedThisFrame;
+                var mouseButton = FindButton(view.ScreenPointToRay(mouse.position.ReadValue()), out _);
+                if (mouseButton != null)
+                {
+                    hover = mouseButton;
+                    if (mouse.leftButton.wasPressedThisFrame) selected = mouseButton;
+                }
             }
 #endif
-            button.targetGraphic.color = hover ? hoverColor : idleColor;
-            if (select) button.onClick.Invoke();
+            foreach (var candidate in buttons)
+                candidate.targetGraphic.color = candidate == hover ? hoverColor : idleColor;
+            if (selected != null)
+            {
+                if (clickAudio != null) clickAudio.PlayOneShot(clickAudio.clip, 0.45f * PlayerSettings.Get(PlayerSettings.Option.Sfx));
+                selected.onClick.Invoke();
+            }
         }
 
-        private bool TryHand(TrackedPose pose, ControllerInput input, out Ray ray, out float distance)
+        public void Register(UnityEngine.UI.Button candidate)
+        {
+            if (!buttons.Contains(candidate)) buttons.Add(candidate);
+        }
+
+        private UnityEngine.UI.Button FindHandButton(TrackedPose pose, ControllerInput input, out Ray ray, out float distance)
         {
             ray = default;
             distance = 0f;
             if (pose == null || !pose.IsTracked)
-                return false;
+                return null;
             ray = input.Aim(pose.transform);
-            var hit = HitsButton(ray, out distance);
-            if (!hit) distance = 2.8f;
+            var hit = FindButton(ray, out distance);
+            if (hit == null) distance = 2.8f;
             return hit;
         }
 
-        private bool HitsButton(Ray ray, out float distance)
+        private UnityEngine.UI.Button FindButton(Ray ray, out float distance)
+        {
+            distance = float.PositiveInfinity;
+            UnityEngine.UI.Button best = null;
+            foreach (var candidate in buttons)
+            {
+                if (!candidate.gameObject.activeInHierarchy || !candidate.interactable) continue;
+                if (!HitsRect((RectTransform)candidate.transform, ray, out var depth) || depth >= distance) continue;
+                best = candidate;
+                distance = depth;
+            }
+            return best;
+        }
+
+        private bool HitsButton(Ray ray, out float distance) => HitsRect(target, ray, out distance);
+
+        private static bool HitsRect(RectTransform target, Ray ray, out float distance)
         {
             distance = 0f;
             var plane = new Plane(-target.forward, target.position);
@@ -153,7 +188,15 @@ namespace Rimshot
             if (loading || (battle != null && (!battle.IsFinished || !battle.CanAcceptInput)))
                 return;
 
-            var path = battle == null ? StageScene : MenuScene;
+            LoadScene(battle == null ? StageScene : MenuScene, false);
+        }
+
+        public void OpenTutorial() => LoadScene(StageScene, true);
+        public void OpenMainMenu() => LoadScene(MenuScene, false);
+
+        private void LoadScene(string path, bool tutorial)
+        {
+            if (loading) return;
             var index = SceneUtility.GetBuildIndexByScenePath(path);
             if (index < 0)
             {
@@ -163,6 +206,13 @@ namespace Rimshot
 
             loading = true;
             button.interactable = false;
+            StageMenuPanels.TutorialRequested = tutorial;
+            StartCoroutine(LoadAfterClick(index));
+        }
+
+        private System.Collections.IEnumerator LoadAfterClick(int index)
+        {
+            yield return new WaitForSecondsRealtime(0.10f);
             SceneManager.LoadSceneAsync(index, LoadSceneMode.Single);
         }
     }

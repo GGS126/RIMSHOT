@@ -62,6 +62,7 @@ namespace Rimshot
         public bool TryPlayHit(float speed, DrumStick stick, double hitDspTime,
             Vector3? hitPosition = null, DrumHand buttonHand = DrumHand.None)
         {
+            if (StageMenuPanels.PerformancePaused) return false;
             var now = Time.unscaledTime;
             // 같은 스틱의 재타격만 제한해 반대 손의 동시 타격을 허용한다.
             if (stick != null)
@@ -81,8 +82,8 @@ namespace Rimshot
             flashing = true;
             var strength = DrumVoice.Strength(instrument, speed);
             if ((drumVoice == null || !drumVoice.Play(strength)) && strikeSound != null)
-                audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, strength));
-            flashColor = Color.Lerp(baseColor, hitColor, Mathf.Lerp(0.30f, 1f, strength));
+                audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Drums));
+            flashColor = Color.Lerp(baseColor, hitColor, Mathf.Lerp(0.30f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Impact));
             SetColor(flashColor);
             Hit?.Invoke(new DrumHit(this, stick, speed, hitDspTime, hitPosition, buttonHand));
             return true;

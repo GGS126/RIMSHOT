@@ -70,7 +70,7 @@ namespace Rimshot
                 voice.Stop();
             voice.clip = clip;
             voice.pitch = Mathf.Lerp(0.985f, 1.015f, strength) + ((variation++ % 3) - 1) * 0.009f;
-            voice.volume = gain * Mathf.Lerp(0.32f, 1f, Mathf.Sqrt(strength))
+            voice.volume = gain * PlayerSettings.Get(PlayerSettings.Option.Drums) * Mathf.Lerp(0.32f, 1f, Mathf.Sqrt(strength))
                 / Mathf.Sqrt(Mathf.Min(active + 1, voices.Length));
             voice.Play();
             return true;

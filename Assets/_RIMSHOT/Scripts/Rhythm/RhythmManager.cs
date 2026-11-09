@@ -92,8 +92,9 @@ namespace Rimshot
 
         public RhythmJudgment Evaluate(DrumHit hit)
         {
-            var beatIndex = (long)Math.Floor(GetBeatPosition(hit.DspTime) + 0.5d);
-            var offset = (hit.DspTime - (BeatZeroDspTime + beatIndex * BeatInterval)) * 1000d;
+            var judgedTime = hit.DspTime - PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
+            var beatIndex = (long)Math.Floor(GetBeatPosition(judgedTime) + 0.5d);
+            var offset = (judgedTime - (BeatZeroDspTime + beatIndex * BeatInterval)) * 1000d;
             var absoluteOffset = Math.Abs(offset);
             // 초 단위 double 연산의 경계값 반올림 오차만 허용한다.
             const double toleranceMs = 1e-6;

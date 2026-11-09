@@ -107,7 +107,7 @@ namespace Rimshot
             if (timerText != null)
                 timerText.text = success ? "ATTACK BLOCKED" : "ATTACK LANDED";
             if (success && successAudio != null && successClip != null)
-                successAudio.PlayOneShot(successClip, 0.82f);
+                successAudio.PlayOneShot(successClip, 0.82f * PlayerSettings.Get(PlayerSettings.Option.Sfx));
         }
 
         private void SetTimeFill(float fraction)

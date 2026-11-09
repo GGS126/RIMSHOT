@@ -66,13 +66,13 @@ namespace Rimshot
             if (marker != null)
             {
                 var life = Mathf.Clamp01(elapsed / 0.11f);
-                var size = Mathf.Lerp(0.028f, 0.073f, strength) * (1f + 0.65f * life) * (1f + 0.65f * feverBoost);
+                var size = Mathf.Lerp(0.028f, 0.073f, strength) * (1f + 0.65f * life) * (1f + 0.65f * feverBoost) * PlayerSettings.Get(PlayerSettings.Option.Impact);
                 marker.localScale = new Vector3(size, 0.002f * (1f - life), size);
                 marker.gameObject.SetActive(life < 1f);
             }
             if (cymbalSurface != null)
             {
-                var angle = Mathf.Lerp(2f, 7f, strength) * Mathf.Sin(elapsed * 43f) * (1f - elapsed / 0.24f);
+                var angle = Mathf.Lerp(2f, 7f, strength) * Mathf.Sin(elapsed * 43f) * (1f - elapsed / 0.24f) * PlayerSettings.Get(PlayerSettings.Option.Impact);
                 cymbalSurface.localRotation = rest * Quaternion.Euler(angle, 0f, angle * 0.4f);
             }
         }

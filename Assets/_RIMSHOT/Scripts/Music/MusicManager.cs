@@ -20,6 +20,7 @@ namespace Rimshot
         [SerializeField, Min(0.1f)] private float resumeLeadSeconds = 0.15f;
 
         private AudioSource audioSource;
+        private float baseVolume;
         private (SongEventType type, double seconds)[] timeline = Array.Empty<(SongEventType, double)>();
         private int nextEvent;
         private double position;
@@ -48,7 +49,11 @@ namespace Rimshot
 
         private bool IsPaused => pausedByPlayer || pausedByApp || !focused || Time.timeScale <= 0f;
 
-        private void Awake() => audioSource = GetComponent<AudioSource>();
+        private void Awake()
+        {
+            audioSource = GetComponent<AudioSource>();
+            baseVolume = audioSource.volume;
+        }
 
         private void OnEnable()
         {
@@ -111,6 +116,7 @@ namespace Rimshot
 
         private void Update()
         {
+            audioSource.volume = baseVolume * PlayerSettings.Get(PlayerSettings.Option.Music);
             var now = AudioSettings.dspTime;
             UpdatePause(now);
             Tick(now);

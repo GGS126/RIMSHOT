@@ -50,6 +50,14 @@
 - P로 일시정지하면 박자 조명·관객 움직임·관객음이 함께 멈추고, 다시 누르면 이어집니다. 곡이 끝나면 관객음이 서서히 줄어듭니다.
 - Hierarchy의 **Stadium Show**에서 Crowd Hype의 판정·연속 연주 가중치, Stadium Show의 **Intensity**, Stadium Crowd Audio의 **Volume**을 조절할 수 있습니다.
 
+## 튜토리얼·설정·일시정지
+
+- **TUTORIAL**은 별도 연습 세션이다. NEXT로 조작 안내를 넘기고, 실제 타격으로 악기·자유연주·박자·FLOW·QTE 단계를 진행한다. PREVIOUS로 이전 단계, MAIN MENU로 첫 화면에 돌아간다. 피버 단계는 설명을 제공한다.
+- **SETTINGS**에서 전체·음악·드럼·효과음·관객 음량과 타격 효과·진동·무대 강도를 조절한다. 변경 즉시 저장하며 기존 AudioMixer 그룹 라우팅은 유지한다.
+- 싱크는 기본 0 ms이며 ±150 ms를 5 ms씩 조정한다. 튜토리얼 박자 단계에서 메트로놈에 맞춰 반복해 친다. 일관되게 늦게 잡히면 값을 양의 방향으로, 일찍 잡히면 음의 방향으로 조금씩 변경해 다시 비교한다. 이 절차는 사용자 체감 조정이며 시스템 지연을 자동 측정하지 않는다.
+- 정규 무대에서 PC는 P, Quest는 왼손 Y로 일시정지 메뉴를 연다. RESUME, RESTART, SETTINGS, MAIN MENU를 선택할 수 있다.
+- Quest 프로필은 기존 고정 품질을 사용한다. 저비용 조절 항목으로 STAGE EFFECTS를 제공한다.
+
 ## 가상 XR 컨트롤러 테스트
 
 Play Mode의 Game 탭에서 `F8`로 **XR Device Simulator**를 켜거나 끕니다.
