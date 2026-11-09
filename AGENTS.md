@@ -1,6 +1,6 @@
 # RIMSHOT 개발 및 배포 규칙
 
-이 규칙은 RIMSHOT 프로젝트 전체에 적용한다. 현재 구현과 검증 상태는 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)에 누적 기록한다.
+이 규칙은 RIMSHOT 프로젝트 전체에 적용한다. 현재 구현과 검증 상태는 [개발-및-검증-현황.md](개발-및-검증-현황.md)에 누적 기록한다.
 
 ## 개발 순서
 
