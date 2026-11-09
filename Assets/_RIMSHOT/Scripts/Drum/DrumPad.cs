@@ -17,6 +17,8 @@ namespace Rimshot
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private MaterialPropertyBlock properties;
         private AudioSource audioSource;
+        private DrumVoice drumVoice;
+        private Color flashColor;
         private readonly System.Collections.Generic.Dictionary<DrumStick, float> lastStickHits = new();
         private float lastButtonHit = float.NegativeInfinity;
         private float lastHit = float.NegativeInfinity;
@@ -28,6 +30,7 @@ namespace Rimshot
         private void Awake()
         {
             audioSource = GetComponent<AudioSource>();
+            drumVoice = GetComponent<DrumVoice>();
             properties = new MaterialPropertyBlock();
             SetColor(baseColor);
         }
@@ -54,7 +57,8 @@ namespace Rimshot
             return (Vector3.LerpUnclamped(from, to, fraction) - center).sqrMagnitude <= radius * radius;
         }
 
-        public bool TryPlayHit(float speed, DrumStick stick, double hitDspTime)
+        public bool TryPlayHit(float speed, DrumStick stick, double hitDspTime,
+            Vector3? hitPosition = null, DrumHand buttonHand = DrumHand.None)
         {
             var now = Time.unscaledTime;
             // 같은 스틱의 재타격만 제한해 반대 손의 동시 타격을 허용한다.
@@ -73,10 +77,12 @@ namespace Rimshot
 
             lastHit = now;
             flashing = true;
-            if (strikeSound != null)
-                audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, Mathf.InverseLerp(0.8f, 5f, speed)));
-            SetColor(hitColor);
-            Hit?.Invoke(new DrumHit(this, stick, speed, hitDspTime));
+            var strength = DrumVoice.Strength(instrument, speed);
+            if ((drumVoice == null || !drumVoice.Play(strength)) && strikeSound != null)
+                audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, strength));
+            flashColor = Color.Lerp(baseColor, hitColor, Mathf.Lerp(0.30f, 1f, strength));
+            SetColor(flashColor);
+            Hit?.Invoke(new DrumHit(this, stick, speed, hitDspTime, hitPosition, buttonHand));
             return true;
         }
 
@@ -85,7 +91,7 @@ namespace Rimshot
             if (!flashing)
                 return;
             var progress = Mathf.Clamp01((Time.unscaledTime - lastHit) / flashDuration);
-            SetColor(Color.Lerp(hitColor, baseColor, progress));
+            SetColor(Color.Lerp(flashColor, baseColor, progress));
             flashing = progress < 1;
         }
 

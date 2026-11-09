@@ -68,7 +68,12 @@ namespace Rimshot
             action.performed += _ =>
             {
                 if (battle != null && battle.CanAcceptInput && !battle.IsFinished)
-                    pad.TryPlayHit(3f, null, AudioSettings.dspTime);
+                {
+                    var keyboard = Keyboard.current;
+                    var speed = keyboard?.leftShiftKey.isPressed == true ? 6.5f :
+                        keyboard?.leftCtrlKey.isPressed == true ? 1.05f : 3f;
+                    pad.TryPlayHit(speed, null, AudioSettings.dspTime);
+                }
             };
             action.Enable();
             drumActions.Add(action);

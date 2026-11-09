@@ -17,6 +17,7 @@ namespace Rimshot
         private InputAction trackingState;
 
         public bool IsTracked { get; private set; }
+        public Source TrackingSource => source;
 
         private void OnEnable()
         {

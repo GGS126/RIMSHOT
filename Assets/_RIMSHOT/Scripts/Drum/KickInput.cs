@@ -33,7 +33,13 @@ namespace Rimshot
                 (battle != null && (!battle.CanAcceptInput || battle.IsFinished)))
                 return;
 
-            kick.TryPlayHit(3f, null, AudioSettings.dspTime);
+            var hand = DrumHand.None;
+            foreach (var usage in context.control.device.usages)
+            {
+                if (usage == CommonUsages.RightHand) hand = DrumHand.Right;
+                if (usage == CommonUsages.LeftHand) hand = DrumHand.Left;
+            }
+            kick.TryPlayHit(3f, null, AudioSettings.dspTime, buttonHand: hand);
         }
     }
 }

@@ -12,6 +12,13 @@ namespace Rimshot
         [SerializeField, Min(0.01f)] private float maximumSampleGap = 0.1f;
         [SerializeField, Min(0.01f)] private float maximumSampleDistance = 0.5f;
 
+        public DrumHand Hand => controller == null ? DrumHand.None : controller.TrackingSource switch
+        {
+            TrackedPose.Source.LeftHand => DrumHand.Left,
+            TrackedPose.Source.RightHand => DrumHand.Right,
+            _ => DrumHand.None
+        };
+
         private Vector3 previousTip;
         private double previousTipDspTime;
         private bool hasPreviousTip;
@@ -60,7 +67,7 @@ namespace Rimshot
             {
                 // 같은 스윙의 공간 교차 비율로 DSP 타격 시각도 보간한다.
                 var hitDspTime = currentDspTime - System.Math.Max(0d, currentDspTime - fromDspTime) * (1d - earliest);
-                first.TryPlayHit(velocity.magnitude, this, hitDspTime);
+                first.TryPlayHit(velocity.magnitude, this, hitDspTime, Vector3.LerpUnclamped(from, currentTip, earliest));
             }
         }
     }
