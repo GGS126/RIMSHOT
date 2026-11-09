@@ -1,0 +1,84 @@
+using UnityEngine;
+
+namespace Rimshot
+{
+    [RequireComponent(typeof(AudioSource))]
+    public sealed class DrumPad : MonoBehaviour
+    {
+        [SerializeField] private Renderer surfaceRenderer;
+        [SerializeField] private AudioClip strikeSound;
+        [SerializeField] private Color baseColor = Color.gray;
+        [SerializeField] private Color hitColor = Color.white;
+        [SerializeField, Min(0.01f)] private float radius = 0.15f;
+        [SerializeField, Min(0)] private float cooldown = 0.035f;
+        [SerializeField, Min(0.01f)] private float flashDuration = 0.12f;
+
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private MaterialPropertyBlock properties;
+        private AudioSource audioSource;
+        private float lastHit = float.NegativeInfinity;
+        private bool flashing;
+
+        public event System.Action<DrumHit> Hit;
+
+        private void Awake()
+        {
+            audioSource = GetComponent<AudioSource>();
+            properties = new MaterialPropertyBlock();
+            SetColor(baseColor);
+        }
+
+        // 패드 윗면을 위에서 아래로 통과하는 지점을 보간해 빠른 스윙도 감지한다.
+        public bool TryCrossing(Vector3 from, Vector3 to, Vector3 velocity,
+            float minimumNormalSpeed, float minimumDirection, out float fraction)
+        {
+            fraction = 0;
+            var normal = transform.up;
+            var normalSpeed = -Vector3.Dot(velocity, normal);
+            if (normalSpeed < minimumNormalSpeed || normalSpeed < velocity.magnitude * minimumDirection)
+                return false;
+
+            var center = transform.position;
+            var previousHeight = Vector3.Dot(from - center, normal);
+            var currentHeight = Vector3.Dot(to - center, normal);
+            if (previousHeight <= 0 || currentHeight > 0)
+                return false;
+
+            fraction = previousHeight / (previousHeight - currentHeight);
+            return (Vector3.LerpUnclamped(from, to, fraction) - center).sqrMagnitude <= radius * radius;
+        }
+
+        public bool TryPlayHit(float speed, DrumStick stick, double hitDspTime)
+        {
+            var now = Time.unscaledTime;
+            if (now - lastHit < cooldown)
+                return false;
+
+            lastHit = now;
+            flashing = true;
+            if (strikeSound != null)
+                audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, Mathf.InverseLerp(0.8f, 5f, speed)));
+            SetColor(hitColor);
+            Hit?.Invoke(new DrumHit(this, stick, speed, hitDspTime));
+            return true;
+        }
+
+        private void Update()
+        {
+            if (!flashing)
+                return;
+            var progress = Mathf.Clamp01((Time.unscaledTime - lastHit) / flashDuration);
+            SetColor(Color.Lerp(hitColor, baseColor, progress));
+            flashing = progress < 1;
+        }
+
+        private void SetColor(Color color)
+        {
+            if (surfaceRenderer == null)
+                return;
+            surfaceRenderer.GetPropertyBlock(properties);
+            properties.SetColor(BaseColorId, color);
+            surfaceRenderer.SetPropertyBlock(properties);
+        }
+    }
+}

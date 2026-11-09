@@ -1,0 +1,31 @@
+# Unity and IDE generated files
+/.utmp/
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+.vs/
+.gradle/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.log
+
+# Android build artifacts and signing material
+*.apk
+*.aab
+*.obb
+*.jks
+*.keystore
+**/local.properties
+**/keystore.properties
+**/.env
+**/.env.*
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
