@@ -14,14 +14,15 @@ RIMSHOT은 Meta Quest 2에서 두 컨트롤러를 드럼 스틱처럼 사용하�
 - 악기별 약타·강타, 연타 잔향, 타격점 표시와 OpenXR 햅틱
 - FLOW와 곡 타임라인으로 발동하는 피버, 타격 및 반격 연출 강화
 - 연주 성과·QTE·피버에 따라 반응하는 3단 관객석, 관객음과 무대 조명
+- 메인 메뉴에서 스타디움 입장, 승리·패배·곡 종료 후 메뉴 복귀
 
-STEP 1~5의 Quest 2 실기 테스트는 개발자가 완료했습니다. STEP 6~10의 누적 실기 검증은 대기 중입니다. 세부 실기 검증은 [개발 현황](개발-및-검증-현황.md)에 기록합니다.
+STEP 1~5의 Quest 2 실기 테스트는 개발자가 완료했습니다. 후속 단계의 실기 보고와 세부 검증은 개발 현황에서 확인할 수 있습니다. 세부 실기 검증은 [개발 현황](개발-및-검증-현황.md)에 기록합니다.
 
 ## Unity에서 열기
 
 1. Unity Hub에서 Unity **6.3 LTS (6000.3.15f1)**와 Android Build Support를 설치합니다.
 2. 저장소를 클론하고 프로젝트를 Unity Hub에서 엽니다.
-3. [DrumPrototype 씬](Assets/_RIMSHOT/Scenes/DrumPrototype.unity)을 열고 **File → Build Profiles → Quest 2 APK**로 Android 빌드를 만듭니다.
+3. [MainMenu 씬](Assets/_RIMSHOT/Scenes/MainMenu.unity)을 열어 메뉴부터 테스트하거나 [DrumPrototype 씬](Assets/_RIMSHOT/Scenes/DrumPrototype.unity)에서 바로 연주합니다. Android 빌드는 **File → Build Profiles → Quest 2 APK**를 사용합니다.
 
 **기술 스택** · Unity / C# / URP / OpenXR / XR Interaction Toolkit / Android ARM64
 

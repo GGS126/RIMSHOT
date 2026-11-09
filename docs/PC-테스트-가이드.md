@@ -1,5 +1,11 @@
 # RIMSHOT PC 테스트
 
+## 메인 메뉴부터 테스트
+
+1. Unity에서 MainMenu 씬을 열고 Play를 누릅니다.
+2. Game 뷰에서 마우스로 PLAY를 클릭합니다. Quest에서는 양손 중 한 컨트롤러로 버튼을 겨누고 검지 트리거를 누릅니다.
+3. 기존 키로 연주합니다. 승리·패배·곡 종료 후 MAIN MENU를 누르면 첫 화면으로 돌아갑니다. 같은 무대를 바로 다시 하려면 PC는 R, Quest는 A 또는 X를 누릅니다.
+
 ## Play Mode에서 테스트하기
 
 1. Unity Hub에서 RIMSHOT을 열고 Project 창에서 `Assets/_RIMSHOT/Scenes/DrumPrototype.unity`를 엽니다.
