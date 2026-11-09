@@ -29,7 +29,9 @@ namespace Rimshot
             restart = new InputAction(type: InputActionType.Button);
             restart.AddBinding("<XRController>{RightHand}/primaryButton");
             restart.AddBinding("<XRController>{LeftHand}/primaryButton");
+#if UNITY_EDITOR
             restart.AddBinding("<Keyboard>/r");
+#endif
         }
 
         private void OnEnable()

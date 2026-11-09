@@ -9,11 +9,19 @@
 | 빌드 프로필 / 씬 | `Quest 2 APK` / `Assets/_RIMSHOT/Scenes/DrumPrototype.unity` |
 | 빌드 결과 | 성공, Unity 보고 오류 0건 |
 | 패키지 / APK 버전 | `com.rimshot.drumprototype` / `0.1.0` (versionCode 1) |
-| 최신 APK | `C:\Users\GSS\Documents\Codex\2026-11-08\new-chat\outputs\RIMSHOT-DrumPrototype-Step5.apk` |
-| SHA-256 | `C13E5FF2B8D6CCEFA242CE4F1EAF85C1DC7422E363DC23D7D68E1730E36D8C69` |
-| HMD 연결 상태 | Quest 2 연결 확인. STEP 5 통합 APK를 adb install -r로 업데이트하고 Activity 실행 및 프로세스 시작을 확인. STEP 2~5 헤드셋 플레이 결과는 미확인 |
+| 최신 APK | `C:\Users\GSS\Documents\Codex\2026-11-08\new-chat\outputs\RIMSHOT-DrumPrototype-PCCheck.apk` |
+| SHA-256 | `42C0A17B23D86F33E20AB8105F84A43530A16A5F4A0E58B23F66FDC222C83E34` |
+| HMD 연결 상태 | 이전 STEP 5 APK의 설치와 Activity 실행 확인. PC 테스트 작업에서는 HMD 조회 및 설치를 수행하지 않음. STEP 2~5 헤드셋 플레이 결과는 미확인 |
 
 STEP 5 통합 APK의 파일 존재, 패키지 ID, ARM64, Quest 2 VR 대상 및 실행 가능한 Activity(`com.unity3d.player.UnityPlayerGameActivity`)를 확인했다. 서명을 검증했으며 STEP 1과 STEP 3 APK의 서명 인증서와 일치한다. Android 프로필과 IL2CPP 설정은 기존대로 사용했다. 이후 코드 또는 빌드 설정이 바뀌면 최신 통합 APK를 다시 확인하고 이 표를 갱신한다.
+
+## PC 에디터 테스트
+
+- [PC 테스트 절차와 키](docs/PC_TESTING.md). 기존 DrumPrototype 씬에서 Play 후 L/C/R로 드럼을 치고 결과 화면에서 R로 재시작한다.
+- 합성 키 입력으로 드럼 소리, BPM·FLOW, 세 QTE 패턴, 양쪽 HP, 승리·패배 및 재시작을 확인했다. F8 토글, 가상 HMD와 양손 추적, Q/E로 고른 손의 이동·회전과 Shift 마우스 이동을 확인했다.
+- STEP 1~5 회귀 재검증 통과. 타격 경로 18건, BPM 경계 12건, 양손 스윙과 쿨다운, 소리·색상, FLOW 감소·일시정지·범위 제한, QTE 시간 초과 및 자유연주 복귀를 확인했다.
+- 기존 Quest 2 APK 프로필의 ARM64·IL2CPP 빌드 성공(오류 0건). Quest 2 매니페스트와 기존 서명 일치를 검증했다. APK의 IL2CPP 메타데이터에서 에디터 테스트 클래스와 키보드 R 재시작 바인딩이 제외된 것을 확인했다.
+- 현재 고정된 XRI의 클래식 XR Device Simulator를 사용한다. 사용 중단 예고 경고가 발생하며, XRI 버전 변경 시 대체 API 검토가 필요하다.
 
 ## 단계별 이력
 
