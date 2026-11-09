@@ -15,6 +15,7 @@ namespace Rimshot
         [SerializeField] private RhythmManager rhythm;
         [SerializeField] private FlowManager flow;
         [SerializeField] private BossBattle battle;
+        [SerializeField] private FeverMode fever;
         [SerializeField, Min(0.1f)] private float startLeadSeconds = 1f;
         [SerializeField, Min(0.1f)] private float resumeLeadSeconds = 0.15f;
 
@@ -36,7 +37,11 @@ namespace Rimshot
         public double Position => position;
         public double Duration { get; private set; }
         public double Remaining => Math.Max(0d, Duration - position);
-        public bool FeverCueActive { get; private set; }
+        public bool FeverCueActive => fever != null && fever.IsActive;
+        public double AttackWarningRemaining => Math.Max(0d, attackDeadline - position);
+        public double BeatLength => 60d / song.Bpm;
+        public double BeatPhase => Mathf.Repeat((float)((position - song.FirstBeatOffset) / BeatLength), 1f);
+        private double attackDeadline;
         public SongEndReason? EndReason { get; private set; }
         public event Action<SongEventType> EventFired;
         public event Action<SongEndReason> Ended;
@@ -121,6 +126,7 @@ namespace Rimshot
             timeline = song.Timeline.Select(e => (type: e.Type, seconds: e.Seconds(song.Bpm, song.FirstBeatOffset)))
                 .Where(e => e.seconds >= 0d && e.seconds <= clipDuration)
                 .OrderBy(e => e.seconds)
+                .ThenBy(e => CuePriority(e.type))
                 .ToArray();
             Duration = timeline.Where(e => e.type == SongEventType.SongEnd)
                 .Select(e => e.seconds).DefaultIfEmpty(clipDuration).Min();
@@ -128,7 +134,7 @@ namespace Rimshot
             position = 0d;
             hasStarted = false;
             pausedByPlayer = false;
-            FeverCueActive = false;
+            attackDeadline = 0d;
             EndReason = null;
             if (IsPaused)
             {
@@ -188,23 +194,28 @@ namespace Rimshot
             while (nextEvent < timeline.Length && timeline[nextEvent].seconds <= target && State == MusicState.Playing)
             {
                 var cue = timeline[nextEvent++];
-                AdvanceBattle(cue.seconds);
+                if (cue.seconds >= Duration && cue.type != SongEventType.SongEnd)
+                    break;
+                AdvanceBattle(cue.seconds, cue.type == SongEventType.SongEnd);
                 if (State != MusicState.Playing || FinishIfBattleEnded())
                     return;
                 Dispatch(cue.type);
             }
             if (State != MusicState.Playing || FinishIfBattleEnded())
                 return;
-            AdvanceBattle(target);
+            AdvanceBattle(target, target >= Duration);
             if (State == MusicState.Playing && !FinishIfBattleEnded() && position >= Duration)
                 Dispatch(SongEventType.SongEnd);
         }
 
-        private void AdvanceBattle(double target)
+        private void AdvanceBattle(double target, bool ending)
         {
             var elapsed = Math.Max(0d, target - position);
             position = Math.Max(position, target);
-            battle.AdvanceSong((float)elapsed);
+            if (fever != null && !ending) fever.AdvanceTo(position);
+            // A challenge expiring exactly on the final cue is cancelled without damage.
+            if (!ending || (battle.Phase == BattlePhase.Qte && elapsed > battle.RemainingSeconds + 0.0001d))
+                battle.AdvanceSong((float)elapsed);
         }
 
         private void Dispatch(SongEventType type)
@@ -212,17 +223,20 @@ namespace Rimshot
             switch (type)
             {
                 case SongEventType.BossAttack:
+                    attackDeadline = Duration;
+                    for (var i = nextEvent; i < timeline.Length; i++)
+                    {
+                        if (timeline[i].type != SongEventType.Qte)
+                            continue;
+                        attackDeadline = Math.Min(Duration, timeline[i].seconds);
+                        break;
+                    }
                     battle.PrepareSongAttack();
                     break;
                 case SongEventType.Qte:
                     battle.StartSongChallenge();
                     break;
-                case SongEventType.FeverStart:
-                    FeverCueActive = true;
-                    break;
-                case SongEventType.FeverEnd:
-                    FeverCueActive = false;
-                    break;
+
                 case SongEventType.SongEnd:
                     Finish(SongEndReason.Completed);
                     EventFired?.Invoke(type);
@@ -230,6 +244,15 @@ namespace Rimshot
             }
             EventFired?.Invoke(type);
         }
+
+        private static int CuePriority(SongEventType type) => type switch
+        {
+            SongEventType.SongEnd => 0,
+            SongEventType.FeverEnd => 1,
+            SongEventType.FeverStart => 2,
+            SongEventType.BossAttack => 3,
+            _ => 4
+        };
 
         private bool FinishIfBattleEnded()
         {
@@ -244,7 +267,7 @@ namespace Rimshot
             audioSource.Stop();
             State = MusicState.Ended;
             EndReason = reason;
-            FeverCueActive = false;
+            attackDeadline = 0d;
             SetTransportGate(false);
             if (reason == SongEndReason.Completed)
                 battle.EndSong();

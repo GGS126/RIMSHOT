@@ -27,6 +27,8 @@ namespace Rimshot
         public IReadOnlyList<DrumType> Pattern => pattern ?? Array.Empty<DrumType>();
         public bool IsActive => pattern != null;
         public float RemainingSeconds => IsActive ? battle.RemainingSeconds : 0f;
+        public float TotalSeconds => battle.ChallengeSeconds;
+        public bool CanAcceptInput => battle != null && battle.CanAcceptInput;
 
         public event Action ProgressChanged;
         public event Action<bool> Result;
@@ -57,6 +59,7 @@ namespace Rimshot
             battle.Restarted -= OnRestart;
             battle.ChallengeResolved -= OnResolved;
             pattern = null;
+            UpdateGuide();
             SetRegularPlay(true);
         }
 
@@ -75,7 +78,16 @@ namespace Rimshot
             {
                 pattern = null;
             }
+            UpdateGuide();
             ProgressChanged?.Invoke();
+        }
+
+        private void UpdateGuide()
+        {
+            if (instruments == null)
+                return;
+            foreach (var pad in instruments)
+                if (pad != null) pad.SetGuided(IsActive && pad.Instrument == pattern[Progress]);
         }
 
         private void SetRegularPlay(bool active)
@@ -99,7 +111,10 @@ namespace Rimshot
             if (Progress == pattern.Length)
                 battle.ResolveChallenge(true);
             else
+            {
+                UpdateGuide();
                 ProgressChanged?.Invoke();
+            }
         }
 
         private void OnResolved(bool success)

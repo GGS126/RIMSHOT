@@ -13,6 +13,9 @@ namespace Rimshot
         [SerializeField] private AudioSource successAudio;
         [SerializeField] private AudioClip successClip;
 
+        [SerializeField] private MusicManager music;
+        [SerializeField] private RectTransform timeFill;
+        private int lastBeat = -1;
         private readonly StringBuilder patternLabel = new StringBuilder(128);
         private int lastTenth = -1;
         private bool resultVisible;
@@ -43,15 +46,19 @@ namespace Rimshot
             if (sequence.IsActive)
             {
                 var tenth = Mathf.CeilToInt(sequence.RemainingSeconds * 10f);
-                if (timerText != null && tenth != lastTenth)
+                var beatLength = music != null && music.Song != null ? music.BeatLength : 0.5d;
+                var beats = Mathf.CeilToInt((float)(sequence.RemainingSeconds / beatLength));
+                SetTimeFill(sequence.RemainingSeconds / sequence.TotalSeconds);
+                if (timerText != null && (tenth != lastTenth || beats != lastBeat))
                 {
                     lastTenth = tenth;
-                    timerText.text = $"{tenth / 10f:0.0}s LEFT";
+                    lastBeat = beats;
+                    timerText.text = $"{tenth / 10f:0.0}s  |  {beats} BEATS";
                 }
             }
             else if (resultVisible)
             {
-                resultSeconds -= Time.deltaTime;
+                if (sequence.CanAcceptInput) resultSeconds -= Time.deltaTime;
                 if (resultSeconds <= 0f)
                 {
                     resultVisible = false;
@@ -64,6 +71,7 @@ namespace Rimshot
         {
             resultVisible = false;
             SetVisible(sequence.IsActive);
+            SetTimeFill(sequence.IsActive ? sequence.RemainingSeconds / sequence.TotalSeconds : 0f);
             if (!sequence.IsActive || patternText == null)
                 return;
 
@@ -86,7 +94,7 @@ namespace Rimshot
                 timerText.color = Color.white;
                 timerText.text = $"{sequence.RemainingSeconds:0.0}s LEFT";
             }
-            lastTenth = -1;
+            lastTenth = lastBeat = -1;
         }
 
         private void ShowResult(bool success)
@@ -99,7 +107,13 @@ namespace Rimshot
             if (timerText != null)
                 timerText.text = success ? "ATTACK BLOCKED" : "ATTACK LANDED";
             if (success && successAudio != null && successClip != null)
-                successAudio.PlayOneShot(successClip);
+                successAudio.PlayOneShot(successClip, 0.82f);
+        }
+
+        private void SetTimeFill(float fraction)
+        {
+            if (timeFill != null)
+                timeFill.anchorMax = new Vector2(Mathf.Clamp01(fraction), 1f);
         }
 
         private void SetVisible(bool visible)

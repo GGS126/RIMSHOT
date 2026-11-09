@@ -9,6 +9,10 @@ namespace Rimshot
         [SerializeField] private AudioClip warning;
         [SerializeField] private AudioClip attack;
         [SerializeField] private AudioClip counterImpact;
+        [SerializeField] private FeverMode fever;
+        [SerializeField] private AudioClip feverStart;
+        [SerializeField] private AudioClip feverEnd;
+        [SerializeField, Range(0f, 1f)] private float effectVolume = 0.78f;
         private AudioSource source;
         private BattlePhase lastPhase;
 
@@ -18,12 +22,21 @@ namespace Rimshot
         {
             if (battle != null)
                 battle.Changed += OnPhase;
+            if (fever != null) fever.Changed += OnFever;
         }
 
         private void OnDisable()
         {
             if (battle != null)
                 battle.Changed -= OnPhase;
+            if (fever != null) fever.Changed -= OnFever;
+        }
+
+        private void OnFever(bool active)
+        {
+            var clip = active ? feverStart : feverEnd;
+            if (clip != null)
+                source.PlayOneShot(clip, effectVolume);
         }
 
         private void OnPhase()
@@ -42,7 +55,7 @@ namespace Rimshot
                 _ => null
             };
             if (clip != null)
-                source.PlayOneShot(clip);
+                source.PlayOneShot(clip, effectVolume);
         }
     }
 }

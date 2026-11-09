@@ -23,6 +23,8 @@ namespace Rimshot
         private float lastButtonHit = float.NegativeInfinity;
         private float lastHit = float.NegativeInfinity;
         private bool flashing;
+        private bool guided;
+        private Color RestColor => guided ? Color.Lerp(baseColor, hitColor, 0.55f) : baseColor;
 
         public DrumType Instrument => instrument;
         public event System.Action<DrumHit> Hit;
@@ -86,12 +88,19 @@ namespace Rimshot
             return true;
         }
 
+        public void SetGuided(bool highlighted)
+        {
+            guided = highlighted;
+            if (!flashing && properties != null)
+                SetColor(RestColor);
+        }
+
         private void Update()
         {
             if (!flashing)
                 return;
             var progress = Mathf.Clamp01((Time.unscaledTime - lastHit) / flashDuration);
-            SetColor(Color.Lerp(flashColor, baseColor, progress));
+            SetColor(Color.Lerp(flashColor, RestColor, progress));
             flashing = progress < 1;
         }
 

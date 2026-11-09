@@ -18,6 +18,8 @@ namespace Rimshot
         [SerializeField, Min(1)] private int counterDamage = 20;
         [SerializeField, Min(1)] private int attackDamage = 20;
 
+        [SerializeField] private FeverMode fever;
+
         private bool appPaused;
         private bool focused;
         private bool skipResumeFrame;
@@ -30,7 +32,9 @@ namespace Rimshot
         public BattlePhase Phase { get; private set; }
         public BossState Boss { get; private set; }
         public int BossHp { get; private set; }
+        public float CounterImpactBoost { get; private set; }
         public int PlayerHp { get; private set; }
+        public float ChallengeSeconds => challengeSeconds;
         public int BossMaxHp => bossMaxHp;
         public int PlayerMaxHp => playerMaxHp;
         public float RemainingSeconds { get; private set; }
@@ -123,7 +127,9 @@ namespace Rimshot
 
             if (success)
             {
-                BossHp = Mathf.Max(0, BossHp - counterDamage);
+                CounterImpactBoost = fever == null ? 0f : fever.ActiveIntensity;
+                var bonus = fever == null ? 0f : fever.CounterBonus;
+                BossHp = Mathf.Max(0, BossHp - counterDamage - Mathf.RoundToInt(counterDamage * bonus));
                 if (BossHp == 0)
                     Enter(BattlePhase.Victory, BossState.Defeated, 0f);
                 else
@@ -144,6 +150,7 @@ namespace Rimshot
 
         public void Restart()
         {
+            CounterImpactBoost = 0f;
             BossHp = bossMaxHp;
             PlayerHp = playerMaxHp;
             Enter(BattlePhase.Ready, BossState.Idle, readySeconds);

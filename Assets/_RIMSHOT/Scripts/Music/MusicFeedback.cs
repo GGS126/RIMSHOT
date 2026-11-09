@@ -10,7 +10,6 @@ namespace Rimshot
 
         private int second = -1;
         private MusicState lastState;
-        private bool lastFever;
 
         private void Update()
         {
@@ -18,17 +17,16 @@ namespace Rimshot
                 return;
 
             var elapsed = (int)music.Position;
-            if (elapsed == second && music.State == lastState && music.FeverCueActive == lastFever)
+            if (elapsed == second && music.State == lastState)
                 return;
             second = elapsed;
             lastState = music.State;
-            lastFever = music.FeverCueActive;
             if (title != null)
                 title.text = $"{music.Song.Title}  /  {music.Song.Bpm:0.#} BPM";
             var state = music.State switch
             {
                 MusicState.Scheduled => "READY",
-                MusicState.Playing => music.FeverCueActive ? "FEVER CUE" : "PLAYING",
+                MusicState.Playing => "PLAYING",
                 MusicState.Paused => "PAUSED",
                 MusicState.Ended => music.EndReason == SongEndReason.Completed ? "SONG END" : "BATTLE END",
                 _ => "IDLE"

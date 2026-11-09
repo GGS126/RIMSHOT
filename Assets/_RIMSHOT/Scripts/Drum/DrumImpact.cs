@@ -7,6 +7,8 @@ namespace Rimshot
         [SerializeField] private DrumPad pad;
         [SerializeField] private Transform marker;
         [SerializeField] private Transform cymbalSurface;
+        [SerializeField] private FeverMode fever;
+        private float feverBoost;
 
         private Quaternion rest;
         private float elapsed;
@@ -35,6 +37,7 @@ namespace Rimshot
         private void Show(DrumHit hit)
         {
             strength = DrumVoice.Strength(hit.Instrument, hit.Speed);
+            feverBoost = fever == null ? 0f : fever.ActiveIntensity;
             elapsed = 0f;
             active = true;
             if (marker != null)
@@ -63,7 +66,7 @@ namespace Rimshot
             if (marker != null)
             {
                 var life = Mathf.Clamp01(elapsed / 0.11f);
-                var size = Mathf.Lerp(0.028f, 0.073f, strength) * (1f + 0.65f * life);
+                var size = Mathf.Lerp(0.028f, 0.073f, strength) * (1f + 0.65f * life) * (1f + 0.65f * feverBoost);
                 marker.localScale = new Vector3(size, 0.002f * (1f - life), size);
                 marker.gameObject.SetActive(life < 1f);
             }
