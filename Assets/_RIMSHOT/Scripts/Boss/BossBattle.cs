@@ -34,6 +34,7 @@ namespace Rimshot
         public int BossHp { get; private set; }
         public float CounterImpactBoost { get; private set; }
         public int PlayerHp { get; private set; }
+        public int SongChallengePattern { get; private set; }
         public float ChallengeSeconds => challengeSeconds;
         public int BossMaxHp => bossMaxHp;
         public int PlayerMaxHp => playerMaxHp;
@@ -102,10 +103,14 @@ namespace Rimshot
                 Enter(BattlePhase.Prepare, BossState.Prepare, 0f);
         }
 
-        public void StartSongChallenge()
+        public void StartSongChallenge() => StartChartChallenge(0);
+
+        public void StartChartChallenge(int pattern)
         {
-            if (songMode && (Phase == BattlePhase.Prepare || Phase == BattlePhase.FreePlay))
-                Enter(BattlePhase.Qte, BossState.Prepare, challengeSeconds);
+            if (!songMode || (Phase != BattlePhase.Prepare && Phase != BattlePhase.FreePlay))
+                return;
+            SongChallengePattern = pattern;
+            Enter(BattlePhase.Qte, BossState.Prepare, challengeSeconds);
         }
 
         public void AdvanceSong(float elapsed)
@@ -160,6 +165,7 @@ namespace Rimshot
         public void Restart()
         {
             CounterImpactBoost = 0f;
+            SongChallengePattern = 0;
             BossHp = bossMaxHp;
             PlayerHp = playerMaxHp;
             Enter(BattlePhase.Ready, BossState.Idle, readySeconds);

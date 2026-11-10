@@ -21,7 +21,7 @@ namespace Rimshot
 
         private AudioSource audioSource;
         private float baseVolume;
-        private (SongEventType type, double seconds)[] timeline = Array.Empty<(SongEventType, double)>();
+        private (SongEventType type, double seconds, int qtePattern)[] timeline = Array.Empty<(SongEventType, double, int)>();
         private int nextEvent;
         private double position;
         private double scheduledDspTime;
@@ -137,7 +137,7 @@ namespace Rimshot
             audioSource.loop = false;
             audioSource.pitch = 1f;
             var clipDuration = (double)song.Clip.samples / song.Clip.frequency;
-            timeline = song.Timeline.Select(e => (type: e.Type, seconds: e.Seconds(song.Bpm, song.FirstBeatOffset)))
+            timeline = song.Timeline.Select(e => (type: e.Type, seconds: e.Seconds(song.Bpm, song.FirstBeatOffset), qtePattern: e.QtePattern))
                 .Where(e => e.seconds >= 0d && e.seconds <= clipDuration)
                 .OrderBy(e => e.seconds)
                 .ThenBy(e => CuePriority(e.type))
@@ -212,7 +212,7 @@ namespace Rimshot
                 AdvanceBattle(cue.seconds, cue.type == SongEventType.SongEnd);
                 if (State != MusicState.Playing || FinishIfBattleEnded())
                     return;
-                Dispatch(cue.type);
+                Dispatch(cue.type, cue.qtePattern);
             }
             if (State != MusicState.Playing || FinishIfBattleEnded())
                 return;
@@ -231,7 +231,7 @@ namespace Rimshot
                 battle.AdvanceSong((float)elapsed);
         }
 
-        private void Dispatch(SongEventType type)
+        private void Dispatch(SongEventType type, int qtePattern = 0)
         {
             switch (type)
             {
@@ -247,7 +247,7 @@ namespace Rimshot
                     battle.PrepareSongAttack();
                     break;
                 case SongEventType.Qte:
-                    battle.StartSongChallenge();
+                    battle.StartChartChallenge(qtePattern);
                     break;
 
                 case SongEventType.SongEnd:

@@ -13,7 +13,10 @@ namespace Rimshot
         [SerializeField] private SongTimeUnit unit;
         [SerializeField, Min(0f)] private float position;
 
+        [SerializeField, Min(0)] private int qtePattern;
+
         public SongEventType Type => type;
+        public int QtePattern => qtePattern;
 
         public double Seconds(float bpm, double firstBeatOffset) => unit == SongTimeUnit.Beats
             ? firstBeatOffset + position * (60d / bpm)

@@ -70,8 +70,14 @@ namespace Rimshot
             SetRegularPlay(regularPlay);
             if (battle.Phase == BattlePhase.Qte)
             {
-                pattern = Patterns[nextPattern];
-                nextPattern = (nextPattern + 1) % Patterns.Length;
+                var authored = battle.SongChallengePattern - 1;
+                if (authored >= 0 && authored < Patterns.Length)
+                    pattern = Patterns[authored];
+                else
+                {
+                    pattern = Patterns[nextPattern];
+                    nextPattern = (nextPattern + 1) % Patterns.Length;
+                }
                 Progress = 0;
             }
             else
