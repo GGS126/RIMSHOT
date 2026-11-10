@@ -148,6 +148,15 @@ namespace Rimshot
             return true;
         }
 
+        public void ConfigureSong(SongBossSettings settings)
+        {
+            bossMaxHp = Mathf.Max(1, settings.BossHp);
+            playerMaxHp = Mathf.Max(1, settings.PlayerHp);
+            counterDamage = Mathf.Max(1, settings.CounterDamage);
+            attackDamage = Mathf.Max(1, settings.AttackDamage);
+            challengeSeconds = Mathf.Max(0.1f, settings.QteSeconds);
+        }
+
         public void Restart()
         {
             CounterImpactBoost = 0f;

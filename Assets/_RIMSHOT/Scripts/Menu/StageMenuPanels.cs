@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace Rimshot
 {
     [RequireComponent(typeof(StageMenuButton))]
-    public sealed class StageMenuPanels : MonoBehaviour
+    public sealed partial class StageMenuPanels : MonoBehaviour
     {
         internal static bool TutorialRequested;
         public static bool PerformancePaused { get; private set; }
@@ -37,13 +37,20 @@ namespace Rimshot
         {
             TutorialRequested = false;
             PerformancePaused = false;
+            selectedSong = null;
+            openSelectorOnLoad = false;
         }
 
         private void Awake()
         {
             navigator = GetComponent<StageMenuButton>();
             training = battle != null && TutorialRequested;
-            if (battle != null) TutorialRequested = false;
+            if (battle != null)
+            {
+                TutorialRequested = false;
+                if (!training) music.SelectSong(selectedSong);
+                selectedSong = null;
+            }
             if (training)
             {
                 music.enabled = false;
@@ -91,6 +98,8 @@ namespace Rimshot
                 pause.Enable();
             }
             CreateSettings();
+            if (battle == null && openSelectorOnLoad) ShowSongSelection();
+            if (battle != null && music.enabled) CreateScorePanels();
         }
 
         private void OnDestroy()
@@ -101,6 +110,7 @@ namespace Rimshot
 
         private void Update()
         {
+            UpdateScoreHud();
             if (pause == null) return;
             var pressed = pause.WasPressedThisFrame();
             if (countdownRemaining > 0f)

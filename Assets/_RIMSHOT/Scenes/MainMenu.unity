@@ -1902,6 +1902,9 @@ MonoBehaviour:
   flow: {fileID: 0}
   qte: {fileID: 0}
   metronome: {fileID: 1593626513}
+  songs:
+  - {fileID: 11400000, guid: 2e27aefed881d6040b84810d1701ac07, type: 2}
+  score: {fileID: 0}
 --- !u!1 &1946765622
 GameObject:
   m_ObjectHideFlags: 0

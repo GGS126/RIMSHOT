@@ -34,6 +34,8 @@ namespace Rimshot
         private double songStart;
         private double songEnd;
         private bool songWindowOpen;
+        public float PerfectWindowMs => perfectWindowMs;
+        public float GoodWindowMs => Mathf.Max(perfectWindowMs, goodWindowMs);
         public float Bpm => Mathf.Max(1f, songBpm ?? bpm);
         public bool BeatGuideRunning => !songBpm.HasValue || songWindowOpen;
         public double BeatInterval => 60d / Bpm;

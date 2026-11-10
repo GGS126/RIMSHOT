@@ -56,3 +56,77 @@ MonoBehaviour:
   - type: 4
     unit: 0
     position: 72.25
+  recordId: prototype-beat-120-v1
+  difficulty: "\uC5F0\uC2B5"
+  notes:
+  - beat: 2
+    instrument: 2
+  - beat: 4
+    instrument: 2
+  - beat: 6
+    instrument: 2
+  - beat: 8
+    instrument: 1
+  - beat: 10
+    instrument: 2
+  - beat: 12
+    instrument: 2
+  - beat: 14
+    instrument: 2
+  - beat: 16
+    instrument: 1
+  - beat: 34
+    instrument: 2
+  - beat: 36
+    instrument: 2
+  - beat: 38
+    instrument: 2
+  - beat: 40
+    instrument: 1
+  - beat: 58
+    instrument: 2
+  - beat: 60
+    instrument: 2
+  - beat: 62
+    instrument: 2
+  - beat: 64
+    instrument: 1
+  - beat: 82
+    instrument: 2
+  - beat: 84
+    instrument: 2
+  - beat: 86
+    instrument: 2
+  - beat: 88
+    instrument: 1
+  - beat: 106
+    instrument: 2
+  - beat: 108
+    instrument: 2
+  - beat: 110
+    instrument: 2
+  - beat: 112
+    instrument: 1
+  - beat: 114
+    instrument: 2
+  - beat: 116
+    instrument: 2
+  - beat: 118
+    instrument: 2
+  - beat: 120
+    instrument: 1
+  - beat: 122
+    instrument: 2
+  - beat: 124
+    instrument: 2
+  - beat: 126
+    instrument: 2
+  - beat: 128
+    instrument: 1
+  overrideBoss: 0
+  bossSettings:
+    BossHp: 0
+    PlayerHp: 0
+    CounterDamage: 0
+    AttackDamage: 0
+    QteSeconds: 0

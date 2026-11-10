@@ -37,6 +37,13 @@ namespace Rimshot
         public MusicState State { get; private set; }
         public double Position => position;
         public double Duration { get; private set; }
+        public double SongTimeAt(double dspTime) => scheduledPosition + (dspTime - scheduledDspTime);
+
+        public void SelectSong(SongData selected)
+        {
+            if (!initialized && selected != null && selected.Clip != null)
+                song = selected;
+        }
         public double Remaining => Math.Max(0d, Duration - position);
         public bool FeverCueActive => fever != null && fever.IsActive;
         public double AttackWarningRemaining => Math.Max(0d, attackDeadline - position);
@@ -74,6 +81,7 @@ namespace Rimshot
             focused = Application.isFocused;
             connected = true;
             battle.SetSongMode(true);
+            if (song.BossSettings is { } settings) battle.ConfigureSong(settings);
             battle.Restarted += RestartSong;
             battle.Restart();
         }
@@ -134,8 +142,7 @@ namespace Rimshot
                 .OrderBy(e => e.seconds)
                 .ThenBy(e => CuePriority(e.type))
                 .ToArray();
-            Duration = timeline.Where(e => e.type == SongEventType.SongEnd)
-                .Select(e => e.seconds).DefaultIfEmpty(clipDuration).Min();
+            Duration = song.Duration;
             nextEvent = 0;
             position = 0d;
             hasStarted = false;

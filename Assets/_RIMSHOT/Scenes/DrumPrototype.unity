@@ -8256,6 +8256,7 @@ GameObject:
   - component: {fileID: 2078513206}
   - component: {fileID: 2078513208}
   - component: {fileID: 2078513209}
+  - component: {fileID: 2078513210}
   m_Layer: 0
   m_Name: Battle HUD (World Space)
   m_TagString: Untagged
@@ -8377,6 +8378,30 @@ MonoBehaviour:
   flow: {fileID: 190858451}
   qte: {fileID: 10819757}
   metronome: {fileID: 875183742}
+  songs: []
+  score: {fileID: 2078513210}
+--- !u!114 &2078513210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078513204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 874365dd646736146954a51ebd5ae2f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.StageScore
+  perfectPoints: 100
+  goodPoints: 60
+  qtePoints: 300
+  comboStep: 10
+  maxComboBonus: 0.1
+  feverBonus: 0.25
+  rankS: 0.95
+  rankA: 0.85
+  rankB: 0.7
+  rankC: 0.5
 --- !u!1 &2086835214
 GameObject:
   m_ObjectHideFlags: 0

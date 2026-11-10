@@ -189,11 +189,13 @@ namespace Rimshot
             if (loading || (battle != null && (!battle.IsFinished || !battle.CanAcceptInput)))
                 return;
 
-            LoadScene(battle == null ? StageScene : MenuScene, false);
+            if (battle == null) GetComponent<StageMenuPanels>().ShowSongSelection();
+            else OpenMainMenu();
         }
 
         public void OpenTutorial() => LoadScene(StageScene, true);
         public void OpenMainMenu() => LoadScene(MenuScene, false);
+        public void OpenStage() => LoadScene(StageScene, false);
 
         private void LoadScene(string path, bool tutorial)
         {

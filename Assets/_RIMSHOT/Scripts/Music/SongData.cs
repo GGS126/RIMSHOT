@@ -20,6 +20,25 @@ namespace Rimshot
             : position;
     }
 
+    [Serializable]
+    public struct SongNote
+    {
+        [SerializeField, Min(0f)] private float beat;
+        [SerializeField] private DrumType instrument;
+        public float Beat => beat;
+        public DrumType Instrument => instrument;
+    }
+
+    [Serializable]
+    public struct SongBossSettings
+    {
+        [Min(1)] public int BossHp;
+        [Min(1)] public int PlayerHp;
+        [Min(1)] public int CounterDamage;
+        [Min(1)] public int AttackDamage;
+        [Min(0.1f)] public float QteSeconds;
+    }
+
     [CreateAssetMenu(menuName = "RIMSHOT/Song Data")]
     public sealed class SongData : ScriptableObject
     {
@@ -28,6 +47,38 @@ namespace Rimshot
         [SerializeField, Min(1f)] private float bpm = 120f;
         [SerializeField, Min(0f)] private float firstBeatOffset;
         [SerializeField] private SongEvent[] timeline;
+        [SerializeField] private string recordId;
+        [SerializeField] private string difficulty = "NORMAL";
+        [SerializeField] private SongNote[] notes;
+        [SerializeField] private bool overrideBoss;
+        [SerializeField] private SongBossSettings bossSettings;
+
+        public string RecordId => recordId;
+        public string Difficulty => difficulty;
+        public System.Collections.Generic.IReadOnlyList<SongNote> Notes => notes ?? Array.Empty<SongNote>();
+        public SongBossSettings? BossSettings => overrideBoss ? bossSettings : null;
+        public double Duration
+        {
+            get
+            {
+                if (clip == null) return 0d;
+                var length = (double)clip.samples / clip.frequency;
+                foreach (var cue in Timeline)
+                {
+                    if (cue.Type != SongEventType.SongEnd) continue;
+                    var seconds = cue.Seconds(Bpm, FirstBeatOffset);
+                    if (seconds >= 0d && seconds < length) length = seconds;
+                }
+                return length;
+            }
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (string.IsNullOrWhiteSpace(recordId)) recordId = Guid.NewGuid().ToString("N");
+        }
+#endif
 
         public string Title => title;
         public AudioClip Clip => clip;
