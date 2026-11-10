@@ -24,6 +24,9 @@ namespace Rimshot
         private UnityEngine.UI.Button next;
         private DrumPad[] pads;
         private Renderer[] bossRenderers;
+        private RectTransform guide;
+        private Vector3 centerPosition;
+        private Vector3 centerScale;
         private readonly HashSet<DrumType> instruments = new();
         private int step;
         private int hits;
@@ -33,7 +36,7 @@ namespace Rimshot
         private bool resetting;
 
         public void Initialize(BossBattle encounter, RhythmManager judge, FlowManager meter, QteSequence sequence,
-            AudioSource tick, UnityEngine.UI.Text heading, UnityEngine.UI.Text text,
+            AudioSource tick, RectTransform guidePanel, UnityEngine.UI.Text heading, UnityEngine.UI.Text text,
             UnityEngine.UI.Button back, UnityEngine.UI.Button forward)
         {
             battle = encounter;
@@ -41,6 +44,9 @@ namespace Rimshot
             flow = meter;
             qte = sequence;
             metronome = tick;
+            guide = guidePanel;
+            centerPosition = guide.position;
+            centerScale = guide.localScale;
             title = heading;
             instruction = text;
             previous = back;
@@ -78,8 +84,12 @@ namespace Rimshot
             initialFlow = flow.Current;
             if (step == 5) battle.PrepareSongAttack();
             if (step == 6) battle.StartSongChallenge();
+            var showBoss = step == 5 || step == 6;
             foreach (var visual in bossRenderers)
-                visual.forceRenderingOff = step != 5 && step != 6;
+                visual.forceRenderingOff = !showBoss;
+            guide.position = showBoss ? new Vector3(-1.50f, 2.08f, 2.6f) : centerPosition;
+            guide.rotation = showBoss ? Quaternion.Euler(0f, -26f, 0f) : Quaternion.identity;
+            guide.localScale = showBoss ? centerScale * .60f : centerScale;
             resetting = false;
             Refresh();
         }
