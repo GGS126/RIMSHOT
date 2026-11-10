@@ -24,6 +24,12 @@ namespace Rimshot
         private InputAction pause;
         private bool paused;
         private bool training;
+        private UnityEngine.UI.Text countdownLabel;
+        private float countdownRemaining;
+        private static Font menuFont;
+
+        public static Font MenuFont => menuFont != null
+            ? menuFont : menuFont = Resources.Load<Font>("Menu/NanumGothic-Regular");
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRoute()
@@ -45,8 +51,8 @@ namespace Rimshot
             if (battle == null)
             {
                 home = playButton.transform.parent.gameObject;
-                MakeButton((RectTransform)home.transform, "TUTORIAL", -145, -176, 250, navigator.OpenTutorial);
-                MakeButton((RectTransform)home.transform, "SETTINGS", 145, -176, 250, OpenSettings);
+                MakeButton((RectTransform)home.transform, "튜토리얼", -145, -176, 250, navigator.OpenTutorial);
+                MakeButton((RectTransform)home.transform, "설정", 145, -176, 250, OpenSettings);
                 var hint = home.transform.Find("Input Hint") as RectTransform;
                 if (hint != null) hint.anchoredPosition = new Vector2(0, -225);
             }
@@ -55,23 +61,24 @@ namespace Rimshot
                 var panel = NewPanel("Tutorial HUD", 890, 244, new Vector3(0, 2.48f, 3.3f), 2);
                 var title = Label(panel, "", 0, 80, 850, 42, 32);
                 var instruction = Label(panel, "", 0, 17, 850, 82, 25);
-                var previous = MakeButton(panel, "PREVIOUS", -272, -77, 245, () => GetComponent<StageTutorial>().Previous());
-                var next = MakeButton(panel, "NEXT", 0, -77, 245, () => GetComponent<StageTutorial>().Next());
-                MakeButton(panel, "MAIN MENU", 272, -77, 245, navigator.OpenMainMenu);
+                var previous = MakeButton(panel, "이전", -272, -77, 245, () => GetComponent<StageTutorial>().Previous());
+                var next = MakeButton(panel, "다음", 0, -77, 245, () => GetComponent<StageTutorial>().Next());
+                MakeButton(panel, "홈으로", 272, -77, 245, navigator.OpenMainMenu);
                 gameObject.AddComponent<StageTutorial>().Initialize(battle, rhythm, flow, qte, metronome, title, instruction, previous, next);
                 return;
             }
             else
             {
                 pausePanel = NewPanel("Pause Menu", 610, 450, new Vector3(0, 1.55f, 2f), 3);
-                Label(pausePanel, "PAUSED", 0, 165, 560, 55, 46);
-                MakeButton(pausePanel, "RESUME", 0, 83, 390, Resume);
-                MakeButton(pausePanel, "RESTART", 0, 15, 390, Restart);
-                MakeButton(pausePanel, "SETTINGS", 0, -53, 390, OpenSettings);
-                MakeButton(pausePanel, "MAIN MENU", 0, -121, 390, navigator.OpenMainMenu);
+                Label(pausePanel, "일시정지", 0, 165, 560, 55, 46);
+                MakeButton(pausePanel, "계속하기", 0, 83, 390, BeginResume);
+                MakeButton(pausePanel, "다시 시작", 0, 15, 390, Restart);
+                MakeButton(pausePanel, "설정", 0, -53, 390, OpenSettings);
+                MakeButton(pausePanel, "홈으로", 0, -121, 390, navigator.OpenMainMenu);
                 pausePanel.gameObject.SetActive(false);
                 pause = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/secondaryButton");
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
+                pause.AddBinding("<Keyboard>/escape");
                 pause.AddBinding("<Keyboard>/p");
 #endif
                 pause.Enable();
@@ -87,13 +94,29 @@ namespace Rimshot
 
         private void Update()
         {
-            if (pause == null || !pause.WasPressedThisFrame()) return;
+            if (pause == null) return;
+            var pressed = pause.WasPressedThisFrame();
+            if (countdownRemaining > 0f)
+            {
+                if (pressed)
+                {
+                    countdownRemaining = 0f;
+                    countdownLabel.transform.parent.gameObject.SetActive(false);
+                    pausePanel.gameObject.SetActive(true);
+                }
+                else if (Application.isFocused)
+                {
+                    AdvanceCountdown(Time.unscaledDeltaTime);
+                }
+                return;
+            }
+            if (!pressed) return;
             if (settingsPanel.gameObject.activeSelf)
             {
                 CloseSettings();
                 return;
             }
-            if (paused) Resume();
+            if (paused) BeginResume();
             else if (!battle.IsFinished && music.State != MusicState.Idle && music.State != MusicState.Ended)
             {
                 music.SetPaused(true);
@@ -102,6 +125,39 @@ namespace Rimshot
                 PerformancePaused = true;
                 pausePanel.gameObject.SetActive(true);
             }
+        }
+
+        private void BeginResume()
+        {
+#if UNITY_EDITOR || UNITY_STANDALONE
+            if (!paused || countdownRemaining > 0f) return;
+            if (countdownLabel == null)
+            {
+                var panel = NewPanel("Resume Countdown", 340, 245, new Vector3(0, 1.55f, 2f), 4);
+                Label(panel, "곧 다시 시작합니다", 0, 73, 310, 38, 23);
+                countdownLabel = Label(panel, "3", 0, -13, 280, 123, 108);
+            }
+            pausePanel.gameObject.SetActive(false);
+            countdownRemaining = 3f;
+            countdownLabel.text = "3";
+            countdownLabel.transform.parent.gameObject.SetActive(true);
+#else
+            Resume();
+#endif
+        }
+
+        private void AdvanceCountdown(float elapsed)
+        {
+            countdownRemaining = Mathf.Max(0f, countdownRemaining - elapsed);
+            if (countdownRemaining <= 0f)
+            {
+                countdownLabel.transform.parent.gameObject.SetActive(false);
+                Resume();
+                return;
+            }
+
+            var label = Mathf.CeilToInt(countdownRemaining).ToString();
+            if (countdownLabel.text != label) countdownLabel.text = label;
         }
 
         private void Resume()
@@ -135,8 +191,8 @@ namespace Rimshot
         private void CreateSettings()
         {
             settingsPanel = NewPanel("Settings", 850, 630, new Vector3(0, 1.55f, 2.1f), 4);
-            Label(settingsPanel, "SETTINGS", 0, 270, 760, 50, 42);
-            var names = new[] { "MASTER", "MUSIC", "DRUMS", "SFX", "CROWD", "INPUT TIMING", "HIT EFFECTS", "HAPTICS", "STAGE EFFECTS" };
+            Label(settingsPanel, "설정", 0, 270, 760, 50, 42);
+            var names = new[] { "전체 음량", "배경음악", "드럼", "효과음", "관객 소리", "입력 타이밍", "타격 VFX", "진동", "무대 연출" };
             for (var i = 0; i < names.Length; i++)
             {
                 var option = (PlayerSettings.Option)i;
@@ -156,7 +212,7 @@ namespace Rimshot
                 MakeButton(settingsPanel, "+", 277, y, 62, () => Step(1), 42);
                 Refresh();
             }
-            MakeButton(settingsPanel, "BACK", 0, -258, 330, CloseSettings);
+            MakeButton(settingsPanel, "뒤로", 0, -258, 330, CloseSettings);
             settingsPanel.gameObject.SetActive(false);
         }
 
@@ -194,7 +250,7 @@ namespace Rimshot
         private static UnityEngine.UI.Text Label(RectTransform parent, string text, float x, float y, float width, float height, int size)
         {
             var label = Rect("Label", parent, x, y, width, height).gameObject.AddComponent<UnityEngine.UI.Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = MenuFont;
             label.fontSize = size;
             label.alignment = TextAnchor.MiddleCenter;
             label.text = text;

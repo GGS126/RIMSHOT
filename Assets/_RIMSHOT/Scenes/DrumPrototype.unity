@@ -4485,7 +4485,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: ffd13d2fa9e07fa42ac7a544787b1231, type: 3}
     m_FontSize: 26
     m_FontStyle: 1
     m_BestFit: 0
@@ -4497,7 +4497,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: MAIN MENU
+  m_Text: "\uD648\uC73C\uB85C"
 --- !u!222 &1255540913
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4763,7 +4763,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: ffd13d2fa9e07fa42ac7a544787b1231, type: 3}
     m_FontSize: 29
     m_FontStyle: 1
     m_BestFit: 0
@@ -4775,7 +4775,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: PRESS A / X TO RESTART
+  m_Text: "\uB2E4\uC2DC \uC2DC\uC791   A / X"
 --- !u!222 &1313941914
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8361,7 +8361,6 @@ MonoBehaviour:
   rhythm: {fileID: 1366277860}
   flow: {fileID: 190858451}
   qte: {fileID: 10819757}
-  click: {fileID: 0}
   metronome: {fileID: 875183742}
 --- !u!1 &2086835214
 GameObject:

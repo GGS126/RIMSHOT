@@ -9,8 +9,8 @@ namespace Rimshot
         private const int Complete = 8;
         private static readonly string[] Titles =
         {
-            "GRIP & STICKS", "SIX INSTRUMENTS", "FREE PLAY", "FIND THE BEAT",
-            "BUILD FLOW", "BOSS WARNING", "COUNTER PATTERN", "FEVER", "PRACTICE COMPLETE"
+            "스틱 조작", "악기 익히기", "자유 연주", "박자 맞추기",
+            "FLOW 쌓기", "보스 공격 예고", "반격 패턴", "피버", "연습 완료"
         };
 
         private BossBattle battle;
@@ -156,15 +156,15 @@ namespace Rimshot
             title.text = $"{step + 1} / {Titles.Length}    {Titles[step]}";
             instruction.text = step switch
             {
-                0 => "Use both controllers as sticks. Strike the surface from above.\nSelect NEXT when ready.",
-                1 => $"Try each pad and right B for kick (PC: A S D F G Space).  {instruments.Count} / {pads.Length}",
-                2 => $"Hit any instrument four times.  {hits} / 4",
-                3 => $"Listen for the beat. PERFECT / GOOD score; MISS is outside the window.  {hits} / 3",
-                4 => "Keep hitting in time to raise FLOW by five. Inactivity drains FLOW.",
-                5 => "An amber warning means the boss is preparing. Select NEXT to practice the counter.",
-                6 => "Hit the highlighted drums in order before time runs out. Mistakes reset this exercise.",
-                7 => "FLOW 90% or a song cue can activate FEVER. Watch for brighter hits and crowd reactions.",
-                _ => "You're ready for the stadium. Select MAIN MENU to leave practice."
+                0 => "양손 컨트롤러를 스틱처럼 쥐고 위에서 아래로 드럼을 치세요.\n준비됐으면 다음을 누르세요.",
+                1 => $"드럼 다섯 개를 각각 치고 오른손 B로 킥을 연주하세요.\nPC: A S D F G Space  {instruments.Count} / {pads.Length}",
+                2 => $"아무 악기나 네 번 연주하세요.  {hits} / 4",
+                3 => $"메트로놈에 맞춰 PERFECT 또는 GOOD을 세 번 내세요.  {hits} / 3",
+                4 => "박자에 맞춰 FLOW를 5 올리세요. 쉬면 FLOW가 줄어듭니다.",
+                5 => "주황색 경고는 보스가 공격을 준비한다는 뜻입니다.\n다음을 눌러 반격을 연습하세요.",
+                6 => "시간 안에 강조된 악기를 순서대로 치세요.\n틀리면 이 단계부터 다시 시작합니다.",
+                7 => "FLOW가 90%에 도달하거나 곡의 지정 구간이 오면 피버가 발동합니다.\n타격 효과와 관객 반응이 강해집니다.",
+                _ => "연습을 마쳤습니다. 홈으로를 눌러 첫 화면으로 돌아가세요."
             };
             previous.gameObject.SetActive(step > 0);
             next.gameObject.SetActive(step == 0 || step == 5 || step == 7);

@@ -177,7 +177,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: ffd13d2fa9e07fa42ac7a544787b1231, type: 3}
     m_FontSize: 43
     m_FontStyle: 1
     m_BestFit: 0
@@ -189,7 +189,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: PLAY
+  m_Text: "\uAC8C\uC784 \uC2DC\uC791"
 --- !u!222 &203617263
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -866,7 +866,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: ffd13d2fa9e07fa42ac7a544787b1231, type: 3}
     m_FontSize: 21
     m_FontStyle: 0
     m_BestFit: 0
@@ -878,7 +878,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: AIM + TRIGGER  /  CLICK TO SELECT
+  m_Text: "VR: \uC870\uC900 \uD6C4 \uD2B8\uB9AC\uAC70   /   PC: \uB9C8\uC6B0\uC2A4
+    \uD074\uB9AD"
 --- !u!222 &789854934
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1250,7 +1251,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: ffd13d2fa9e07fa42ac7a544787b1231, type: 3}
     m_FontSize: 25
     m_FontStyle: 1
     m_BestFit: 0
@@ -1262,7 +1263,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: VR RHYTHM ACTION
+  m_Text: "VR \uB9AC\uB4EC \uC561\uC158"
 --- !u!222 &1353241216
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1900,7 +1901,6 @@ MonoBehaviour:
   rhythm: {fileID: 0}
   flow: {fileID: 0}
   qte: {fileID: 0}
-  click: {fileID: 0}
   metronome: {fileID: 1593626513}
 --- !u!1 &1946765622
 GameObject:
