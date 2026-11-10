@@ -60,6 +60,7 @@ namespace Rimshot
         private ControllerInput left;
         private ControllerInput right;
         private bool loading;
+        public bool ShowPointer { get; set; } = true;
 
         private void OnEnable()
         {
@@ -109,7 +110,7 @@ namespace Rimshot
             if (pointer != null)
             {
                 var useRight = rightButton != null || (leftButton == null && rightHand != null && rightHand.IsTracked);
-                pointer.enabled = hasButtons && (useRight || (leftHand != null && leftHand.IsTracked));
+                pointer.enabled = ShowPointer && hasButtons && (useRight || (leftHand != null && leftHand.IsTracked));
                 if (pointer.enabled)
                 {
                     var ray = useRight ? rightRay : leftRay;

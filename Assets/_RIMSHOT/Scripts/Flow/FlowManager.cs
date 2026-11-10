@@ -10,8 +10,8 @@ namespace Rimshot
         [SerializeField, Range(0f, 100f)] private float minimum = 0f;
         [SerializeField, Range(0f, 100f)] private float maximum = 100f;
         [SerializeField, Range(0f, 100f)] private float startingFlow = 50f;
-        [SerializeField, Min(0f)] private float perfectGain = 5f;
-        [SerializeField, Min(0f)] private float goodGain = 2f;
+        [SerializeField, Min(0f)] private float perfectGain = 3f;
+        [SerializeField, Min(0f)] private float goodGain = 1f;
         [SerializeField, Min(0f)] private float missLoss = 4f;
         [SerializeField, Min(0f)] private float idleDelaySeconds = 2f;
         [SerializeField, Min(0f)] private float idleLossPerSecond = 5f;

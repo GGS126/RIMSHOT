@@ -43,7 +43,13 @@ namespace Rimshot
             navigator = GetComponent<StageMenuButton>();
             training = battle != null && TutorialRequested;
             if (battle != null) TutorialRequested = false;
-            if (training) music.enabled = false;
+            if (training)
+            {
+                music.enabled = false;
+                navigator.ShowPointer = false;
+                var battleHud = GetComponent<Canvas>();
+                if (battleHud != null) battleHud.enabled = false;
+            }
         }
 
         private void Start()
@@ -58,7 +64,7 @@ namespace Rimshot
             }
             else if (training)
             {
-                var panel = NewPanel("Tutorial HUD", 890, 244, new Vector3(0, 2.48f, 3.3f), 2);
+                var panel = NewPanel("Tutorial HUD", 890, 244, new Vector3(0, 2.03f, 2.25f), 2);
                 var title = Label(panel, "", 0, 80, 850, 42, 32);
                 var instruction = Label(panel, "", 0, 17, 850, 82, 25);
                 var previous = MakeButton(panel, "이전", -272, -77, 245, () => GetComponent<StageTutorial>().Previous());

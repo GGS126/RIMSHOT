@@ -15,6 +15,24 @@ namespace Rimshot
         [SerializeField, Range(0f, 1f)] private float effectVolume = 0.78f;
         private AudioSource source;
         private BattlePhase lastPhase;
+        [SerializeField] private MusicManager music;
+        [SerializeField] private AudioClip patternCue;
+        private bool playedLeadBeat;
+
+        private void Update()
+        {
+            if (playedLeadBeat || lastPhase != BattlePhase.Prepare || music == null ||
+                music.State != MusicState.Playing || music.AttackWarningRemaining > music.BeatLength)
+                return;
+            playedLeadBeat = true;
+            PlayPatternCue(0.32f);
+        }
+
+        private void PlayPatternCue(float gain)
+        {
+            if (patternCue != null)
+                source.PlayOneShot(patternCue, gain * PlayerSettings.Get(PlayerSettings.Option.Sfx));
+        }
 
         private void Awake() => source = GetComponent<AudioSource>();
 
@@ -44,6 +62,8 @@ namespace Rimshot
             if (lastPhase == battle.Phase)
                 return;
             lastPhase = battle.Phase;
+            if (lastPhase == BattlePhase.Prepare) playedLeadBeat = false;
+            if (lastPhase == BattlePhase.Qte) PlayPatternCue(0.62f);
 
             var clip = battle.Phase switch
             {

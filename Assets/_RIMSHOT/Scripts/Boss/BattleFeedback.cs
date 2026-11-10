@@ -138,7 +138,7 @@ namespace Rimshot
                 if (beats != lastWarningBeat)
                 {
                     lastWarningBeat = beats;
-                    status.text = $"ATTACK INCOMING  |  {beats} BEATS";
+                    status.text = $"반격 패턴까지  {beats}박";
                 }
             }
 

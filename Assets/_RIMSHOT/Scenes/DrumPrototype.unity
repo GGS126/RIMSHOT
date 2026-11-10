@@ -332,7 +332,7 @@ MonoBehaviour:
   - {fileID: 2068179441}
   - {fileID: 866281837}
   - {fileID: 1560994352}
-  successFlow: 10
+  successFlow: 6
   failureFlow: 10
 --- !u!114 &10819758
 MonoBehaviour:
@@ -354,6 +354,8 @@ MonoBehaviour:
   feverStart: {fileID: 8300000, guid: 8f86dfdc438c9fc4b8a699c2740f1317, type: 3}
   feverEnd: {fileID: 8300000, guid: 650cd5d1ca8fefa428741bfc5347e1dc, type: 3}
   effectVolume: 0.78
+  music: {fileID: 677498068}
+  patternCue: {fileID: 8300000, guid: 8e43c99437ba0224492988a75d2c5705, type: 3}
 --- !u!82 &10819759
 AudioSource:
   m_ObjectHideFlags: 0
@@ -780,7 +782,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: ffd13d2fa9e07fa42ac7a544787b1231, type: 3}
     m_FontSize: 41
     m_FontStyle: 1
     m_BestFit: 0
@@ -1017,8 +1019,8 @@ MonoBehaviour:
   minimum: 0
   maximum: 100
   startingFlow: 50
-  perfectGain: 5
-  goodGain: 2
+  perfectGain: 3
+  goodGain: 1
   missLoss: 4
   idleDelaySeconds: 2
   idleLossPerSecond: 5
@@ -5476,6 +5478,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1494530663}
   - component: {fileID: 1494530664}
+  - component: {fileID: 1494530665}
   m_Layer: 0
   m_Name: Drum Kit (adjust height here)
   m_TagString: Untagged
@@ -5524,6 +5527,18 @@ MonoBehaviour:
   - {fileID: 2068179441}
   - {fileID: 1560994352}
   qte: {fileID: 10819757}
+--- !u!114 &1494530665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1494530662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69936313ab6ab6b469cc73084a4d0cd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.DrumKitHeight
 --- !u!1 &1527520126
 GameObject:
   m_ObjectHideFlags: 0

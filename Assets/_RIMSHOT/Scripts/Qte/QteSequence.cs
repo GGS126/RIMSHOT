@@ -10,7 +10,7 @@ namespace Rimshot
         [SerializeField] private RhythmManager rhythm;
         [SerializeField] private FlowManager flow;
         [SerializeField] private DrumPad[] instruments;
-        [SerializeField, Min(0f)] private float successFlow = 10f;
+        [SerializeField, Min(0f)] private float successFlow = 6f;
         [SerializeField, Min(0f)] private float failureFlow = 10f;
 
         private static readonly DrumType[][] Patterns =

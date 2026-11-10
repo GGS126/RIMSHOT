@@ -23,6 +23,7 @@ namespace Rimshot
         private UnityEngine.UI.Button previous;
         private UnityEngine.UI.Button next;
         private DrumPad[] pads;
+        private Renderer[] bossRenderers;
         private readonly HashSet<DrumType> instruments = new();
         private int step;
         private int hits;
@@ -44,6 +45,7 @@ namespace Rimshot
             instruction = text;
             previous = back;
             next = forward;
+            bossRenderers = battle.GetComponentsInChildren<Renderer>();
             pads = FindObjectsByType<DrumPad>(FindObjectsSortMode.None);
             foreach (var pad in pads) pad.Hit += OnHit;
             rhythm.Judged += OnJudged;
@@ -76,6 +78,8 @@ namespace Rimshot
             initialFlow = flow.Current;
             if (step == 5) battle.PrepareSongAttack();
             if (step == 6) battle.StartSongChallenge();
+            foreach (var visual in bossRenderers)
+                visual.forceRenderingOff = step != 5 && step != 6;
             resetting = false;
             Refresh();
         }
@@ -156,12 +160,12 @@ namespace Rimshot
             title.text = $"{step + 1} / {Titles.Length}    {Titles[step]}";
             instruction.text = step switch
             {
-                0 => "양손 컨트롤러를 스틱처럼 쥐고 위에서 아래로 드럼을 치세요.\n준비됐으면 다음을 누르세요.",
+                0 => "양손 컨트롤러를 스틱처럼 쥐고 위에서 아래로 드럼을 치세요.\n왼쪽 스틱 위·아래로 드럼 높이를 맞춘 뒤 다음을 누르세요.",
                 1 => $"드럼 다섯 개를 각각 치고 오른손 B로 킥을 연주하세요.\nPC: A S D F G Space  {instruments.Count} / {pads.Length}",
                 2 => $"아무 악기나 네 번 연주하세요.  {hits} / 4",
                 3 => $"메트로놈에 맞춰 PERFECT 또는 GOOD을 세 번 내세요.  {hits} / 3",
                 4 => "박자에 맞춰 FLOW를 5 올리세요. 쉬면 FLOW가 줄어듭니다.",
-                5 => "주황색 경고는 보스가 공격을 준비한다는 뜻입니다.\n다음을 눌러 반격을 연습하세요.",
+                5 => "주황색 경고가 뜨면 반격을 준비하세요.\n본게임에서는 예고 뒤 두 박자에 패턴이 나옵니다.",
                 6 => "시간 안에 강조된 악기를 순서대로 치세요.\n틀리면 이 단계부터 다시 시작합니다.",
                 7 => "FLOW가 90%에 도달하거나 곡의 지정 구간이 오면 피버가 발동합니다.\n타격 효과와 관객 반응이 강해집니다.",
                 _ => "연습을 마쳤습니다. 홈으로를 눌러 첫 화면으로 돌아가세요."
