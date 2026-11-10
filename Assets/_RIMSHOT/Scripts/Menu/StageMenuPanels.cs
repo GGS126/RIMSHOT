@@ -26,6 +26,7 @@ namespace Rimshot
         private bool training;
         private UnityEngine.UI.Text countdownLabel;
         private float countdownRemaining;
+        private bool restartAfterCountdown;
         private static Font menuFont;
 
         public static Font MenuFont => menuFont != null
@@ -78,7 +79,7 @@ namespace Rimshot
                 pausePanel = NewPanel("Pause Menu", 610, 450, new Vector3(0, 1.55f, 2f), 3);
                 Label(pausePanel, "일시정지", 0, 165, 560, 55, 46);
                 MakeButton(pausePanel, "계속하기", 0, 83, 390, BeginResume);
-                MakeButton(pausePanel, "다시 시작", 0, 15, 390, Restart);
+                MakeButton(pausePanel, "다시 시작", 0, 15, 390, () => BeginCountdown(restart: true));
                 MakeButton(pausePanel, "설정", 0, -53, 390, OpenSettings);
                 MakeButton(pausePanel, "홈으로", 0, -121, 390, navigator.OpenMainMenu);
                 pausePanel.gameObject.SetActive(false);
@@ -133,9 +134,10 @@ namespace Rimshot
             }
         }
 
-        private void BeginResume()
+        private void BeginResume() => BeginCountdown(restart: false);
+
+        private void BeginCountdown(bool restart)
         {
-#if UNITY_EDITOR || UNITY_STANDALONE
             if (!paused || countdownRemaining > 0f) return;
             if (countdownLabel == null)
             {
@@ -144,12 +146,10 @@ namespace Rimshot
                 countdownLabel = Label(panel, "3", 0, -13, 280, 123, 108);
             }
             pausePanel.gameObject.SetActive(false);
+            restartAfterCountdown = restart;
             countdownRemaining = 3f;
             countdownLabel.text = "3";
             countdownLabel.transform.parent.gameObject.SetActive(true);
-#else
-            Resume();
-#endif
         }
 
         private void AdvanceCountdown(float elapsed)
@@ -158,6 +158,7 @@ namespace Rimshot
             if (countdownRemaining <= 0f)
             {
                 countdownLabel.transform.parent.gameObject.SetActive(false);
+                if (restartAfterCountdown) battle.Restart();
                 Resume();
                 return;
             }
@@ -172,12 +173,6 @@ namespace Rimshot
             PerformancePaused = false;
             pausePanel.gameObject.SetActive(false);
             music.SetPaused(false);
-        }
-
-        private void Restart()
-        {
-            battle.Restart();
-            Resume();
         }
 
         private void OpenSettings()
