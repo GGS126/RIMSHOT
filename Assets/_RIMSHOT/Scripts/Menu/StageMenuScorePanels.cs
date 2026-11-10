@@ -125,10 +125,20 @@ namespace Rimshot
             var target = score.NextTime is { } time
                 ? $"목표  {score.TargetLabel}    {System.Math.Max(0d, time - music.Position):0.0}s"
                 : score.Count > 0 ? "목표 노트 완료" : "자유 연주";
+            if (score.UsesSections)
+            {
+                target = score.Mode switch
+                {
+                    PerformanceMode.BossQte => "BOSS QTE",
+                    PerformanceMode.Challenge => $"CHALLENGE  ·  {target}",
+                    PerformanceMode.Fill => $"FILL ZONE  ·  다양한 악기 연주  {score.FillVariety}종",
+                    _ => score.ChallengeLead is { } lead ? $"CHALLENGE 예고  ·  {lead:0.0}s" : "GROOVE  ·  자유 연주"
+                };
+            }
             SetText(targetLabel, qte.IsActive ? "QTE 진행 중" : target);
             var judgment = Time.unscaledTime < score.JudgmentUntil && score.LastGrade is { } grade
                 ? $"차트  {grade.ToString().ToUpperInvariant()}" : "";
-            SetText(chartFeedback, judgment);
+            SetText(chartFeedback, score.UsesSections && score.Mode != PerformanceMode.Challenge ? "" : judgment);
         }
 
         private static void SetText(UnityEngine.UI.Text label, string value)
@@ -150,6 +160,7 @@ namespace Rimshot
                 $"PERFECT {score.Perfect}    GOOD {score.Good}    MISS {score.Miss}\n" +
                 $"최대 콤보 {score.MaxCombo}    최고 FLOW {score.PeakFlow:0}\n" +
                 $"QTE {score.QteSuccess}/{score.QteAttempts}    성공률 {qteRate}\n" +
+                (score.UsesSections ? $"GROOVE +{score.GrooveBonus}    FILL +{score.FillBonus}\n" : "") +
                 (best ? "최고 기록 갱신" : " ");
             resultPanel.gameObject.SetActive(true);
         }

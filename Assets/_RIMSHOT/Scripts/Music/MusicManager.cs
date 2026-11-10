@@ -80,6 +80,7 @@ namespace Rimshot
                 return;
             focused = Application.isFocused;
             connected = true;
+            rhythm.UsesPerformanceRules = song.PerformanceSections.Count > 0;
             battle.SetSongMode(true);
             if (song.BossSettings is { } settings) battle.ConfigureSong(settings);
             battle.Restarted += RestartSong;
@@ -96,6 +97,7 @@ namespace Rimshot
             battle.SetSongMode(false);
             battle.SetSongInputBlocked(false);
             rhythm.ClearSongClock();
+            rhythm.UsesPerformanceRules = false;
             flow.SetTransportPaused(false);
             State = MusicState.Idle;
         }

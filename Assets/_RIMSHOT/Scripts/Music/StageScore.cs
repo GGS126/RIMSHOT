@@ -22,6 +22,7 @@ namespace Rimshot
             public double Time;
             public DrumType Instrument;
             public bool Resolved;
+            public bool Hit;
         }
 
         private Target[] targets = Array.Empty<Target>();
@@ -32,6 +33,31 @@ namespace Rimshot
         private QteSequence qte;
         private int first;
         private bool finished;
+        private CrowdHype crowd;
+        private int lastRewardBeat;
+        private int fillMask;
+        private float activeFillStart;
+        public int GrooveBonus { get; private set; }
+        public int FillBonus { get; private set; }
+        public int FillVariety { get; private set; }
+        public bool UsesSections => music.Song != null && music.Song.PerformanceSections.Count != 0;
+        public PerformanceMode Mode => qte.IsActive || battle.Phase == BattlePhase.Recovery
+            ? PerformanceMode.BossQte : ModeAt(music.Position, out _);
+
+        public double? ChallengeLead
+        {
+            get
+            {
+                if (!UsesSections) return null;
+                foreach (var section in music.Song.PerformanceSections)
+                {
+                    if (section.Mode != PerformanceMode.Challenge) continue;
+                    var lead = music.Song.FirstBeatOffset + section.StartBeat * music.BeatLength - music.Position;
+                    if (lead > 0d && lead <= music.BeatLength * 4d) return lead;
+                }
+                return null;
+            }
+        }
 
         public int Score { get; private set; }
         public int Combo { get; private set; }
@@ -61,6 +87,7 @@ namespace Rimshot
             battle = encounter;
             flow = meter;
             qte = sequence;
+            crowd = FindFirstObjectByType<CrowdHype>();
             rhythm.Judged += OnJudged;
             battle.Restarted += ResetScore;
             flow.ValueChanged += OnFlow;
@@ -84,12 +111,17 @@ namespace Rimshot
             var duration = song == null ? 0d : song.Duration;
             targets = song == null ? Array.Empty<Target>() : song.Notes
                 .Select(n => (Time: song.FirstBeatOffset + n.Beat * 60d / song.Bpm, n.Instrument))
-                .Where(n => n.Time >= 0d && n.Time < duration)
+                .Where(n => n.Time >= 0d && n.Time < duration &&
+                    (!UsesSections || (ModeAt(n.Time - GoodWindow, out _) == PerformanceMode.Challenge &&
+                        ModeAt(n.Time + GoodWindow, out _) == PerformanceMode.Challenge)))
                 .Distinct()
                 .OrderBy(n => n.Time)
                 .Select(n => new Target { Time = n.Time, Instrument = n.Instrument })
                 .ToArray();
             Score = Combo = MaxCombo = Perfect = Good = Miss = QteSuccess = QteAttempts = first = 0;
+            GrooveBonus = FillBonus = FillVariety = fillMask = 0;
+            lastRewardBeat = int.MinValue;
+            activeFillStart = -1f;
             PeakFlow = flow.Current;
             LastGrade = null;
             finished = false;
@@ -103,7 +135,14 @@ namespace Rimshot
         private void LateUpdate()
         {
             if (music != null && music.State == MusicState.Playing)
+            {
                 Expire(music.Position - TimingOffset);
+                if (ModeAt(music.Position, out var section) == PerformanceMode.Fill && activeFillStart != section.StartBeat)
+                {
+                    activeFillStart = section.StartBeat;
+                    fillMask = FillVariety = 0;
+                }
+            }
         }
 
         private void OnJudged(RhythmJudgment judgment)
@@ -111,6 +150,19 @@ namespace Rimshot
             if (finished || music.State != MusicState.Playing || qte.IsActive) return;
             var hit = music.SongTimeAt(judgment.Hit.DspTime) - TimingOffset;
             Expire(hit);
+            if (UsesSections)
+            {
+                if (battle.Phase == BattlePhase.Recovery) return;
+                var mode = ModeAt(hit, out var section);
+                if (crowd != null && judgment.Hit.Strength >= 0.7f &&
+                    judgment.Hit.Instrument is DrumType.Crash or DrumType.LeftCrash)
+                    crowd.AccentPerformance(music.Position);
+                if (mode != PerformanceMode.Challenge)
+                {
+                    RewardPerformance(judgment, hit, mode, section);
+                    return;
+                }
+            }
             var best = -1;
             var distance = double.PositiveInfinity;
             for (var i = 0; i < targets.Length; i++)
@@ -127,7 +179,7 @@ namespace Rimshot
             // The nearest note owns the input even after it was scored.
             if (best < 0 || targets[best].Resolved) return;
             var perfect = distance <= rhythm.PerfectWindowMs / 1000d + 1e-9;
-            targets[best].Resolved = true;
+            targets[best].Resolved = targets[best].Hit = true;
             if (perfect) Perfect++;
             else Good++;
             Combo++;
@@ -135,9 +187,84 @@ namespace Rimshot
             var multiplier = 1f + maxComboBonus * Mathf.Clamp01((Combo - 1f) / Mathf.Max(1, comboStep)) +
                 (music.FeverCueActive ? feverBonus : 0f);
             Score += Mathf.RoundToInt((perfect ? perfectPoints : goodPoints) * multiplier);
-            Feedback(perfect ? RhythmGrade.Perfect : RhythmGrade.Good);
+            var grade = perfect ? RhythmGrade.Perfect : RhythmGrade.Good;
+            if (UsesSections)
+            {
+                flow.ApplyAdjustment(perfect ? 2f : 0.75f);
+                if (crowd != null)
+                {
+                    crowd.ApplyGrade(grade);
+                    if (ModeAt(targets[best].Time, out var section) == PerformanceMode.Challenge &&
+                        ChallengeCleared(section))
+                        crowd.CelebrateChallenge();
+                }
+            }
+            Feedback(grade);
             AdvanceTarget();
             RefreshTarget();
+        }
+
+        private bool ChallengeCleared(PerformanceSection section)
+        {
+            var start = music.Song.FirstBeatOffset + section.StartBeat * music.BeatLength;
+            var end = music.Song.FirstBeatOffset + section.EndBeat * music.BeatLength;
+            foreach (var target in targets)
+            {
+                if (target.Time >= end) break;
+                if (target.Time >= start && !target.Hit) return false;
+            }
+            return true;
+        }
+
+        private PerformanceMode ModeAt(double time, out PerformanceSection active)
+        {
+            if (UsesSections)
+            {
+                var beat = (time - music.Song.FirstBeatOffset) / music.BeatLength;
+                foreach (var section in music.Song.PerformanceSections)
+                {
+                    if (beat < section.StartBeat || beat >= section.EndBeat) continue;
+                    active = section;
+                    return section.Mode;
+                }
+            }
+            active = default;
+            return PerformanceMode.Groove;
+        }
+
+        private void RewardPerformance(RhythmJudgment judgment, double hit, PerformanceMode mode, PerformanceSection section)
+        {
+            var beat = (int)Math.Floor((hit - music.Song.FirstBeatOffset) / music.BeatLength);
+            if (beat <= lastRewardBeat) return;
+            lastRewardBeat = beat;
+            if (mode == PerformanceMode.Fill)
+            {
+                if (activeFillStart != section.StartBeat)
+                {
+                    activeFillStart = section.StartBeat;
+                    fillMask = FillVariety = 0;
+                }
+                var instrument = 1 << (int)judgment.Hit.Instrument;
+                var varied = (fillMask & instrument) == 0;
+                fillMask |= instrument;
+                if (varied) FillVariety++;
+                var points = Mathf.Min(varied ? 15 : 3, 300 - FillBonus);
+                FillBonus += points;
+                Score += points;
+                flow.ApplyAdjustment(varied ? 0.8f : 0.15f);
+                if (crowd != null)
+                {
+                    crowd.ReactToPerformance(varied ? 2.2f : 0.25f);
+                    if (varied && FillVariety == 3) crowd.AccentPerformance(music.Position);
+                }
+                return;
+            }
+            var inTime = judgment.Grade != RhythmGrade.Miss;
+            var groovePoints = Mathf.Min(inTime ? 3 : 1, 240 - GrooveBonus);
+            GrooveBonus += groovePoints;
+            Score += groovePoints;
+            flow.ApplyAdjustment(inTime ? 0.35f : 0.1f);
+            if (crowd != null) crowd.ReactToPerformance(inTime ? 0.6f : 0.15f);
         }
 
         private void Expire(double time)
@@ -149,6 +276,11 @@ namespace Rimshot
                     targets[first].Resolved = true;
                     Miss++;
                     Combo = 0;
+                    if (UsesSections && !finished)
+                    {
+                        flow.ApplyAdjustment(-2f);
+                        if (crowd != null) crowd.ApplyGrade(RhythmGrade.Miss);
+                    }
                     Feedback(RhythmGrade.Miss);
                 }
                 AdvanceTarget();

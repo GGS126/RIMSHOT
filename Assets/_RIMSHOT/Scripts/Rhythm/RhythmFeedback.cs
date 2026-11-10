@@ -60,6 +60,7 @@ namespace Rimshot
 
         private void Show(RhythmJudgment result)
         {
+            if (rhythm.UsesPerformanceRules) return;
             if (judgmentText == null)
                 return;
 

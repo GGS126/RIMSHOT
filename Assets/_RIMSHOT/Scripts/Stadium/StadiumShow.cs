@@ -88,6 +88,11 @@ namespace Rimshot
             var effects = intensity * PlayerSettings.Get(PlayerSettings.Option.Stage);
             var tint = Color.Lerp(baseTint, success ? Counter : Failure, resultWeight);
             var brightness = terminal ? 0.90f : Mathf.Lerp(0.82f, 0.98f, pulse);
+            if (!terminal && !anticipation)
+            {
+                var accent = Mathf.Clamp01((float)((hype.PerformanceAccentUntil - music.Position) / 0.65d));
+                tint = Color.Lerp(tint, Victory, accent * 0.18f);
+            }
             properties.SetColor(StageTint, Color.Lerp(Idle, tint * brightness, effects));
             stageTrim.SetPropertyBlock(properties);
 

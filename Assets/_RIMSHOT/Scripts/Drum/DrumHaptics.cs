@@ -58,11 +58,11 @@ namespace Rimshot
         private void OnHit(DrumHit hit)
         {
             var action = hit.Hand == DrumHand.Left ? left : hit.Hand == DrumHand.Right ? right : null;
-            var force = DrumVoice.Strength(hit.Instrument, hit.Speed);
+            var force = hit.Strength;
             var weight = hit.Instrument switch
             {
                 DrumType.HiHat => 0.62f,
-                DrumType.Crash => 0.76f,
+                DrumType.Crash or DrumType.LeftCrash => 0.76f,
                 DrumType.Kick => 1.15f,
                 DrumType.Snare => 1f,
                 _ => 0.88f

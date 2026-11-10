@@ -56,6 +56,7 @@ namespace Rimshot
                 DrumType.Tom1 => "d",
                 DrumType.Tom2 => "f",
                 DrumType.Crash => "g",
+                DrumType.LeftCrash => "h",
                 DrumType.Kick => "space",
                 _ => null
             };

@@ -54,6 +54,7 @@ namespace Rimshot
         {
             Value = Mathf.Clamp(initialHype, 0, 100);
             streak = 0;
+            PerformanceAccentUntil = double.NegativeInfinity;
             lastPhase = battle.Phase;
         }
 
@@ -62,7 +63,27 @@ namespace Rimshot
             if (battle.IsFinished)
                 return;
 
-            switch (judgment.Grade)
+            if (!rhythm.UsesPerformanceRules) ApplyGrade(judgment.Grade);
+        }
+
+        public double PerformanceAccentUntil { get; private set; } = double.NegativeInfinity;
+
+        public void ReactToPerformance(float gain) => Change(gain);
+
+        public void CelebrateChallenge()
+        {
+            Change(4f);
+            Cue?.Invoke(CrowdCue.Cheer);
+        }
+
+        public void AccentPerformance(double position)
+        {
+            if (position >= PerformanceAccentUntil) PerformanceAccentUntil = position + 0.65d;
+        }
+
+        public void ApplyGrade(RhythmGrade grade)
+        {
+            switch (grade)
             {
                 case RhythmGrade.Perfect:
                     Change(perfectGain);

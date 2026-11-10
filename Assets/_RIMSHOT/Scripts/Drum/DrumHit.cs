@@ -20,6 +20,7 @@ namespace Rimshot
         public DrumType Instrument { get; }
         public DrumStick Stick { get; }
         public float Speed { get; }
+        public float Strength => Pad != null ? Pad.StrikeStrength(Speed) : 0f;
         public double DspTime { get; }
         public Vector3 Position { get; }
         public DrumHand Hand { get; }

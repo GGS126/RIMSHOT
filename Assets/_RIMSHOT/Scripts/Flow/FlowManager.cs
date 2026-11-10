@@ -112,6 +112,7 @@ namespace Rimshot
             Advance(Time.unscaledTimeAsDouble);
             idleSeconds = 0d;
             SetDecaying(false);
+            if (rhythm.UsesPerformanceRules) return;
             var delta = judgment.Grade switch
             {
                 RhythmGrade.Perfect => perfectGain,

@@ -20,6 +20,7 @@ namespace Rimshot
         };
 
         private Vector3 previousTip;
+        private Vector3? previousVelocity;
         private double previousTipDspTime;
         private bool hasPreviousTip;
 
@@ -48,9 +49,14 @@ namespace Rimshot
             var displacement = currentTip - from;
             if (!hadPreviousTip || dt <= 0 || dt > maximumSampleGap || pads == null ||
                 displacement.sqrMagnitude > maximumSampleDistance * maximumSampleDistance)
+            {
+                previousVelocity = null;
                 return;
+            }
 
             var velocity = displacement / dt;
+            var prior = previousVelocity ?? velocity;
+            previousVelocity = velocity;
             DrumPad first = null;
             var earliest = float.PositiveInfinity;
             foreach (var pad in pads)
@@ -67,7 +73,11 @@ namespace Rimshot
             {
                 // 같은 스윙의 공간 교차 비율로 DSP 타격 시각도 보간한다.
                 var hitDspTime = currentDspTime - System.Math.Max(0d, currentDspTime - fromDspTime) * (1d - earliest);
-                first.TryPlayHit(velocity.magnitude, this, hitDspTime, Vector3.LerpUnclamped(from, currentTip, earliest));
+                var normal = first.transform.up;
+                var previousDown = Mathf.Clamp(-Vector3.Dot(prior, normal), 0f, 8f);
+                var currentDown = Mathf.Clamp(-Vector3.Dot(velocity, normal), 0f, 8f);
+                var speed = Mathf.Lerp(currentDown, previousDown, 0.25f);
+                first.TryPlayHit(speed, this, hitDspTime, Vector3.LerpUnclamped(from, currentTip, earliest));
             }
         }
     }

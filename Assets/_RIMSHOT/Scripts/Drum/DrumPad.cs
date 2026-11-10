@@ -14,6 +14,12 @@ namespace Rimshot
         [SerializeField, Min(0)] private float cooldown = 0.035f;
         [SerializeField, Min(0.01f)] private float flashDuration = 0.12f;
 
+        [SerializeField, Min(0f)] private float softStrikeSpeed = 0.8f;
+        [SerializeField, Min(0.1f)] private float hardStrikeSpeed = 6.5f;
+
+        public float StrikeStrength(float speed) => DrumVoice.Strength(instrument, speed,
+            softStrikeSpeed, Mathf.Max(softStrikeSpeed + 0.1f, hardStrikeSpeed));
+
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private MaterialPropertyBlock properties;
         private AudioSource audioSource;
@@ -80,7 +86,7 @@ namespace Rimshot
 
             lastHit = now;
             flashing = true;
-            var strength = DrumVoice.Strength(instrument, speed);
+            var strength = StrikeStrength(speed);
             if ((drumVoice == null || !drumVoice.Play(strength)) && strikeSound != null)
                 audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Drums));
             flashColor = Color.Lerp(baseColor, hitColor, Mathf.Lerp(0.30f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Impact));

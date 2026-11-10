@@ -36,7 +36,7 @@ namespace Rimshot
 
         private void Show(DrumHit hit)
         {
-            strength = DrumVoice.Strength(hit.Instrument, hit.Speed);
+            strength = hit.Strength;
             feverBoost = fever == null ? 0f : fever.ActiveIntensity;
             elapsed = 0f;
             active = true;

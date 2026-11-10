@@ -23,6 +23,16 @@ namespace Rimshot
             : position;
     }
 
+    public enum PerformanceMode { Groove, Challenge, Fill, BossQte }
+
+    [Serializable]
+    public struct PerformanceSection
+    {
+        [Min(0f)] public float StartBeat;
+        [Min(0f)] public float EndBeat;
+        public PerformanceMode Mode;
+    }
+
     [Serializable]
     public struct SongNote
     {
@@ -56,6 +66,10 @@ namespace Rimshot
         [SerializeField] private bool overrideBoss;
         [SerializeField] private SongBossSettings bossSettings;
 
+        [SerializeField] private PerformanceSection[] performanceSections;
+
+        public System.Collections.Generic.IReadOnlyList<PerformanceSection> PerformanceSections =>
+            performanceSections ?? Array.Empty<PerformanceSection>();
         public string RecordId => recordId;
         public string Difficulty => difficulty;
         public System.Collections.Generic.IReadOnlyList<SongNote> Notes => notes ?? Array.Empty<SongNote>();

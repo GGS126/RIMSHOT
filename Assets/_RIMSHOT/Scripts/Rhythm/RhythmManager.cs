@@ -24,6 +24,7 @@ namespace Rimshot
 
     public sealed class RhythmManager : MonoBehaviour
     {
+        public bool UsesPerformanceRules { get; internal set; }
         [SerializeField, Min(1f)] private float bpm = 120f;
         [SerializeField, Min(0f)] private float perfectWindowMs = 70f;
         [SerializeField, Min(0f)] private float goodWindowMs = 150f;

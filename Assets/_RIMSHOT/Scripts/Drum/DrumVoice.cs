@@ -33,20 +33,21 @@ namespace Rimshot
             }
         }
 
-        public static float Strength(DrumType instrument, float speed)
+        public static float Strength(DrumType instrument, float speed, float softSpeed = 0.8f, float hardSpeed = 6.5f)
         {
             if (instrument == DrumType.Kick)
                 return 0.66f;
             if (float.IsNaN(speed) || float.IsInfinity(speed))
                 return 0f;
-            return Mathf.InverseLerp(0.8f, 6.5f, speed);
+            return Mathf.InverseLerp(softSpeed, hardSpeed, speed);
         }
 
         public bool Play(float strength)
         {
-            var clip = strength < 0.48f ? softClip : hardClip;
+            var hardAttack = strength >= 0.7f || (strength >= 0.35f && variation % 2 == 0);
+            var clip = hardAttack ? hardClip : softClip;
             if (clip == null)
-                clip = strength < 0.48f ? hardClip : softClip;
+                clip = hardAttack ? softClip : hardClip;
             if (clip == null || voices == null)
                 return false;
 
