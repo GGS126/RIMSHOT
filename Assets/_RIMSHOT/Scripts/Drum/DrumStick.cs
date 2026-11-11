@@ -19,17 +19,66 @@ namespace Rimshot
             _ => DrumHand.None
         };
 
+        [SerializeField] private Transform impactVisual;
+        [SerializeField] private BossBattle battle;
+        private Vector3 visualRest;
+        private float impactAge;
+        private float impactStrength;
+
         private readonly System.Collections.Generic.HashSet<DrumPad> blockedPads = new();
         private Vector3 previousTip;
         private Vector3? previousVelocity;
         private double previousTipDspTime;
         private bool hasPreviousTip;
 
-        private void OnDisable() => hasPreviousTip = false;
+        private void Awake()
+        {
+            if (impactVisual != null) visualRest = impactVisual.localPosition;
+        }
+
+        private void OnEnable()
+        {
+            if (battle != null) battle.Restarted += ResetImpact;
+        }
+
+        private void OnDisable()
+        {
+            if (battle != null) battle.Restarted -= ResetImpact;
+            hasPreviousTip = false;
+            ResetImpact();
+        }
+
+        internal void ShowImpact(float strength)
+        {
+            if (impactVisual == null || strength <= 0f) return;
+            impactStrength = Mathf.Max(impactStrength, strength);
+            impactAge = 0f;
+            impactVisual.localPosition = visualRest - Vector3.forward * (.0015f + .004f * impactStrength);
+        }
+
+        private void ResetImpact()
+        {
+            impactStrength = 0f;
+            if (impactVisual != null) impactVisual.localPosition = visualRest;
+        }
+
+        private void UpdateImpact()
+        {
+            if (impactStrength <= 0f || StageMenuPanels.PerformancePaused) return;
+            impactAge += Time.unscaledDeltaTime;
+            if (impactAge >= .09f)
+            {
+                ResetImpact();
+                return;
+            }
+            impactVisual.localPosition = visualRest - Vector3.forward * (.0015f + .004f * impactStrength) *
+                (1f - Mathf.SmoothStep(0f, 1f, impactAge / .09f));
+        }
         private void OnApplicationPause(bool paused) => hasPreviousTip = false;
 
         private void LateUpdate()
         {
+            UpdateImpact();
             if (controller == null || !controller.IsTracked || tip == null)
             {
                 hasPreviousTip = false;

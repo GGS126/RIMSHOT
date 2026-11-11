@@ -7,30 +7,37 @@ namespace Rimshot
         [SerializeField] private DrumPad pad;
         [SerializeField] private Transform marker;
         [SerializeField] private Transform cymbalSurface;
+        [SerializeField] private Transform headVisual;
         [SerializeField] private FeverMode fever;
-        private float feverBoost;
+        [SerializeField] private BossBattle battle;
 
         private Quaternion rest;
+        private Vector3 headRest;
+        private Vector2 tilt;
+        private Vector2 tiltSpeed;
+        private float headOffset;
+        private float headSpeed;
         private float elapsed;
         private float strength;
+        private float feverBoost;
         private bool active;
 
         private void Awake()
         {
-            if (cymbalSurface != null)
-                rest = cymbalSurface.localRotation;
+            if (cymbalSurface != null) rest = cymbalSurface.localRotation;
+            if (headVisual != null) headRest = headVisual.localPosition;
         }
 
         private void OnEnable()
         {
-            if (pad != null)
-                pad.Hit += Show;
+            if (pad != null) pad.Hit += Show;
+            if (battle != null) battle.Restarted += ResetVisual;
         }
 
         private void OnDisable()
         {
-            if (pad != null)
-                pad.Hit -= Show;
+            if (pad != null) pad.Hit -= Show;
+            if (battle != null) battle.Restarted -= ResetVisual;
             ResetVisual();
         }
 
@@ -38,52 +45,100 @@ namespace Rimshot
         {
             strength = hit.Strength;
             feverBoost = fever == null ? 0f : fever.ActiveIntensity;
+            var amount = PlayerSettings.Get(PlayerSettings.Option.Impact);
             elapsed = 0f;
             active = true;
+
+            if (cymbalSurface != null)
+            {
+                var point = transform.InverseTransformPoint(hit.Position);
+                var direction = new Vector2(point.z, -point.x);
+                if (direction.sqrMagnitude < .00001f) direction = new Vector2(1f, .26f);
+                var impulse = Mathf.Lerp(62f, 410f, strength) * amount;
+                if (pad.Instrument == DrumType.HiHat) impulse *= .46f;
+                tiltSpeed = Vector2.ClampMagnitude(tiltSpeed + direction.normalized * impulse, 510f);
+            }
+            if (headVisual != null)
+                headSpeed = Mathf.Max(-.48f, headSpeed - Mathf.Lerp(.055f, .39f, strength) * amount);
+            if (hit.Stick != null) hit.Stick.ShowImpact(strength * amount);
+
             if (marker != null)
             {
-                marker.position = hit.Position + transform.up * 0.012f;
-                marker.gameObject.SetActive(true);
+                marker.position = hit.Position + transform.up * .008f;
+                marker.gameObject.SetActive(amount > 0f);
             }
-            UpdateVisual();
+            UpdateMarker();
         }
 
         private void Update()
         {
-            if (!active)
-                return;
-            elapsed += Time.unscaledDeltaTime;
-            if (elapsed >= (cymbalSurface != null ? 0.24f : 0.13f))
-            {
-                ResetVisual();
-                return;
-            }
-            UpdateVisual();
+            if (!active || StageMenuPanels.PerformancePaused) return;
+            AdvanceVisual(Time.unscaledDeltaTime);
         }
 
-        private void UpdateVisual()
+        private void AdvanceVisual(float delta)
         {
-            if (marker != null)
-            {
-                var life = Mathf.Clamp01(elapsed / 0.11f);
-                var size = Mathf.Lerp(0.028f, 0.073f, strength) * (1f + 0.65f * life) * (1f + 0.65f * feverBoost) * PlayerSettings.Get(PlayerSettings.Option.Impact);
-                marker.localScale = new Vector3(size, 0.002f * (1f - life), size);
-                marker.gameObject.SetActive(life < 1f);
-            }
+            elapsed += delta;
             if (cymbalSurface != null)
             {
-                var angle = Mathf.Lerp(2f, 7f, strength) * Mathf.Sin(elapsed * 43f) * (1f - elapsed / 0.24f) * PlayerSettings.Get(PlayerSettings.Option.Impact);
-                cymbalSurface.localRotation = rest * Quaternion.Euler(angle, 0f, angle * 0.4f);
+                var hiHat = pad.Instrument == DrumType.HiHat;
+                var x = tilt.x;
+                var y = tilt.y;
+                var speedX = tiltSpeed.x;
+                var speedY = tiltSpeed.y;
+                AdvanceSpring(ref x, ref speedX, delta, hiHat ? 47f : 32f, hiHat ? 19f : 8f);
+                AdvanceSpring(ref y, ref speedY, delta, hiHat ? 47f : 32f, hiHat ? 19f : 8f);
+                tilt = Vector2.ClampMagnitude(new Vector2(x, y), hiHat ? 4f : 11f);
+                tiltSpeed = new Vector2(speedX, speedY);
+                cymbalSurface.localRotation = rest * Quaternion.Euler(tilt.x, 0f, tilt.y);
             }
+            if (headVisual != null)
+            {
+                AdvanceSpring(ref headOffset, ref headSpeed, delta, 82f, 24f);
+                headVisual.localPosition = headRest + Vector3.up * Mathf.Clamp(headOffset, -.006f, .003f);
+            }
+
+            UpdateMarker();
+            if (elapsed >= .8f || (elapsed > .18f && tilt.sqrMagnitude < .004f &&
+                tiltSpeed.sqrMagnitude < .16f && Mathf.Abs(headSpeed) < .003f))
+                ResetVisual();
+        }
+
+        // An analytic damped oscillator keeps the response stable across different frame rates.
+        private static void AdvanceSpring(ref float position, ref float velocity, float dt, float rate, float damping)
+        {
+            var fade = Mathf.Exp(-damping * dt);
+            var sine = Mathf.Sin(rate * dt);
+            var cosine = Mathf.Cos(rate * dt);
+            var cross = (velocity + damping * position) / rate;
+            var next = (position * cosine + cross * sine) * fade;
+            velocity = (-position * rate * sine + cross * rate * cosine) * fade - damping * next;
+            position = next;
+        }
+
+        private void UpdateMarker()
+        {
+            if (marker == null) return;
+            var life = Mathf.Clamp01(elapsed / Mathf.Lerp(.075f, .15f, strength));
+            var amount = PlayerSettings.Get(PlayerSettings.Option.Impact);
+            if (life >= 1f || amount <= 0f)
+            {
+                if (marker.gameObject.activeSelf) marker.gameObject.SetActive(false);
+                return;
+            }
+            var size = Mathf.Lerp(.031f, cymbalSurface != null ? .16f : .10f, strength) *
+                (1f + .55f * life) * (1f + .3f * feverBoost) * amount;
+            marker.localScale = new Vector3(size, 1f, size);
         }
 
         private void ResetVisual()
         {
             active = false;
-            if (marker != null)
-                marker.gameObject.SetActive(false);
-            if (cymbalSurface != null)
-                cymbalSurface.localRotation = rest;
+            tilt = tiltSpeed = Vector2.zero;
+            headOffset = headSpeed = 0f;
+            if (marker != null) marker.gameObject.SetActive(false);
+            if (cymbalSurface != null) cymbalSurface.localRotation = rest;
+            if (headVisual != null) headVisual.localPosition = headRest;
         }
     }
 }
