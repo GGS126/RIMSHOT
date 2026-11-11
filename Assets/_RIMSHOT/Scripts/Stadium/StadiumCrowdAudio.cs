@@ -86,7 +86,7 @@ namespace Rimshot
 
         private void OnCue(CrowdCue cue)
         {
-            if (music.State != MusicState.Playing && cue != CrowdCue.Victory)
+            if (music.State != MusicState.Playing && cue is not (CrowdCue.Victory or CrowdCue.Finale))
                 return;
             switch (cue)
             {
@@ -94,6 +94,7 @@ namespace Rimshot
                 case CrowdCue.Cheer: PlayReaction(cheer, 3, 0.47f); break;
                 case CrowdCue.Fever: PlayReaction(fever, 4, 0.48f); break;
                 case CrowdCue.Victory: PlayReaction(victory, 5, 0.55f); break;
+                case CrowdCue.Finale: PlayReaction(victory, 5, 0.42f); break;
             }
         }
 

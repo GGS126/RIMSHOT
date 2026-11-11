@@ -46,11 +46,15 @@ Shader "Rimshot/Stadium Surface"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 float3 positionOS = input.position.xyz;
+                half crowdShade = 1;
                 if (input.motion.w > 0)
                 {
+                    float distanceSq = dot(positionOS.xz, positionOS.xz);
+                    half far = smoothstep(34, 80, distanceSq);
+                    crowdShade = lerp(1, .43, far);
                     float phase = _SongBeat * input.motion.y * 3.141593 + input.motion.x;
                     float wave = sin(phase);
-                    if (abs(input.motion.z) > 0)
+                    if (abs(input.motion.z) > 0 && distanceSq < 70)
                     {
                         float clap = smoothstep(0.22, 0.48, _Motion);
                         float cheer = smoothstep(0.53, 0.9, _Motion);
@@ -62,11 +66,11 @@ Shader "Rimshot/Stadium Surface"
                         positionOS.xy = input.shoulder.xy + float2(c * arm.x - s * arm.y, s * arm.x + c * arm.y);
                         positionOS.z -= (0.08 + 0.04 * wave) * clap;
                     }
-                    positionOS.y += (0.012 + 0.095 * _Motion) * (0.5 + 0.5 * wave);
-                    positionOS.x += 0.04 * _Motion * sin(phase * 0.64);
+                    positionOS.y += (0.012 + 0.095 * _Motion) * (0.5 + 0.5 * wave) * (1 - .75 * far);
+                    positionOS.x += 0.04 * _Motion * sin(phase * 0.64) * (1 - far);
                 }
                 output.position = TransformObjectToHClip(positionOS);
-                output.color = input.color.rgb * _StageTint.rgb;
+                output.color = input.color.rgb * _StageTint.rgb * crowdShade;
                 return output;
             }
 

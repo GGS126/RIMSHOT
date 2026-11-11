@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Rimshot
 {
-    public enum CrowdCue { Clap, Cheer, Fever, Victory }
+    public enum CrowdCue { Clap, Cheer, Fever, Victory, Finale }
 
     public sealed class CrowdHype : MonoBehaviour
     {
@@ -125,6 +125,7 @@ namespace Rimshot
             if (lastPhase == battle.Phase)
                 return;
             lastPhase = battle.Phase;
+            if (lastPhase == BattlePhase.SongEnded) Cue?.Invoke(CrowdCue.Finale);
             if (lastPhase != BattlePhase.Victory)
                 return;
             Value = 100;
