@@ -4,9 +4,9 @@ namespace Rimshot
 {
     public static class PlayerSettings
     {
-        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo }
+        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo, StrikeSensitivity, StrikeThreshold, StrikeDynamics }
         private const string Prefix = "Rimshot.Settings.";
-        private static readonly float[] Values = new float[(int)Option.HudCombo + 1];
+        private static readonly float[] Values = new float[(int)Option.StrikeDynamics + 1];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Reload()
@@ -41,6 +41,7 @@ namespace Rimshot
             {
                 Option.Timing => Mathf.Clamp(value, -150f, 150f),
                 Option.HudScale => Mathf.Clamp(value, .8f, 1.2f),
+                Option.StrikeSensitivity or Option.StrikeThreshold => Mathf.Clamp(value, .65f, 1.45f),
                 Option.HudBrightness => Mathf.Clamp(value, .55f, 1f),
                 Option.HudJudgment or Option.HudCombo => value >= .5f ? 1f : 0f,
                 _ => Mathf.Clamp01(value)

@@ -154,6 +154,11 @@ namespace Rimshot
                 return;
             }
             if (!pressed) return;
+            if (strikeSettingsPanel != null && strikeSettingsPanel.gameObject.activeSelf)
+            {
+                CloseStrikeSettings();
+                return;
+            }
             if (settingsPanel.gameObject.activeSelf || (hudSettingsPanel != null && hudSettingsPanel.gameObject.activeSelf))
             {
                 if (hudSettingsPanel != null && hudSettingsPanel.gameObject.activeSelf) CloseHudSettings();
@@ -250,8 +255,9 @@ namespace Rimshot
                 MakeButton(settingsPanel, "+", 277, y, 62, () => Step(1), 42);
                 Refresh();
             }
-            MakeButton(settingsPanel, "뒤로", -160, -258, 260, CloseSettings);
-            MakeButton(settingsPanel, "HUD 설정", 160, -258, 260, OpenHudSettings);
+            MakeButton(settingsPanel, "뒤로", -260, -258, 220, CloseSettings);
+            MakeButton(settingsPanel, "타격 설정", 0, -258, 220, OpenStrikeSettings);
+            MakeButton(settingsPanel, "HUD 설정", 260, -258, 220, OpenHudSettings);
             settingsPanel.gameObject.SetActive(false);
         }
 

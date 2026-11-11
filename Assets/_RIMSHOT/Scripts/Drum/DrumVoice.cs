@@ -14,15 +14,16 @@ namespace Rimshot
         private int nextVoice;
         private int variation;
         private bool cymbal;
+        private DrumType instrument;
         private static readonly float[] PitchOffsets = { -.014f, .006f, .012f, -.004f, .002f };
 
         private void Awake()
         {
             var template = GetComponent<AudioSource>();
             var pad = GetComponent<DrumPad>();
-            var type = pad != null ? pad.Instrument : DrumType.Unassigned;
-            cymbal = type is DrumType.Crash or DrumType.LeftCrash;
-            template.priority = cymbal ? 95 : 75;
+            instrument = pad != null ? pad.Instrument : DrumType.Unassigned;
+            cymbal = instrument is DrumType.Crash or DrumType.LeftCrash;
+            template.priority = cymbal ? 90 : 72;
             voices = new AudioSource[polyphony];
             voices[0] = template;
             for (var i = 1; i < voices.Length; i++)
@@ -51,7 +52,9 @@ namespace Rimshot
 
         public bool Play(float strength)
         {
-            var hardAttack = strength >= 0.66f || (strength >= 0.38f && variation % 3 == 1);
+            strength = Mathf.Clamp01(strength);
+            var layerBlend = Mathf.InverseLerp(.34f, .70f, strength);
+            var hardAttack = layerBlend > (variation + .5f) / PitchOffsets.Length;
             var clip = hardAttack ? hardClip : softClip;
             if (clip == null)
                 clip = hardAttack ? softClip : hardClip;
@@ -90,9 +93,11 @@ namespace Rimshot
             if (voice.isPlaying)
                 voice.Stop();
             voice.clip = clip;
-            voice.pitch = Mathf.Lerp(0.972f, 1.02f, strength) + PitchOffsets[variation];
+            var crashOffset = instrument == DrumType.LeftCrash ? -.018f : 0f;
+            voice.pitch = Mathf.Lerp(0.972f, 1.02f, strength) + PitchOffsets[variation] + crashOffset;
             variation = (variation + 1) % PitchOffsets.Length;
-            var levelScale = Mathf.Lerp(0.23f, 0.96f, Mathf.Pow(Mathf.Clamp01(strength), 0.72f));
+            var dynamics = PlayerSettings.Get(PlayerSettings.Option.StrikeDynamics);
+            var levelScale = Mathf.Lerp(.64f, Mathf.Lerp(.23f, .96f, Mathf.Pow(strength, .72f)), dynamics);
             var cymbalTrim = cymbal ? Mathf.Lerp(0.78f, 0.9f, strength) : 1f;
             voice.volume = gain * PlayerSettings.Get(PlayerSettings.Option.Drums) * levelScale * cymbalTrim
                 / Mathf.Sqrt(1f + active * 0.72f);

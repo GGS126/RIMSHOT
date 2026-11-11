@@ -18,11 +18,17 @@ namespace Rimshot
         [SerializeField, Min(0.1f)] private float hardStrikeSpeed = 6.5f;
 
         [SerializeField, Min(0.01f)] private float minimumStrikeSpeed = 0.45f;
-        public float MinimumStrikeSpeed => minimumStrikeSpeed;
+        [SerializeField, Min(0f)] private float rearmDistance;
+        [SerializeField, Range(0f, 1f)] private float directionOverride;
+        public float MinimumStrikeSpeed => minimumStrikeSpeed * PlayerSettings.Get(PlayerSettings.Option.StrikeThreshold);
+        internal float RearmDistance(float stickDefault) => rearmDistance > 0f ? rearmDistance :
+            stickDefault * (instrument is DrumType.Crash or DrumType.LeftCrash or DrumType.HiHat ? .62f : .78f);
+        internal float DirectionThreshold(float stickDefault) => directionOverride > 0f ? directionOverride :
+            stickDefault * (instrument is DrumType.Crash or DrumType.LeftCrash ? .88f : 1f);
         internal float SurfaceRadius => radius;
         public float HeightAboveSurface(Vector3 point) => Vector3.Dot(point - transform.position, transform.up);
 
-        public float StrikeStrength(float speed) => DrumVoice.Strength(instrument, speed,
+        public float StrikeStrength(float speed) => DrumVoice.Strength(instrument, speed * PlayerSettings.Get(PlayerSettings.Option.StrikeSensitivity),
             softStrikeSpeed, Mathf.Max(softStrikeSpeed + 0.1f, hardStrikeSpeed));
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -59,7 +65,7 @@ namespace Rimshot
                 return false;
             var normal = transform.up;
             var normalSpeed = -Vector3.Dot(velocity, normal);
-            if (normalSpeed < minimumNormalSpeed || normalSpeed < velocity.magnitude * minimumDirection)
+            if (normalSpeed < minimumNormalSpeed || normalSpeed * normalSpeed < velocity.sqrMagnitude * minimumDirection * minimumDirection)
                 return false;
 
             var center = transform.position;
@@ -95,8 +101,15 @@ namespace Rimshot
             lastHit = now;
             flashing = true;
             var strength = StrikeStrength(speed);
-            if ((drumVoice == null || !drumVoice.Play(strength)) && strikeSound != null)
+            var queued = drumVoice != null && drumVoice.Play(strength);
+            if (!queued && strikeSound != null)
+            {
                 audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Drums));
+                queued = true;
+            }
+#if UNITY_EDITOR
+            StrikeDiagnostics.Accepted(instrument, stick != null ? stick.Hand : buttonHand, hitDspTime, speed, strength, queued);
+#endif
             flashColor = Color.Lerp(baseColor, hitColor, Mathf.Lerp(0.30f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Impact));
             SetColor(flashColor);
             Hit?.Invoke(new DrumHit(this, stick, speed, hitDspTime, hitPosition, buttonHand));

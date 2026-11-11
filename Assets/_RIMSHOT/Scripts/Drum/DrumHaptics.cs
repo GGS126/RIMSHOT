@@ -19,6 +19,7 @@ namespace Rimshot
 
         private void OnEnable()
         {
+            nextLeftPulse = nextRightPulse = 0d;
             left = Bind("LeftHand");
             right = Bind("RightHand");
             if (pads != null)
@@ -65,18 +66,29 @@ namespace Rimshot
             if (now < (isLeft ? nextLeftPulse : nextRightPulse)) return;
             var action = isLeft ? left : right;
             var force = hit.Strength;
-            var weight = hit.Instrument switch
+            var (amplitude, duration) = StrikePulse(hit.Instrument, force);
+            if (!Send(action, amplitude, duration)) return;
+#if UNITY_EDITOR
+            StrikeDiagnostics.HapticRequested(hit);
+#endif
+            var nextPulse = now + Mathf.Max(.018f, duration);
+            if (isLeft) nextLeftPulse = nextPulse;
+            else nextRightPulse = nextPulse;
+        }
+
+        internal static (float amplitude, float duration) StrikePulse(DrumType instrument, float strength)
+        {
+            var force = Mathf.Clamp01(strength);
+            var (weight, duration) = instrument switch
             {
-                DrumType.HiHat => 0.62f,
-                DrumType.Crash or DrumType.LeftCrash => Mathf.Lerp(0.72f, 1.14f, force),
-                DrumType.Kick => 1.15f,
-                DrumType.Snare => 1f,
-                _ => 0.88f
+                DrumType.HiHat => (.60f, .015f),
+                DrumType.Crash or DrumType.LeftCrash => (Mathf.Lerp(.74f, 1.18f, force), .022f),
+                DrumType.Kick => (1.12f, .027f),
+                DrumType.Snare => (1f, .017f),
+                _ => (.87f, .028f)
             };
-            if (!Send(action, Mathf.Min(0.52f, Mathf.Lerp(0.09f, 0.45f, force) * weight),
-                    Mathf.Lerp(0.012f, 0.033f, force))) return;
-            if (isLeft) nextLeftPulse = now + 0.032d;
-            else nextRightPulse = now + 0.032d;
+            return (Mathf.Min(.52f, Mathf.Lerp(.075f, .44f, force) * weight),
+                Mathf.Lerp(.009f, duration, force));
         }
 
         private void OnQte(bool success)
