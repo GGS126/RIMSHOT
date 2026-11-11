@@ -95,7 +95,7 @@ namespace Rimshot
             score.Initialize(music, rhythm, battle, flow, qte);
             stageCanvases = FindObjectsByType<Canvas>(FindObjectsSortMode.None)
                 .Where(c => c.enabled && c.renderMode == RenderMode.WorldSpace).ToArray();
-            scoreHud = NewPanel("Chart HUD", 480, 184, new Vector3(0.86f, 1.68f, 2.5f), 2);
+            scoreHud = NewPanel("Chart HUD", 480, 184, new Vector3(1.19f, 1.68f, 2.5f), 2);
             scoreHud.localScale = Vector3.one * 0.00225f;
             modeLabel = Label(scoreHud, "", 0, 70, 460, 30, 22);
             targetLabel = Label(scoreHud, "", 0, 31, 460, 42, 31);
@@ -214,6 +214,11 @@ namespace Rimshot
                 (score.UsesSections ? $"GROOVE +{score.GrooveBonus}    FILL +{score.FillBonus}\n" : "") +
                 (best ? "최고 기록 갱신" : " ");
             resultPanel.gameObject.SetActive(true);
+            foreach (var graphic in resultPanel.GetComponentsInChildren<UnityEngine.UI.Graphic>())
+            {
+                graphic.canvasRenderer.SetAlpha(reason == SongEndReason.Victory ? .14f : 1f);
+                graphic.CrossFadeAlpha(1f, reason == SongEndReason.Victory ? .85f : 0f, true);
+            }
         }
 
         private void HideResult()

@@ -24,6 +24,7 @@ namespace Rimshot
         private int nextPattern;
         private DrumType[] pattern;
         public int Progress { get; private set; }
+        public float CounterStrikeStrength { get; private set; } = .5f;
         public IReadOnlyList<DrumType> Pattern => pattern ?? Array.Empty<DrumType>();
         public bool IsActive => pattern != null;
         public float RemainingSeconds => IsActive ? battle.RemainingSeconds : 0f;
@@ -79,6 +80,7 @@ namespace Rimshot
                     nextPattern = (nextPattern + 1) % Patterns.Length;
                 }
                 Progress = 0;
+                CounterStrikeStrength = .5f;
             }
             else
             {
@@ -115,7 +117,10 @@ namespace Rimshot
 
             Progress++;
             if (Progress == pattern.Length)
+            {
+                CounterStrikeStrength = hit.Strength;
                 battle.ResolveChallenge(true);
+            }
             else
             {
                 UpdateGuide();
@@ -132,6 +137,7 @@ namespace Rimshot
         private void OnRestart()
         {
             nextPattern = 0;
+            CounterStrikeStrength = .5f;
             if (flow != null) flow.ResetFlow();
         }
     }
