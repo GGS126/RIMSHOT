@@ -1,0 +1,201 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: Stage 02
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: STAGE 02
+  clip: {fileID: 8300000, guid: e3006ed79c755d94bab17fbe503f5ae7, type: 3}
+  bpm: 135
+  firstBeatOffset: 0.025
+  timeline:
+  - type: 0
+    unit: 1
+    position: 32
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 40
+    qtePattern: 1
+  - type: 0
+    unit: 1
+    position: 96
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 100
+    qtePattern: 2
+  - type: 2
+    unit: 1
+    position: 128
+    qtePattern: 0
+  - type: 0
+    unit: 1
+    position: 144
+    qtePattern: 0
+  - type: 3
+    unit: 1
+    position: 144
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 148
+    qtePattern: 1
+  - type: 2
+    unit: 1
+    position: 160
+    qtePattern: 0
+  - type: 0
+    unit: 1
+    position: 168
+    qtePattern: 0
+  - type: 3
+    unit: 1
+    position: 168
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 172
+    qtePattern: 3
+  - type: 2
+    unit: 1
+    position: 192
+    qtePattern: 0
+  - type: 0
+    unit: 1
+    position: 204
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 208
+    qtePattern: 2
+  - type: 3
+    unit: 1
+    position: 208
+    qtePattern: 0
+  recordId: stage02-test2-v1
+  difficulty: NORMAL
+  notes:
+  - beat: 8.990685
+    instrument: 1
+  - beat: 10.999867
+    instrument: 2
+  - beat: 12.997822
+    instrument: 1
+  - beat: 14.9958
+    instrument: 2
+  - beat: 24.996803
+    instrument: 2
+  - beat: 26.99478
+    instrument: 1
+  - beat: 29.015167
+    instrument: 2
+  - beat: 31.001919
+    instrument: 3
+  - beat: 56.997833
+    instrument: 1
+  - beat: 57.99681
+    instrument: 2
+  - beat: 58.99579
+    instrument: 1
+  - beat: 61
+    instrument: 3
+  - beat: 62.00395
+    instrument: 4
+  - beat: 63.014153
+    instrument: 2
+  - beat: 89
+    instrument: 2
+  - beat: 90.053955
+    instrument: 3
+  - beat: 91.54681
+    instrument: 4
+  - beat: 93
+    instrument: 2
+  - beat: 94.049866
+    instrument: 1
+  - beat: 95
+    instrument: 2
+  - beat: 136.99477
+    instrument: 7
+  - beat: 138.02742
+    instrument: 2
+  - beat: 138.99274
+    instrument: 1
+  - beat: 140.00294
+    instrument: 2
+  - beat: 141.06926
+    instrument: 3
+  - beat: 142.03456
+    instrument: 4
+  - beat: 142.99988
+    instrument: 5
+  - beat: 165.06721
+    instrument: 2
+  - beat: 165.99886
+    instrument: 1
+  - beat: 167.06519
+    instrument: 3
+  - beat: 168.0417
+    instrument: 4
+  - beat: 169.07436
+    instrument: 2
+  - beat: 169.99477
+    instrument: 7
+  - beat: 170.99374
+    instrument: 5
+  - beat: 200.99683
+    instrument: 7
+  - beat: 201.9958
+    instrument: 2
+  - beat: 202.99478
+    instrument: 5
+  overrideBoss: 1
+  bossSettings:
+    BossHp: 100
+    PlayerHp: 100
+    CounterDamage: 20
+    AttackDamage: 20
+    QteSeconds: 5
+  performanceSections:
+  - StartBeat: 8
+    EndBeat: 16
+    Mode: 1
+  - StartBeat: 24
+    EndBeat: 32
+    Mode: 1
+  - StartBeat: 56
+    EndBeat: 64
+    Mode: 1
+  - StartBeat: 88
+    EndBeat: 96
+    Mode: 1
+  - StartBeat: 116
+    EndBeat: 124
+    Mode: 2
+  - StartBeat: 128
+    EndBeat: 136
+    Mode: 2
+  - StartBeat: 136
+    EndBeat: 144
+    Mode: 1
+  - StartBeat: 156
+    EndBeat: 160
+    Mode: 2
+  - StartBeat: 164
+    EndBeat: 172
+    Mode: 1
+  - StartBeat: 192
+    EndBeat: 200
+    Mode: 2
+  - StartBeat: 200
+    EndBeat: 204
+    Mode: 1

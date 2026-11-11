@@ -1905,6 +1905,7 @@ MonoBehaviour:
   songs:
   - {fileID: 11400000, guid: 5d869e2cb4b935c4795781c3a03082fe, type: 2}
   - {fileID: 11400000, guid: 2e27aefed881d6040b84810d1701ac07, type: 2}
+  - {fileID: 11400000, guid: 4c6c94b1b2b7b46459c8af7eb2e0526c, type: 2}
   score: {fileID: 0}
 --- !u!1 &1946765622
 GameObject:

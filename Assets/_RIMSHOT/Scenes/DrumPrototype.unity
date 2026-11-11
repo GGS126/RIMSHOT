@@ -2720,6 +2720,8 @@ MonoBehaviour:
   radius: 0.125
   cooldown: 0.035
   flashDuration: 0.12
+  softStrikeSpeed: 0.8
+  hardStrikeSpeed: 6.5
 --- !u!82 &586062821
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3778,6 +3780,8 @@ MonoBehaviour:
   radius: 0.14
   cooldown: 0.035
   flashDuration: 0.12
+  softStrikeSpeed: 0.8
+  hardStrikeSpeed: 6.5
 --- !u!114 &866281838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5374,6 +5378,8 @@ MonoBehaviour:
   radius: 0.115
   cooldown: 0.035
   flashDuration: 0.12
+  softStrikeSpeed: 0.8
+  hardStrikeSpeed: 6.5
 --- !u!114 &1392819586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5536,6 +5542,8 @@ MonoBehaviour:
   radius: 0.14
   cooldown: 0.035
   flashDuration: 0.12
+  softStrikeSpeed: 0.8
+  hardStrikeSpeed: 6.5
 --- !u!4 &1441478975
 Transform:
   m_ObjectHideFlags: 0
@@ -6075,6 +6083,8 @@ MonoBehaviour:
   radius: 0.145
   cooldown: 0.035
   flashDuration: 0.12
+  softStrikeSpeed: 0.8
+  hardStrikeSpeed: 6.5
 --- !u!82 &1527520129
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6552,6 +6562,8 @@ MonoBehaviour:
   radius: 0.085
   cooldown: 0
   flashDuration: 0.12
+  softStrikeSpeed: 0.8
+  hardStrikeSpeed: 6.5
 --- !u!82 &1560994353
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8779,6 +8791,8 @@ MonoBehaviour:
   radius: 0.125
   cooldown: 0.035
   flashDuration: 0.12
+  softStrikeSpeed: 0.8
+  hardStrikeSpeed: 6.5
 --- !u!114 &2068179442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8946,7 +8960,8 @@ MonoBehaviour:
   flow: {fileID: 190858451}
   qte: {fileID: 10819757}
   metronome: {fileID: 875183742}
-  songs: []
+  songs:
+  - {fileID: 11400000, guid: 4c6c94b1b2b7b46459c8af7eb2e0526c, type: 2}
   score: {fileID: 2078513210}
 --- !u!114 &2078513210
 MonoBehaviour:
