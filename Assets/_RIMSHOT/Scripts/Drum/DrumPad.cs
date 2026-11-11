@@ -19,6 +19,7 @@ namespace Rimshot
 
         [SerializeField, Min(0.01f)] private float minimumStrikeSpeed = 0.45f;
         public float MinimumStrikeSpeed => minimumStrikeSpeed;
+        internal float SurfaceRadius => radius;
         public float HeightAboveSurface(Vector3 point) => Vector3.Dot(point - transform.position, transform.up);
 
         public float StrikeStrength(float speed) => DrumVoice.Strength(instrument, speed,
@@ -74,7 +75,8 @@ namespace Rimshot
         public bool TryPlayHit(float speed, DrumStick stick, double hitDspTime,
             Vector3? hitPosition = null, DrumHand buttonHand = DrumHand.None)
         {
-            if (StageMenuPanels.PerformancePaused) return false;
+            if (StageMenuPanels.PerformancePaused || (StageMenuPanels.IsCalibrating && !StageMenuPanels.IsTestingDrums))
+                return false;
             var now = Time.unscaledTime;
             // 스틱은 표면에서 벗어난 후 재진입해야 한다. 동일 DSP 입력은 한 번만 소비한다.
             if (stick != null)
@@ -103,6 +105,7 @@ namespace Rimshot
 
         public void SetGuided(bool highlighted)
         {
+            if (guided == highlighted) return;
             guided = highlighted;
             if (!flashing && properties != null)
                 SetColor(RestColor);

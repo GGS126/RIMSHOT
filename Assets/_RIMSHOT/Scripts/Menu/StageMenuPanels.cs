@@ -36,6 +36,9 @@ namespace Rimshot
         private static void ResetRoute()
         {
             TutorialRequested = false;
+            CalibrationRequested = false;
+            IsCalibrating = false;
+            IsTestingDrums = false;
             PerformancePaused = false;
             selectedSong = null;
             openSelectorOnLoad = false;
@@ -45,10 +48,21 @@ namespace Rimshot
         {
             navigator = GetComponent<StageMenuButton>();
             training = battle != null && TutorialRequested;
+            calibration = battle != null && CalibrationRequested;
+            if (calibration)
+            {
+                IsCalibrating = true;
+                music.enabled = false;
+                battle.enabled = false;
+                rhythm.enabled = false;
+                flow.enabled = false;
+                qte.enabled = false;
+                CalibrationRequested = false;
+            }
             if (battle != null)
             {
                 TutorialRequested = false;
-                if (!training) music.SelectSong(selectedSong);
+                if (!training && !calibration) music.SelectSong(selectedSong);
                 selectedSong = null;
             }
             if (training)
@@ -65,10 +79,16 @@ namespace Rimshot
             if (battle == null)
             {
                 home = playButton.transform.parent.gameObject;
-                MakeButton((RectTransform)home.transform, "튜토리얼", -145, -176, 250, navigator.OpenTutorial);
-                MakeButton((RectTransform)home.transform, "설정", 145, -176, 250, OpenSettings);
+                MakeButton((RectTransform)home.transform, "튜토리얼", -255, -169, 224, navigator.OpenTutorial);
+                MakeButton((RectTransform)home.transform, "드럼 배치", 0, -169, 224, navigator.OpenDrumSetup);
+                MakeButton((RectTransform)home.transform, "설정", 255, -169, 224, OpenSettings);
                 var hint = home.transform.Find("Input Hint") as RectTransform;
-                if (hint != null) hint.anchoredPosition = new Vector2(0, -225);
+                if (hint != null) hint.anchoredPosition = new Vector2(0, -220);
+            }
+            else if (calibration)
+            {
+                CreateDrumSetup();
+                return;
             }
             else if (training)
             {
@@ -106,6 +126,11 @@ namespace Rimshot
         {
             pause?.Dispose();
             if (paused) PerformancePaused = false;
+            if (calibration)
+            {
+                IsCalibrating = false;
+                IsTestingDrums = false;
+            }
         }
 
         private void Update()

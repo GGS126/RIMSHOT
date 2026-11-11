@@ -61,6 +61,7 @@ namespace Rimshot
         private ControllerInput right;
         private bool loading;
         public bool ShowPointer { get; set; } = true;
+        internal bool ShowPointerOnlyOnHover { get; set; }
 
         private void OnEnable()
         {
@@ -110,7 +111,8 @@ namespace Rimshot
             if (pointer != null)
             {
                 var useRight = rightButton != null || (leftButton == null && rightHand != null && rightHand.IsTracked);
-                pointer.enabled = ShowPointer && hasButtons && (useRight || (leftHand != null && leftHand.IsTracked));
+                pointer.enabled = ShowPointer && hasButtons && (!ShowPointerOnlyOnHover || hover != null) &&
+                    (useRight || (leftHand != null && leftHand.IsTracked));
                 if (pointer.enabled)
                 {
                     var ray = useRight ? rightRay : leftRay;
@@ -145,6 +147,16 @@ namespace Rimshot
         public void Register(UnityEngine.UI.Button candidate)
         {
             if (!buttons.Contains(candidate)) buttons.Add(candidate);
+        }
+
+        internal bool TryGetHandAim(bool rightSide, out Transform hand, out Ray ray)
+        {
+            var pose = rightSide ? rightHand : leftHand;
+            hand = pose != null ? pose.transform : null;
+            ray = default;
+            if (pose == null || !pose.IsTracked) return false;
+            ray = (rightSide ? right : left).Aim(hand);
+            return true;
         }
 
         private UnityEngine.UI.Button FindHandButton(TrackedPose pose, ControllerInput input, out Ray ray, out float distance)
@@ -194,10 +206,11 @@ namespace Rimshot
         }
 
         public void OpenTutorial() => LoadScene(StageScene, true);
+        public void OpenDrumSetup() => LoadScene(StageScene, false, calibration: true);
         public void OpenMainMenu() => LoadScene(MenuScene, false);
         public void OpenStage() => LoadScene(StageScene, false);
 
-        private void LoadScene(string path, bool tutorial)
+        private void LoadScene(string path, bool tutorial, bool calibration = false)
         {
             if (loading) return;
             var index = SceneUtility.GetBuildIndexByScenePath(path);
@@ -210,6 +223,7 @@ namespace Rimshot
             loading = true;
             button.interactable = false;
             StageMenuPanels.TutorialRequested = tutorial;
+            StageMenuPanels.CalibrationRequested = calibration;
             StartCoroutine(LoadAfterClick(index));
         }
 

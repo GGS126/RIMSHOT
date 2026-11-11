@@ -79,7 +79,8 @@ namespace Rimshot
         private void LateUpdate()
         {
             UpdateImpact();
-            if (controller == null || !controller.IsTracked || tip == null)
+            if ((StageMenuPanels.IsCalibrating && !StageMenuPanels.IsTestingDrums) ||
+                controller == null || !controller.IsTracked || tip == null)
             {
                 hasPreviousTip = false;
                 return;
