@@ -2722,6 +2722,7 @@ MonoBehaviour:
   flashDuration: 0.12
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
+  minimumStrikeSpeed: 0.45
 --- !u!82 &586062821
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3782,6 +3783,7 @@ MonoBehaviour:
   flashDuration: 0.12
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
+  minimumStrikeSpeed: 0.45
 --- !u!114 &866281838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4088,7 +4090,7 @@ MonoBehaviour:
   - {fileID: 2068179441}
   - {fileID: 866281837}
   - {fileID: 1441478974}
-  minimumNormalSpeed: 0.8
+  rearmHeight: 0.015
   minimumDirection: 0.5
   maximumSampleGap: 0.1
   maximumSampleDistance: 0.5
@@ -5380,6 +5382,7 @@ MonoBehaviour:
   flashDuration: 0.12
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
+  minimumStrikeSpeed: 0.45
 --- !u!114 &1392819586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5537,13 +5540,14 @@ MonoBehaviour:
   instrument: 7
   surfaceRenderer: {fileID: 1534669035}
   strikeSound: {fileID: 8300000, guid: 5b3fc36c3d0cbf24880054cf4954c30a, type: 3}
-  baseColor: {r: 0.46666667, g: 0.9254902, b: 0.6862745, a: 1}
+  baseColor: {r: 0.9254902, g: 0.6156863, b: 0.4117647, a: 1}
   hitColor: {r: 1, g: 0.72156864, b: 0.36862746, a: 1}
   radius: 0.14
   cooldown: 0.035
   flashDuration: 0.12
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
+  minimumStrikeSpeed: 0.45
 --- !u!4 &1441478975
 Transform:
   m_ObjectHideFlags: 0
@@ -6085,6 +6089,7 @@ MonoBehaviour:
   flashDuration: 0.12
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
+  minimumStrikeSpeed: 0.45
 --- !u!82 &1527520129
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6564,6 +6569,7 @@ MonoBehaviour:
   flashDuration: 0.12
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
+  minimumStrikeSpeed: 0.45
 --- !u!82 &1560994353
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8059,7 +8065,7 @@ MonoBehaviour:
   - {fileID: 2068179441}
   - {fileID: 866281837}
   - {fileID: 1441478974}
-  minimumNormalSpeed: 0.8
+  rearmHeight: 0.015
   minimumDirection: 0.5
   maximumSampleGap: 0.1
   maximumSampleDistance: 0.5
@@ -8793,6 +8799,7 @@ MonoBehaviour:
   flashDuration: 0.12
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
+  minimumStrikeSpeed: 0.45
 --- !u!114 &2068179442
 MonoBehaviour:
   m_ObjectHideFlags: 0

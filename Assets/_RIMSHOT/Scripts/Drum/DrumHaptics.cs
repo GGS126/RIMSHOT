@@ -14,6 +14,8 @@ namespace Rimshot
         private InputAction left;
         private InputAction right;
         private Coroutine counterPulse;
+        private double nextLeftPulse;
+        private double nextRightPulse;
 
         private void OnEnable()
         {
@@ -57,17 +59,24 @@ namespace Rimshot
 
         private void OnHit(DrumHit hit)
         {
-            var action = hit.Hand == DrumHand.Left ? left : hit.Hand == DrumHand.Right ? right : null;
+            if (hit.Hand == DrumHand.None) return;
+            var isLeft = hit.Hand == DrumHand.Left;
+            var now = Time.unscaledTimeAsDouble;
+            if (now < (isLeft ? nextLeftPulse : nextRightPulse)) return;
+            var action = isLeft ? left : right;
             var force = hit.Strength;
             var weight = hit.Instrument switch
             {
                 DrumType.HiHat => 0.62f,
-                DrumType.Crash or DrumType.LeftCrash => 0.76f,
+                DrumType.Crash or DrumType.LeftCrash => Mathf.Lerp(0.72f, 1.14f, force),
                 DrumType.Kick => 1.15f,
                 DrumType.Snare => 1f,
                 _ => 0.88f
             };
-            Send(action, Mathf.Lerp(0.12f, 0.45f, force) * weight, 0.018f + 0.017f * force);
+            if (!Send(action, Mathf.Min(0.52f, Mathf.Lerp(0.09f, 0.45f, force) * weight),
+                    Mathf.Lerp(0.012f, 0.033f, force))) return;
+            if (isLeft) nextLeftPulse = now + 0.032d;
+            else nextRightPulse = now + 0.032d;
         }
 
         private void OnQte(bool success)

@@ -19,6 +19,10 @@ namespace Rimshot
         private UnityEngine.UI.Text pointsLabel;
         private UnityEngine.UI.Text targetLabel;
         private UnityEngine.UI.Text chartFeedback;
+        private UnityEngine.UI.Text modeLabel;
+        private UnityEngine.UI.Image timingTrack;
+        private UnityEngine.UI.Image timingFill;
+        private DrumPad[] chartPads;
         private RectTransform resultPanel;
         private UnityEngine.UI.Text resultTitle;
         private UnityEngine.UI.Text resultStats;
@@ -91,10 +95,20 @@ namespace Rimshot
             score.Initialize(music, rhythm, battle, flow, qte);
             stageCanvases = FindObjectsByType<Canvas>(FindObjectsSortMode.None)
                 .Where(c => c.enabled && c.renderMode == RenderMode.WorldSpace).ToArray();
-            scoreHud = NewPanel("Chart HUD", 480, 151, new Vector3(1.04f, 1.94f, 2.6f), 2);
-            pointsLabel = Label(scoreHud, "", 0, 49, 460, 44, 30);
-            targetLabel = Label(scoreHud, "", 0, 1, 460, 48, 26);
-            chartFeedback = Label(scoreHud, "", 0, -47, 460, 40, 25);
+            scoreHud = NewPanel("Chart HUD", 480, 184, new Vector3(0.86f, 1.68f, 2.5f), 2);
+            scoreHud.localScale = Vector3.one * 0.00225f;
+            modeLabel = Label(scoreHud, "", 0, 70, 460, 30, 22);
+            targetLabel = Label(scoreHud, "", 0, 31, 460, 42, 31);
+            timingTrack = Rect("Timing Track", scoreHud, 0, 3, 390, 8).gameObject.AddComponent<UnityEngine.UI.Image>();
+            timingTrack.color = new Color32(48, 65, 83, 255);
+            timingTrack.raycastTarget = false;
+            timingFill = Rect("Timing Fill", timingTrack.transform, 0, 0, 0, 0).gameObject.AddComponent<UnityEngine.UI.Image>();
+            timingFill.rectTransform.anchorMin = Vector2.zero;
+            timingFill.rectTransform.offsetMin = timingFill.rectTransform.offsetMax = Vector2.zero;
+            timingFill.raycastTarget = false;
+            chartFeedback = Label(scoreHud, "", 0, -24, 460, 31, 24);
+            pointsLabel = Label(scoreHud, "", 0, -64, 460, 36, 24);
+            chartPads = FindObjectsByType<DrumPad>(FindObjectsSortMode.None);
 
             resultPanel = NewPanel("Stage Results", 850, 620, new Vector3(0, 1.62f, 1.95f), 5);
             resultPanel.localScale *= .87f;
@@ -118,27 +132,63 @@ namespace Rimshot
             var visible = !paused;
             var canvas = scoreHud.GetComponent<Canvas>();
             if (canvas.enabled != visible) canvas.enabled = visible;
-            if (!visible || Time.unscaledTime < nextHudRefresh) return;
-            nextHudRefresh = Time.unscaledTime + .08f;
+            if (!visible)
+            {
+                SetChartGuides(0, 0f);
+                return;
+            }
+            if (Time.unscaledTime < nextHudRefresh) return;
+            nextHudRefresh = Time.unscaledTime + .04f;
             var progress = music.Duration > 0 ? music.Position / music.Duration : 0;
             SetText(pointsLabel, $"{score.Score:N0}점    {score.Combo} COMBO    {progress:P0}");
-            var target = score.NextTime is { } time
-                ? $"목표  {score.TargetLabel}    {System.Math.Max(0d, time - music.Position):0.0}s"
-                : score.Count > 0 ? "목표 노트 완료" : "자유 연주";
-            if (score.UsesSections)
+            var mode = score.Mode;
+            var preparing = battle.Phase == BattlePhase.Prepare;
+            var hasTarget = score.TryGetChartCue(out var seconds, out var instruments) && !preparing;
+            var leadWindow = Mathf.Clamp((float)music.BeatLength * 2f, 0.65f, 1.3f);
+            var approach = hasTarget ? 1f - Mathf.Clamp01((float)seconds / leadWindow) : 0f;
+            var strike = hasTarget && Mathf.Abs((float)seconds) <= rhythm.PerfectWindowMs / 1000f;
+            Color tint = hasTarget ? CueColor(instruments) : new Color32(204, 226, 245, 255);
+            timingTrack.enabled = timingFill.enabled = hasTarget && seconds <= leadWindow;
+            timingFill.rectTransform.anchorMax = new Vector2(approach, 1f);
+            timingFill.color = tint;
+            SetChartGuides(hasTarget && seconds <= leadWindow ? instruments : 0, strike ? .72f : .34f);
+            targetLabel.color = tint;
+            SetText(modeLabel, preparing ? "보스 공격 예고" : mode == PerformanceMode.BossQte ? "BOSS QTE" :
+                mode == PerformanceMode.Fill ? "FILL ZONE" : hasTarget || mode == PerformanceMode.Challenge ? "CHALLENGE" :
+                score.ChallengeLead.HasValue ? "CHALLENGE 예고" : "GROOVE");
+            var target = preparing ? $"반격까지 {music.AttackWarningRemaining:0.0}초" : mode switch
             {
-                target = score.Mode switch
-                {
-                    PerformanceMode.BossQte => "BOSS QTE",
-                    PerformanceMode.Challenge => $"CHALLENGE  ·  {target}",
-                    PerformanceMode.Fill => $"FILL ZONE  ·  다양한 악기 연주  {score.FillVariety}종",
-                    _ => score.ChallengeLead is { } lead ? $"CHALLENGE 예고  ·  {lead:0.0}s" : "GROOVE  ·  자유 연주"
-                };
-            }
-            SetText(targetLabel, qte.IsActive ? "QTE 진행 중" : target);
-            var judgment = Time.unscaledTime < score.JudgmentUntil && score.LastGrade is { } grade
-                ? $"차트  {grade.ToString().ToUpperInvariant()}" : "";
-            SetText(chartFeedback, score.UsesSections && score.Mode != PerformanceMode.Challenge ? "" : judgment);
+                PerformanceMode.BossQte => "",
+                PerformanceMode.Fill => score.FillSecondsLeft <= 1.1d ? "곧 자유연주" : $"다양한 악기  {score.FillVariety}종",
+                _ when hasTarget => strike ? $"지금  {score.TargetLabel}" : score.TargetLabel,
+                PerformanceMode.Challenge => "미션 마무리",
+                _ => score.ChallengeLead is { } lead ? $"시작까지 {lead:0.0}초" : "자유연주"
+            };
+            SetText(targetLabel, target);
+            var grade = score.LastGrade;
+            var showGrade = hasTarget || (!preparing && mode == PerformanceMode.Challenge);
+            showGrade &= grade.HasValue && Time.unscaledTime < score.JudgmentUntil - (grade == RhythmGrade.Miss ? .22f : 0f);
+            chartFeedback.color = grade switch
+            {
+                RhythmGrade.Perfect => new Color32(110, 244, 205, 255),
+                RhythmGrade.Good => new Color32(255, 219, 143, 255),
+                _ => new Color32(179, 189, 201, 255)
+            };
+            SetText(chartFeedback, showGrade ? grade.ToString().ToUpperInvariant() : "");
+        }
+
+        private static Color CueColor(int instruments)
+        {
+            for (var i = 1; i <= (int)DrumType.LeftCrash; i++)
+                if (instruments == (1 << i)) return DrumPresentation.ColorFor((DrumType)i);
+            return Color.white;
+        }
+
+        private void SetChartGuides(int instruments, float brightness)
+        {
+            if (chartPads == null) return;
+            foreach (var pad in chartPads)
+                if (pad != null) pad.SetChartGuide((instruments & (1 << (int)pad.Instrument)) != 0 ? brightness : 0f);
         }
 
         private static void SetText(UnityEngine.UI.Text label, string value)
@@ -148,6 +198,7 @@ namespace Rimshot
 
         private void ShowResult(SongEndReason reason, bool best)
         {
+            SetChartGuides(0, 0f);
             scoreHud.gameObject.SetActive(false);
             foreach (var canvas in stageCanvases) canvas.enabled = false;
             playButton.gameObject.SetActive(false);
@@ -167,6 +218,7 @@ namespace Rimshot
 
         private void HideResult()
         {
+            SetChartGuides(0, 0f);
             resultPanel.gameObject.SetActive(false);
             foreach (var canvas in stageCanvases) canvas.enabled = true;
             scoreHud.gameObject.SetActive(true);

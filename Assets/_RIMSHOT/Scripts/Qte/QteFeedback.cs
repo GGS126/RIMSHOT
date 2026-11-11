@@ -25,6 +25,12 @@ namespace Rimshot
         {
             if (sequence == null)
                 return;
+            var font = StageMenuPanels.MenuFont;
+            if (font != null)
+            {
+                if (patternText != null) patternText.font = font;
+                if (timerText != null) timerText.font = font;
+            }
             sequence.ProgressChanged += Refresh;
             sequence.Result += ShowResult;
             Refresh();
@@ -53,7 +59,7 @@ namespace Rimshot
                 {
                     lastTenth = tenth;
                     lastBeat = beats;
-                    timerText.text = $"{tenth / 10f:0.0}s  |  {beats} BEATS";
+                    timerText.text = $"{sequence.Progress + 1}/{sequence.Pattern.Count}   ·   {tenth / 10f:0.0}초   ·   {beats}박";
                 }
             }
             else if (resultVisible)
@@ -83,16 +89,16 @@ namespace Rimshot
                 var current = i == sequence.Progress;
                 var tint = i < sequence.Progress ? "8592A3" : ColorUtility.ToHtmlStringRGB(DrumPresentation.ColorFor(type));
                 patternLabel.Append("<color=#").Append(tint).Append('>');
-                if (current) patternLabel.Append("<b>[");
+                if (current) patternLabel.Append("<b><size=36>[");
                 patternLabel.Append(DrumPresentation.Label(type));
-                if (current) patternLabel.Append("]</b>");
+                if (current) patternLabel.Append("]</size></b>");
                 patternLabel.Append("</color>");
             }
             patternText.text = patternLabel.ToString();
             if (timerText != null)
             {
                 timerText.color = Color.white;
-                timerText.text = $"{sequence.RemainingSeconds:0.0}s LEFT";
+                timerText.text = $"{sequence.Progress + 1}/{sequence.Pattern.Count}   ·   {sequence.RemainingSeconds:0.0}초";
             }
             lastTenth = lastBeat = -1;
         }
@@ -103,9 +109,9 @@ namespace Rimshot
             resultSeconds = 1.6f;
             SetVisible(true);
             if (patternText != null)
-                patternText.text = success ? "<color=#71F2BE>SUCCESS</color>" : "<color=#FF727D>FAILED</color>";
+                patternText.text = success ? "<color=#71F2BE>반격 성공</color>" : "<color=#FF727D>방어 실패</color>";
             if (timerText != null)
-                timerText.text = success ? "ATTACK BLOCKED" : "ATTACK LANDED";
+                timerText.text = success ? "공격을 막았습니다" : "공격을 받았습니다";
             if (success && successAudio != null && successClip != null)
                 successAudio.PlayOneShot(successClip, 0.82f * PlayerSettings.Get(PlayerSettings.Option.Sfx));
         }

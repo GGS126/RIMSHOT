@@ -126,7 +126,7 @@ namespace Rimshot
 
         private void Update()
         {
-            audioSource.volume = baseVolume * PlayerSettings.Get(PlayerSettings.Option.Music);
+            audioSource.volume = 0.85f * baseVolume * PlayerSettings.Get(PlayerSettings.Option.Music);
             var now = AudioSettings.dspTime;
             UpdatePause(now);
             Tick(now);

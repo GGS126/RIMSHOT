@@ -76,6 +76,27 @@ namespace Rimshot
         public float JudgmentUntil { get; private set; }
         public double? NextTime => first < targets.Length ? targets[first].Time : null;
         public string TargetLabel { get; private set; }
+        public bool TryGetChartCue(out double seconds, out int instruments)
+        {
+            seconds = 0;
+            instruments = 0;
+            if (music.State != MusicState.Playing || Mode == PerformanceMode.BossQte || NextTime is not { } next)
+                return false;
+            if (UsesSections)
+            {
+                if (ModeAt(music.Position, out var current) != PerformanceMode.Challenge ||
+                    ModeAt(next, out var upcoming) != PerformanceMode.Challenge || current.StartBeat != upcoming.StartBeat)
+                    return false;
+            }
+            seconds = next - (music.Position - TimingOffset);
+            for (var i = first; i < targets.Length && targets[i].Time == next; i++)
+                if (!targets[i].Resolved) instruments |= 1 << (int)targets[i].Instrument;
+            return true;
+        }
+
+        public double FillSecondsLeft => ModeAt(music.Position, out var section) == PerformanceMode.Fill
+            ? music.Song.FirstBeatOffset + section.EndBeat * music.BeatLength - music.Position : 0d;
+
         public event Action<SongEndReason, bool> Finished;
         public event Action Reset;
 

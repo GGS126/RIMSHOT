@@ -13,16 +13,23 @@ namespace Rimshot
         private AudioSource[] voices;
         private int nextVoice;
         private int variation;
+        private bool cymbal;
+        private static readonly float[] PitchOffsets = { -.014f, .006f, .012f, -.004f, .002f };
 
         private void Awake()
         {
             var template = GetComponent<AudioSource>();
+            var pad = GetComponent<DrumPad>();
+            var type = pad != null ? pad.Instrument : DrumType.Unassigned;
+            cymbal = type is DrumType.Crash or DrumType.LeftCrash;
+            template.priority = cymbal ? 95 : 75;
             voices = new AudioSource[polyphony];
             voices[0] = template;
             for (var i = 1; i < voices.Length; i++)
             {
                 var voice = gameObject.AddComponent<AudioSource>();
                 voice.playOnAwake = false;
+                voice.priority = template.priority;
                 voice.spatialBlend = template.spatialBlend;
                 voice.rolloffMode = template.rolloffMode;
                 voice.minDistance = template.minDistance;
@@ -44,7 +51,7 @@ namespace Rimshot
 
         public bool Play(float strength)
         {
-            var hardAttack = strength >= 0.7f || (strength >= 0.35f && variation % 2 == 0);
+            var hardAttack = strength >= 0.66f || (strength >= 0.38f && variation % 3 == 1);
             var clip = hardAttack ? hardClip : softClip;
             if (clip == null)
                 clip = hardAttack ? softClip : hardClip;
@@ -53,26 +60,42 @@ namespace Rimshot
 
             var active = 0;
             var chosen = -1;
+            var quietest = nextVoice;
+            var quietestLevel = float.PositiveInfinity;
             for (var i = 0; i < voices.Length; i++)
             {
                 var index = (nextVoice + i) % voices.Length;
-                if (voices[index].isPlaying)
+                var playing = voices[index];
+                if (playing.isPlaying)
+                {
                     active++;
+                    var remaining = playing.clip != null && playing.clip.length > 0f
+                        ? 1f - Mathf.Clamp01(playing.time / playing.clip.length) : 0f;
+                    var level = playing.volume * remaining * remaining;
+                    if (level < quietestLevel)
+                    {
+                        quietestLevel = level;
+                        quietest = index;
+                    }
+                }
                 else if (chosen < 0)
                     chosen = index;
             }
 
             // 가용 슬롯이 있을 때는 기존 타격의 잔향을 끝까지 유지한다.
             if (chosen < 0)
-                chosen = nextVoice;
+                chosen = quietest;
             nextVoice = (chosen + 1) % voices.Length;
             var voice = voices[chosen];
             if (voice.isPlaying)
                 voice.Stop();
             voice.clip = clip;
-            voice.pitch = Mathf.Lerp(0.985f, 1.015f, strength) + ((variation++ % 3) - 1) * 0.009f;
-            voice.volume = gain * PlayerSettings.Get(PlayerSettings.Option.Drums) * Mathf.Lerp(0.32f, 1f, Mathf.Sqrt(strength))
-                / Mathf.Sqrt(Mathf.Min(active + 1, voices.Length));
+            voice.pitch = Mathf.Lerp(0.972f, 1.02f, strength) + PitchOffsets[variation];
+            variation = (variation + 1) % PitchOffsets.Length;
+            var levelScale = Mathf.Lerp(0.23f, 0.96f, Mathf.Pow(Mathf.Clamp01(strength), 0.72f));
+            var cymbalTrim = cymbal ? Mathf.Lerp(0.78f, 0.9f, strength) : 1f;
+            voice.volume = gain * PlayerSettings.Get(PlayerSettings.Option.Drums) * levelScale * cymbalTrim
+                / Mathf.Sqrt(1f + active * 0.72f);
             voice.Play();
             return true;
         }

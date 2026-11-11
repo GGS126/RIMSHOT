@@ -17,6 +17,10 @@ namespace Rimshot
         [SerializeField, Min(0f)] private float softStrikeSpeed = 0.8f;
         [SerializeField, Min(0.1f)] private float hardStrikeSpeed = 6.5f;
 
+        [SerializeField, Min(0.01f)] private float minimumStrikeSpeed = 0.45f;
+        public float MinimumStrikeSpeed => minimumStrikeSpeed;
+        public float HeightAboveSurface(Vector3 point) => Vector3.Dot(point - transform.position, transform.up);
+
         public float StrikeStrength(float speed) => DrumVoice.Strength(instrument, speed,
             softStrikeSpeed, Mathf.Max(softStrikeSpeed + 0.1f, hardStrikeSpeed));
 
@@ -25,12 +29,14 @@ namespace Rimshot
         private AudioSource audioSource;
         private DrumVoice drumVoice;
         private Color flashColor;
-        private readonly System.Collections.Generic.Dictionary<DrumStick, float> lastStickHits = new();
+        private readonly System.Collections.Generic.Dictionary<DrumStick, double> lastStickHits = new();
         private float lastButtonHit = float.NegativeInfinity;
         private float lastHit = float.NegativeInfinity;
         private bool flashing;
         private bool guided;
-        private Color RestColor => guided ? Color.Lerp(baseColor, hitColor, 0.55f) : baseColor;
+        private float chartGuide;
+        private Color RestColor => guided ? Color.Lerp(baseColor, hitColor, 0.55f) :
+            Color.Lerp(baseColor, DrumPresentation.ColorFor(instrument), chartGuide);
 
         public DrumType Instrument => instrument;
         public event System.Action<DrumHit> Hit;
@@ -70,12 +76,12 @@ namespace Rimshot
         {
             if (StageMenuPanels.PerformancePaused) return false;
             var now = Time.unscaledTime;
-            // 같은 스틱의 재타격만 제한해 반대 손의 동시 타격을 허용한다.
+            // 스틱은 표면에서 벗어난 후 재진입해야 한다. 동일 DSP 입력은 한 번만 소비한다.
             if (stick != null)
             {
-                if (lastStickHits.TryGetValue(stick, out var previous) && now - previous < cooldown)
+                if (lastStickHits.TryGetValue(stick, out var previous) && hitDspTime <= previous)
                     return false;
-                lastStickHits[stick] = now;
+                lastStickHits[stick] = hitDspTime;
             }
             else
             {
@@ -100,6 +106,13 @@ namespace Rimshot
             guided = highlighted;
             if (!flashing && properties != null)
                 SetColor(RestColor);
+        }
+
+        public void SetChartGuide(float amount)
+        {
+            if (Mathf.Approximately(chartGuide, amount)) return;
+            chartGuide = amount;
+            if (!flashing && properties != null) SetColor(RestColor);
         }
 
         private void Update()
