@@ -52,6 +52,23 @@ namespace Rimshot
         [Min(0.1f)] public float QteSeconds;
     }
 
+    [Serializable]
+    public sealed class SongPerformanceBalance
+    {
+        [Min(1)] public int RepeatGrace = 2;
+        [Range(.1f, 1f)] public float RepeatFloor = .36f;
+        [Min(0f)] public float GrooveFlow = .28f;
+        [Min(0f)] public float FillFlow = .58f;
+        [Min(0f)] public float VarietyFlow = .36f;
+        [Min(0)] public int GrooveCap = 200;
+        [Min(0)] public int FillCap = 300;
+        [Min(0)] public int FillSectionCap = 85;
+        [Range(0f, 1f)] public float FeverThreshold = .86f;
+        [Range(0f, 1f)] public float TimelineFeverThreshold = .65f;
+        [Min(.1f)] public float FeverDuration = 8f;
+        [Min(0f)] public float FeverCooldown = 30f;
+    }
+
     [CreateAssetMenu(menuName = "RIMSHOT/Song Data")]
     public sealed class SongData : ScriptableObject
     {
@@ -67,6 +84,9 @@ namespace Rimshot
         [SerializeField] private SongBossSettings bossSettings;
 
         [SerializeField] private PerformanceSection[] performanceSections;
+        [SerializeField] private bool overridePerformanceBalance;
+        [SerializeField] private SongPerformanceBalance performanceBalance = new();
+        public SongPerformanceBalance PerformanceBalance => overridePerformanceBalance ? performanceBalance : null;
 
         public System.Collections.Generic.IReadOnlyList<PerformanceSection> PerformanceSections =>
             performanceSections ?? Array.Empty<PerformanceSection>();

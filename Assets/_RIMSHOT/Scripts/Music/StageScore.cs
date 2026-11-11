@@ -37,9 +37,17 @@ namespace Rimshot
         private int lastRewardBeat;
         private int fillMask;
         private float activeFillStart;
+        private int sectionFillStartBonus;
+        private int rewardBeatMask;
+        private DrumType lastRewardInstrument;
+        private int rewardStreak;
+        private DrumHand lastRewardHand;
+        private double lastPerformanceAccent;
         public int GrooveBonus { get; private set; }
         public int FillBonus { get; private set; }
         public int FillVariety { get; private set; }
+        public float? FillEnergy => music.Song.PerformanceBalance is { } balance
+            ? (FillBonus - sectionFillStartBonus) / (float)Mathf.Max(1, balance.FillSectionCap) : null;
         public bool UsesSections => music.Song != null && music.Song.PerformanceSections.Count != 0;
         public PerformanceMode Mode => qte.IsActive || battle.Phase == BattlePhase.Recovery
             ? PerformanceMode.BossQte : ModeAt(music.Position, out _);
@@ -143,6 +151,10 @@ namespace Rimshot
             GrooveBonus = FillBonus = FillVariety = fillMask = 0;
             lastRewardBeat = int.MinValue;
             activeFillStart = -1f;
+            sectionFillStartBonus = rewardBeatMask = rewardStreak = 0;
+            lastRewardInstrument = DrumType.Unassigned;
+            lastRewardHand = DrumHand.None;
+            lastPerformanceAccent = double.NegativeInfinity;
             PeakFlow = flow.Current;
             LastGrade = null;
             finished = false;
@@ -160,8 +172,7 @@ namespace Rimshot
                 Expire(music.Position - TimingOffset);
                 if (ModeAt(music.Position, out var section) == PerformanceMode.Fill && activeFillStart != section.StartBeat)
                 {
-                    activeFillStart = section.StartBeat;
-                    fillMask = FillVariety = 0;
+                    BeginFill(section);
                 }
             }
         }
@@ -175,7 +186,7 @@ namespace Rimshot
             {
                 if (battle.Phase == BattlePhase.Recovery) return;
                 var mode = ModeAt(hit, out var section);
-                if (crowd != null && judgment.Hit.Strength >= 0.7f &&
+                if (music.Song.PerformanceBalance == null && crowd != null && judgment.Hit.Strength >= 0.7f &&
                     judgment.Hit.Instrument is DrumType.Crash or DrumType.LeftCrash)
                     crowd.AccentPerformance(music.Position);
                 if (mode != PerformanceMode.Challenge)
@@ -256,14 +267,18 @@ namespace Rimshot
         private void RewardPerformance(RhythmJudgment judgment, double hit, PerformanceMode mode, PerformanceSection section)
         {
             var beat = (int)Math.Floor((hit - music.Song.FirstBeatOffset) / music.BeatLength);
+            if (music.Song.PerformanceBalance is { } balance)
+            {
+                RewardBalanced(judgment.Hit, beat, hit, mode, section, balance);
+                return;
+            }
             if (beat <= lastRewardBeat) return;
             lastRewardBeat = beat;
             if (mode == PerformanceMode.Fill)
             {
                 if (activeFillStart != section.StartBeat)
                 {
-                    activeFillStart = section.StartBeat;
-                    fillMask = FillVariety = 0;
+                    BeginFill(section);
                 }
                 var instrument = 1 << (int)judgment.Hit.Instrument;
                 var varied = (fillMask & instrument) == 0;
@@ -286,6 +301,80 @@ namespace Rimshot
             Score += groovePoints;
             flow.ApplyAdjustment(inTime ? 0.35f : 0.1f);
             if (crowd != null) crowd.ReactToPerformance(inTime ? 0.6f : 0.15f);
+        }
+
+        private void BeginFill(PerformanceSection section)
+        {
+            activeFillStart = section.StartBeat;
+            sectionFillStartBonus = FillBonus;
+            fillMask = FillVariety = 0;
+            if (music.Song.PerformanceBalance != null && battle.Phase == BattlePhase.FreePlay)
+                crowd?.ReactToPerformance(3f);
+        }
+
+        private void RewardBalanced(DrumHit hit, int beat, double songTime, PerformanceMode mode,
+            PerformanceSection section, SongPerformanceBalance balance)
+        {
+            if (beat < lastRewardBeat) return;
+            var instrument = 1 << (int)hit.Instrument;
+            var newBeat = beat != lastRewardBeat;
+            if (newBeat)
+            {
+                if (beat - (long)lastRewardBeat > 3)
+                {
+                    rewardStreak = 0;
+                    lastRewardHand = DrumHand.None;
+                }
+                lastRewardBeat = beat;
+                rewardBeatMask = 0;
+            }
+            else if ((rewardBeatMask & instrument) != 0 || (rewardBeatMask & (rewardBeatMask - 1)) != 0)
+                return;
+
+            rewardBeatMask |= instrument;
+            var switched = hit.Instrument != lastRewardInstrument;
+            var alternating = hit.Hand != DrumHand.None && lastRewardHand != DrumHand.None && hit.Hand != lastRewardHand;
+            rewardStreak = switched ? 1 : rewardStreak + 1;
+            lastRewardInstrument = hit.Instrument;
+            lastRewardHand = hit.Hand;
+
+            var repeat = Mathf.Max(balance.RepeatFloor, 1f / (1f + Mathf.Max(0, rewardStreak - balance.RepeatGrace) * .42f));
+            var expressiveness = .85f + hit.Strength * .30f + (alternating ? .10f : 0f);
+            var factor = repeat * expressiveness * (newBeat ? 1f : .56f);
+            if (mode == PerformanceMode.Fill)
+            {
+                if (activeFillStart != section.StartBeat) BeginFill(section);
+                var varied = (fillMask & instrument) == 0;
+                fillMask |= instrument;
+                if (varied) FillVariety++;
+                var capacity = Mathf.Max(0, Mathf.Min(balance.FillCap - FillBonus,
+                    balance.FillSectionCap - (FillBonus - sectionFillStartBonus)));
+                var points = Mathf.Min(capacity, Mathf.RoundToInt((varied ? 11f : 4f) * factor));
+                FillBonus += points;
+                Score += points;
+                flow.ApplyAdjustment((balance.FillFlow + (varied ? balance.VarietyFlow : 0f)) * factor);
+                if (crowd != null)
+                {
+                    crowd.ReactToPerformance((varied ? 1.7f : .38f) * factor);
+                    if (varied && FillVariety == 3) crowd.AccentPerformance(music.Position);
+                }
+            }
+            else
+            {
+                var points = Mathf.Min(Mathf.Max(0, balance.GrooveCap - GrooveBonus),
+                    Mathf.RoundToInt((switched ? 2.4f : 1.6f) * factor));
+                GrooveBonus += points;
+                Score += points;
+                flow.ApplyAdjustment((balance.GrooveFlow + (switched ? balance.VarietyFlow * .4f : 0f)) * factor);
+                if (crowd != null) crowd.ReactToPerformance((switched ? .62f : .23f) * factor);
+            }
+
+            if (crowd != null && mode == PerformanceMode.Fill && hit.Strength >= .78f &&
+                hit.Instrument is DrumType.Crash or DrumType.LeftCrash && songTime - lastPerformanceAccent >= 1.2d)
+            {
+                lastPerformanceAccent = songTime;
+                crowd.AccentPerformance(music.Position);
+            }
         }
 
         private void Expire(double time)

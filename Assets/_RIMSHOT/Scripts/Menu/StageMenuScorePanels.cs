@@ -156,7 +156,7 @@ namespace Rimshot
             var guided = hasTarget && seconds <= leadWindow ? instruments : 0;
             timingTrack.enabled = timingFill.enabled = guided != 0 || fill || preparing;
             var warning = (float)music.AttackWarningRemaining;
-            var fillEnergy = Mathf.Clamp01((score.FillBonus - fillStartBonus) / 140f + fillPulse * .20f);
+            var fillEnergy = Mathf.Clamp01((score.FillEnergy ?? (score.FillBonus - fillStartBonus) / 140f) + fillPulse * .20f);
             if (!fill)
             {
                 fillStartBonus = score.FillBonus;

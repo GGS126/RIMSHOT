@@ -19,141 +19,77 @@ MonoBehaviour:
   timeline:
   - type: 0
     unit: 1
-    position: 62
+    position: 88
     qtePattern: 0
   - type: 1
     unit: 1
-    position: 68
+    position: 94
     qtePattern: 1
-  - type: 0
-    unit: 1
-    position: 100
-    qtePattern: 0
-  - type: 1
-    unit: 1
-    position: 102
-    qtePattern: 2
   - type: 0
     unit: 1
     position: 134
     qtePattern: 0
   - type: 1
     unit: 1
-    position: 136
-    qtePattern: 1
+    position: 138
+    qtePattern: 2
   - type: 0
     unit: 1
-    position: 153
-    qtePattern: 0
-  - type: 1
-    unit: 1
-    position: 155
-    qtePattern: 4
-  - type: 0
-    unit: 1
-    position: 196
+    position: 194
     qtePattern: 0
   - type: 1
     unit: 1
     position: 198
-    qtePattern: 2
+    qtePattern: 1
   - type: 2
     unit: 1
     position: 224
     qtePattern: 0
   - type: 0
     unit: 1
-    position: 226
+    position: 236
     qtePattern: 0
   - type: 1
     unit: 1
-    position: 228
-    qtePattern: 3
-  - type: 3
-    unit: 1
-    position: 240
-    qtePattern: 0
-  - type: 2
-    unit: 1
-    position: 256
-    qtePattern: 0
-  - type: 0
-    unit: 1
-    position: 258
-    qtePattern: 0
-  - type: 1
-    unit: 1
-    position: 260
-    qtePattern: 4
-  - type: 3
-    unit: 1
-    position: 272
-    qtePattern: 0
+    position: 242
+    qtePattern: 5
   - type: 0
     unit: 1
     position: 292
     qtePattern: 0
   - type: 1
     unit: 1
-    position: 294
+    position: 298
     qtePattern: 3
   - type: 2
     unit: 1
-    position: 328
+    position: 320
     qtePattern: 0
   - type: 0
     unit: 1
-    position: 335
+    position: 334.5
     qtePattern: 0
   - type: 1
     unit: 1
-    position: 337
-    qtePattern: 3
-  - type: 3
-    unit: 1
-    position: 344
-    qtePattern: 0
-  recordId: first-impact-groove-v1
+    position: 338
+    qtePattern: 6
+  recordId: first-impact-groove-v2
   difficulty: NORMAL
   notes:
   - beat: 9
     instrument: 2
-  - beat: 13
-    instrument: 2
   - beat: 14
-    instrument: 2
-  - beat: 17
     instrument: 2
   - beat: 18
     instrument: 2
   - beat: 43
     instrument: 2
-  - beat: 44
-    instrument: 2
   - beat: 47
-    instrument: 2
-  - beat: 48
     instrument: 2
   - beat: 51
     instrument: 2
   - beat: 52
     instrument: 1
-  - beat: 87
-    instrument: 2
-  - beat: 88
-    instrument: 2
-  - beat: 89
-    instrument: 2
-  - beat: 90
-    instrument: 2
-  - beat: 92
-    instrument: 2
-  - beat: 93
-    instrument: 2
-  - beat: 94
-    instrument: 2
-  - beat: 96
-    instrument: 2
   - beat: 120
     instrument: 2
   - beat: 122
@@ -194,20 +130,12 @@ MonoBehaviour:
     instrument: 4
   - beat: 316
     instrument: 1
-  - beat: 317
-    instrument: 1
-  - beat: 318
-    instrument: 1
   - beat: 319
     instrument: 2
   - beat: 320
     instrument: 5
-  - beat: 321
-    instrument: 1
   - beat: 322
     instrument: 2
-  - beat: 322.5
-    instrument: 4
   - beat: 324
     instrument: 1
   - beat: 325
@@ -222,11 +150,11 @@ MonoBehaviour:
     instrument: 3
   overrideBoss: 1
   bossSettings:
-    BossHp: 108
+    BossHp: 90
     PlayerHp: 100
-    CounterDamage: 12
-    AttackDamage: 12
-    QteSeconds: 5
+    CounterDamage: 18
+    AttackDamage: 18
+    QteSeconds: 5.25
   performanceSections:
   - StartBeat: 8
     EndBeat: 20
@@ -234,9 +162,9 @@ MonoBehaviour:
   - StartBeat: 42
     EndBeat: 54
     Mode: 1
-  - StartBeat: 86
-    EndBeat: 98
-    Mode: 1
+  - StartBeat: 64
+    EndBeat: 78
+    Mode: 2
   - StartBeat: 119
     EndBeat: 130
     Mode: 1
@@ -244,13 +172,13 @@ MonoBehaviour:
     EndBeat: 184
     Mode: 1
   - StartBeat: 186
-    EndBeat: 196
+    EndBeat: 194
     Mode: 2
   - StartBeat: 212
     EndBeat: 216
     Mode: 1
-  - StartBeat: 244
-    EndBeat: 256
+  - StartBeat: 224
+    EndBeat: 234
     Mode: 2
   - StartBeat: 276
     EndBeat: 290
@@ -264,3 +192,17 @@ MonoBehaviour:
   - StartBeat: 352
     EndBeat: 360
     Mode: 2
+  overridePerformanceBalance: 1
+  performanceBalance:
+    RepeatGrace: 2
+    RepeatFloor: 0.36
+    GrooveFlow: 0.28
+    FillFlow: 0.58
+    VarietyFlow: 0.36
+    GrooveCap: 200
+    FillCap: 300
+    FillSectionCap: 85
+    FeverThreshold: 0.86
+    TimelineFeverThreshold: 0.65
+    FeverDuration: 8
+    FeverCooldown: 30

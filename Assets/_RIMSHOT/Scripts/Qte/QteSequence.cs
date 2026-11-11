@@ -21,6 +21,12 @@ namespace Rimshot
             new[] { DrumType.Kick, DrumType.Snare, DrumType.Crash }
         };
 
+        private static readonly DrumType[][] AuthoredPatterns =
+        {
+            new[] { DrumType.HiHat, DrumType.Snare, DrumType.Tom2, DrumType.Crash },
+            new[] { DrumType.LeftCrash, DrumType.Snare, DrumType.Tom2, DrumType.Crash }
+        };
+
         private int nextPattern;
         private DrumType[] pattern;
         public int Progress { get; private set; }
@@ -74,6 +80,8 @@ namespace Rimshot
                 var authored = battle.SongChallengePattern - 1;
                 if (authored >= 0 && authored < Patterns.Length)
                     pattern = Patterns[authored];
+                else if (authored >= Patterns.Length && authored < Patterns.Length + AuthoredPatterns.Length)
+                    pattern = AuthoredPatterns[authored - Patterns.Length];
                 else
                 {
                     pattern = Patterns[nextPattern];

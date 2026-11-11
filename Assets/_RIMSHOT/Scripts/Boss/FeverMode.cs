@@ -20,6 +20,9 @@ namespace Rimshot
         private bool wasAboveThreshold;
         private bool blockedAtPosition;
         private double lastTimelineEnd;
+        private double nextActivation;
+        private SongPerformanceBalance Balance => music != null && music.Song != null ? music.Song.PerformanceBalance : null;
+        private float FlowThreshold => Balance?.FeverThreshold ?? flowThreshold;
 
         public bool IsActive { get; private set; }
         public float EffectIntensity => effectIntensity;
@@ -60,11 +63,12 @@ namespace Rimshot
         public bool TryActivate()
         {
             if (!isActiveAndEnabled || IsActive || music == null || battle == null ||
-                battle.IsFinished || music.State != MusicState.Playing ||
+                battle.IsFinished || music.State != MusicState.Playing || music.Position < nextActivation ||
                 (blockedAtPosition && music.Position == lastTimelineEnd))
                 return false;
 
-            expiresAt = music.Position + Math.Max(0.1f, duration);
+            expiresAt = music.Position + Math.Max(0.1f, Balance?.FeverDuration ?? duration);
+            if (Balance is { } balance) nextActivation = expiresAt + balance.FeverCooldown;
             IsActive = true;
             Changed?.Invoke(true);
             return true;
@@ -78,10 +82,15 @@ namespace Rimshot
 
         private void OnFlowChanged(float _)
         {
-            var above = flow.Normalized >= flowThreshold;
-            if (above && !wasAboveThreshold && triggerOnFlow)
-                TryActivate();
-            wasAboveThreshold = above;
+            var above = flow.Normalized >= FlowThreshold;
+            if (Balance == null)
+            {
+                if (above && !wasAboveThreshold && triggerOnFlow) TryActivate();
+                wasAboveThreshold = above;
+                return;
+            }
+            if (flow.Normalized < FlowThreshold - .05f) wasAboveThreshold = false;
+            if (above && !wasAboveThreshold && triggerOnFlow && TryActivate()) wasAboveThreshold = true;
         }
 
         private void OnCue(SongEventType cue)
@@ -92,8 +101,11 @@ namespace Rimshot
                 lastTimelineEnd = music.Position;
                 StopFever();
             }
-            else if (cue == SongEventType.FeverStart && triggerOnTimeline)
-                TryActivate();
+            else if (cue == SongEventType.FeverStart && triggerOnTimeline &&
+                (Balance == null || flow.Normalized >= Balance.TimelineFeverThreshold))
+            {
+                if (TryActivate() && Balance != null) wasAboveThreshold = flow.Normalized >= FlowThreshold;
+            }
         }
 
         private void OnSongEnded(SongEndReason _) => StopFever();
@@ -107,7 +119,8 @@ namespace Rimshot
         private void ResetFever()
         {
             blockedAtPosition = false;
-            wasAboveThreshold = flow.Normalized >= flowThreshold;
+            nextActivation = 0d;
+            wasAboveThreshold = flow.Normalized >= FlowThreshold;
             StopFever();
         }
 
