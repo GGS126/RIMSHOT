@@ -125,6 +125,7 @@ namespace Rimshot
         private void OnDestroy()
         {
             pause?.Dispose();
+            DisposeRhythmHud();
             if (paused) PerformancePaused = false;
             if (calibration)
             {
@@ -153,9 +154,10 @@ namespace Rimshot
                 return;
             }
             if (!pressed) return;
-            if (settingsPanel.gameObject.activeSelf)
+            if (settingsPanel.gameObject.activeSelf || (hudSettingsPanel != null && hudSettingsPanel.gameObject.activeSelf))
             {
-                CloseSettings();
+                if (hudSettingsPanel != null && hudSettingsPanel.gameObject.activeSelf) CloseHudSettings();
+                else CloseSettings();
                 return;
             }
             if (paused) BeginResume();
@@ -248,7 +250,8 @@ namespace Rimshot
                 MakeButton(settingsPanel, "+", 277, y, 62, () => Step(1), 42);
                 Refresh();
             }
-            MakeButton(settingsPanel, "뒤로", 0, -258, 330, CloseSettings);
+            MakeButton(settingsPanel, "뒤로", -160, -258, 260, CloseSettings);
+            MakeButton(settingsPanel, "HUD 설정", 160, -258, 260, OpenHudSettings);
             settingsPanel.gameObject.SetActive(false);
         }
 

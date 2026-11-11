@@ -93,22 +93,21 @@ namespace Rimshot
         private void CreateScorePanels()
         {
             score.Initialize(music, rhythm, battle, flow, qte);
-            stageCanvases = FindObjectsByType<Canvas>(FindObjectsSortMode.None)
-                .Where(c => c.enabled && c.renderMode == RenderMode.WorldSpace).ToArray();
-            scoreHud = NewPanel("Chart HUD", 480, 184, new Vector3(1.19f, 1.68f, 2.5f), 2);
+            CreateRhythmHud();
+            scoreHud = NewPanel("Chart HUD", 480, 142, new Vector3(0f, 1.32f, 2.05f), 2);
             scoreHud.localScale = Vector3.one * 0.00225f;
-            modeLabel = Label(scoreHud, "", 0, 70, 460, 30, 22);
-            targetLabel = Label(scoreHud, "", 0, 31, 460, 42, 31);
-            timingTrack = Rect("Timing Track", scoreHud, 0, 3, 390, 8).gameObject.AddComponent<UnityEngine.UI.Image>();
+            modeLabel = Label(scoreHud, "", 0, 43, 460, 32, 24);
+            targetLabel = Label(scoreHud, "", 0, 1, 460, 44, 34);
+            timingTrack = Rect("Timing Track", scoreHud, 0, -42, 390, 10).gameObject.AddComponent<UnityEngine.UI.Image>();
             timingTrack.color = new Color32(48, 65, 83, 255);
             timingTrack.raycastTarget = false;
             timingFill = Rect("Timing Fill", timingTrack.transform, 0, 0, 0, 0).gameObject.AddComponent<UnityEngine.UI.Image>();
             timingFill.rectTransform.anchorMin = Vector2.zero;
             timingFill.rectTransform.offsetMin = timingFill.rectTransform.offsetMax = Vector2.zero;
             timingFill.raycastTarget = false;
-            chartFeedback = Label(scoreHud, "", 0, -24, 460, 31, 24);
-            pointsLabel = Label(scoreHud, "", 0, -64, 460, 36, 24);
+            RegisterHud(scoreHud);
             chartPads = FindObjectsByType<DrumPad>(FindObjectsSortMode.None);
+            CreateNoteRings();
 
             resultPanel = NewPanel("Stage Results", 850, 620, new Vector3(0, 1.62f, 1.95f), 5);
             resultPanel.localScale *= .87f;
@@ -124,39 +123,59 @@ namespace Rimshot
             resultPanel.gameObject.SetActive(false);
             score.Finished += ShowResult;
             score.Reset += HideResult;
+            ResetRhythmHud();
         }
 
         private void UpdateScoreHud()
         {
             if (scoreHud == null || !scoreHud.gameObject.activeSelf) return;
-            var visible = !paused;
-            var canvas = scoreHud.GetComponent<Canvas>();
-            if (canvas.enabled != visible) canvas.enabled = visible;
-            if (!visible)
+            SetHudPaused(paused);
+            if (paused)
             {
                 SetChartGuides(0, 0f);
+                ShowNoteRings(0, 0f, false);
                 return;
             }
-            if (Time.unscaledTime < nextHudRefresh) return;
-            nextHudRefresh = Time.unscaledTime + .04f;
-            var progress = music.Duration > 0 ? music.Position / music.Duration : 0;
-            SetText(pointsLabel, $"{score.Score:N0}점    {score.Combo} COMBO    {progress:P0}");
+            var now = Time.unscaledTime;
+            if (now < nextHudRefresh) return;
+            var elapsed = Mathf.Clamp(now - lastHudRefresh, 0f, .08f);
+            lastHudRefresh = now;
+            nextHudRefresh = now + .033f;
+            UpdateStatusCards(elapsed, now);
             var mode = score.Mode;
             var preparing = battle.Phase == BattlePhase.Prepare;
-            var hasTarget = score.TryGetChartCue(out var seconds, out var instruments) && !preparing;
+            var counter = mode == PerformanceMode.BossQte;
+            var hasTarget = score.TryGetChartCue(out var seconds, out var instruments) && !preparing && !counter;
+            var fill = !counter && !preparing && mode == PerformanceMode.Fill;
+            var challenge = !counter && !preparing && (hasTarget || mode == PerformanceMode.Challenge);
+            scoreHud.GetComponent<Canvas>().enabled = preparing || fill || challenge || (!counter && score.ChallengeLead.HasValue);
             var leadWindow = Mathf.Clamp((float)music.BeatLength * 2f, 0.65f, 1.3f);
             var approach = hasTarget ? 1f - Mathf.Clamp01((float)seconds / leadWindow) : 0f;
             var strike = hasTarget && Mathf.Abs((float)seconds) <= rhythm.PerfectWindowMs / 1000f;
             Color tint = hasTarget ? CueColor(instruments) : new Color32(204, 226, 245, 255);
-            timingTrack.enabled = timingFill.enabled = hasTarget && seconds <= leadWindow;
-            timingFill.rectTransform.anchorMax = new Vector2(approach, 1f);
-            timingFill.color = tint;
-            SetChartGuides(hasTarget && seconds <= leadWindow ? instruments : 0, strike ? .72f : .34f);
-            targetLabel.color = tint;
+            var guided = hasTarget && seconds <= leadWindow ? instruments : 0;
+            timingTrack.enabled = timingFill.enabled = guided != 0 || fill || preparing;
+            var warning = (float)music.AttackWarningRemaining;
+            var fillEnergy = Mathf.Clamp01((score.FillBonus - fillStartBonus) / 140f + fillPulse * .20f);
+            if (!fill)
+            {
+                fillStartBonus = score.FillBonus;
+                fillPulse = 0f;
+            }
+            fillVisible = fill;
+            fillPulse = Mathf.MoveTowards(fillPulse, 0f, elapsed * 3f);
+            var warningBeat = Mathf.Max(1, Mathf.CeilToInt(warning / (float)music.BeatLength));
+            var bar = preparing ? 1f - Mathf.Repeat(warning / (float)music.BeatLength, 1f) :
+                fill ? fillEnergy : approach;
+            timingFill.rectTransform.anchorMax = new Vector2(bar, 1f);
+            timingFill.color = preparing ? WarningTint : fill ? FeverTint : tint;
+            SetChartGuides(guided, strike ? .72f : .34f);
+            ShowNoteRings(guided, approach, strike, fill);
+            targetLabel.color = preparing ? WarningTint : fill ? FeverTint : tint;
             SetText(modeLabel, preparing ? "보스 공격 예고" : mode == PerformanceMode.BossQte ? "BOSS QTE" :
                 mode == PerformanceMode.Fill ? "FILL ZONE" : hasTarget || mode == PerformanceMode.Challenge ? "CHALLENGE" :
                 score.ChallengeLead.HasValue ? "CHALLENGE 예고" : "GROOVE");
-            var target = preparing ? $"반격까지 {music.AttackWarningRemaining:0.0}초" : mode switch
+            var target = preparing ? $"반격까지 {warningBeat}박" : mode switch
             {
                 PerformanceMode.BossQte => "",
                 PerformanceMode.Fill => score.FillSecondsLeft <= 1.1d ? "곧 자유연주" : $"다양한 악기  {score.FillVariety}종",
@@ -166,7 +185,7 @@ namespace Rimshot
             };
             SetText(targetLabel, target);
             var grade = score.LastGrade;
-            var showGrade = hasTarget || (!preparing && mode == PerformanceMode.Challenge);
+            var showGrade = challenge && PlayerSettings.Get(PlayerSettings.Option.HudJudgment) >= .5f;
             showGrade &= grade.HasValue && Time.unscaledTime < score.JudgmentUntil - (grade == RhythmGrade.Miss ? .22f : 0f);
             chartFeedback.color = grade switch
             {
@@ -198,7 +217,7 @@ namespace Rimshot
 
         private void ShowResult(SongEndReason reason, bool best)
         {
-            SetChartGuides(0, 0f);
+            ResetRhythmHud();
             scoreHud.gameObject.SetActive(false);
             foreach (var canvas in stageCanvases) canvas.enabled = false;
             playButton.gameObject.SetActive(false);
@@ -223,10 +242,11 @@ namespace Rimshot
 
         private void HideResult()
         {
-            SetChartGuides(0, 0f);
+            ResetRhythmHud();
             resultPanel.gameObject.SetActive(false);
             foreach (var canvas in stageCanvases) canvas.enabled = true;
             scoreHud.gameObject.SetActive(true);
+            scoreHud.GetComponent<Canvas>().enabled = false;
         }
     }
 }

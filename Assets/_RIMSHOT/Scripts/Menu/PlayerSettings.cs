@@ -4,9 +4,9 @@ namespace Rimshot
 {
     public static class PlayerSettings
     {
-        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage }
+        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo }
         private const string Prefix = "Rimshot.Settings.";
-        private static readonly float[] Values = new float[9];
+        private static readonly float[] Values = new float[(int)Option.HudCombo + 1];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Reload()
@@ -37,7 +37,14 @@ namespace Rimshot
         {
             if (float.IsNaN(value) || float.IsInfinity(value))
                 return Default(option);
-            return option == Option.Timing ? Mathf.Clamp(value, -150f, 150f) : Mathf.Clamp01(value);
+            return option switch
+            {
+                Option.Timing => Mathf.Clamp(value, -150f, 150f),
+                Option.HudScale => Mathf.Clamp(value, .8f, 1.2f),
+                Option.HudBrightness => Mathf.Clamp(value, .55f, 1f),
+                Option.HudJudgment or Option.HudCombo => value >= .5f ? 1f : 0f,
+                _ => Mathf.Clamp01(value)
+            };
         }
     }
 }

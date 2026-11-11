@@ -20,6 +20,26 @@ namespace Rimshot
         private int lastTenth = -1;
         private bool resultVisible;
         private float resultSeconds;
+        private float hudOpacity = 1f;
+
+        internal void ConfigureRhythmHud()
+        {
+            transform.position = new Vector3(0f, 1.36f, 1.88f);
+            transform.localScale = Vector3.one * .00155f;
+            if (GetComponent<Canvas>() is { } canvas) canvas.sortingOrder = 3;
+            if (patternText != null)
+            {
+                patternText.resizeTextForBestFit = true;
+                patternText.resizeTextMinSize = 18;
+                patternText.resizeTextMaxSize = 28;
+            }
+        }
+
+        internal void SetHudOpacity(float opacity)
+        {
+            hudOpacity = opacity;
+            SetVisible(sequence.IsActive || resultVisible);
+        }
 
         private void OnEnable()
         {
@@ -46,7 +66,7 @@ namespace Rimshot
 
         private void Update()
         {
-            if (sequence == null)
+            if (sequence == null || StageMenuPanels.PerformancePaused)
                 return;
 
             if (sequence.IsActive)
@@ -124,7 +144,7 @@ namespace Rimshot
 
         private void SetVisible(bool visible)
         {
-            if (panel != null) panel.alpha = visible ? 1f : 0f;
+            if (panel != null) panel.alpha = visible ? hudOpacity : 0f;
         }
     }
 }

@@ -18,6 +18,18 @@ namespace Rimshot
         private int lastWarningBeat = -1;
         private int lastFeverTenth = -1;
         private float displayedHealth = 1f;
+        private bool rhythmHud;
+
+        internal void ConfigureRhythmHud()
+        {
+            rhythmHud = true;
+            transform.position = new Vector3(0f, 2.65f, 3.02f);
+            transform.localScale = Vector3.one * .0018f;
+            if (health != null) health.font = StageMenuPanels.MenuFont;
+            if (status != null) status.font = StageMenuPanels.MenuFont;
+            if (feverLabel != null) feverLabel.enabled = false;
+            Refresh();
+        }
 
         private void Awake()
         {
@@ -60,13 +72,21 @@ namespace Rimshot
         {
             if (battle == null) return;
             if (health != null)
-                health.text = $"YOU {battle.PlayerHp}/{battle.PlayerMaxHp}    ·    CORE {battle.BossHp}/{battle.BossMaxHp}";
+                health.text = rhythmHud ? $"{battle.BossHp} / {battle.BossMaxHp}" :
+                    $"YOU {battle.PlayerHp}/{battle.PlayerMaxHp}    ·    CORE {battle.BossHp}/{battle.BossMaxHp}";
             if (restartHint != null) restartHint.enabled = battle.IsFinished;
             if (battle.Phase == BattlePhase.Ready) displayedHealth = BossHealth;
             lastWarningBeat = -1;
             if (status != null)
             {
-                status.text = battle.Phase switch
+                status.text = rhythmHud ? battle.Phase switch
+                {
+                    BattlePhase.Ready => "공연 준비",
+                    BattlePhase.Prepare => "에너지 충전",
+                    BattlePhase.Qte => "공격 진행",
+                    BattlePhase.Recovery => battle.Boss == BossState.Stunned ? "코어 무력화" : "공격 종료",
+                    _ => BossHealth <= .3f ? "! 코어 손상" : "가동 중"
+                } : battle.Phase switch
                 {
                     BattlePhase.Ready => "GET READY",
                     BattlePhase.FreePlay => BossHealth <= .3f ? "CORE CRITICAL" : "",
@@ -102,6 +122,7 @@ namespace Rimshot
 
         private void UpdateCountdowns()
         {
+            if (rhythmHud) return;
             if (battle.Phase == BattlePhase.Prepare && status != null)
             {
                 var hasMusic = music != null && music.isActiveAndEnabled && music.Song != null;

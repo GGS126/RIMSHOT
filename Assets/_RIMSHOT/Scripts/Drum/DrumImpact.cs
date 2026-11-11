@@ -11,6 +11,9 @@ namespace Rimshot
         [SerializeField] private FeverMode fever;
         [SerializeField] private BossBattle battle;
 
+        internal Material MarkerMaterial => marker != null && marker.TryGetComponent<Renderer>(out var renderer)
+            ? renderer.sharedMaterial : null;
+
         private Quaternion rest;
         private Vector3 headRest;
         private Vector2 tilt;
