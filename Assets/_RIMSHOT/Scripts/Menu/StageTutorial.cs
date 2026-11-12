@@ -171,7 +171,7 @@ namespace Rimshot
             instruction.text = step switch
             {
                 0 => "양손 컨트롤러를 스틱처럼 쥐고 위에서 아래로 드럼을 치세요.\n왼쪽 스틱 위·아래로 드럼 높이를 맞춘 뒤 다음을 누르세요.",
-                1 => $"드럼 패드 여섯 개를 각각 치고 오른손 B로 킥을 연주하세요.\nPC: A S D F G H Space  {instruments.Count} / {pads.Length}",
+                1 => $"일곱 패드를 각각 쳐 보세요. 킥은 오른손 트리거 또는 B로도 울릴 수 있어요.\nPC: A S D F G H Space  {instruments.Count} / {pads.Length}",
                 2 => $"아무 악기나 네 번 연주하세요.  {hits} / 4",
                 3 => $"메트로놈에 맞춰 PERFECT 또는 GOOD을 세 번 내세요.  {hits} / 3",
                 4 => "박자에 맞춰 FLOW를 5 올리세요. 쉬면 FLOW가 줄어듭니다.",

@@ -41,10 +41,8 @@ namespace Rimshot
             }
         }
 
-        public static float Strength(DrumType instrument, float speed, float softSpeed = 0.8f, float hardSpeed = 6.5f)
+        public static float Strength(float speed, float softSpeed = 0.8f, float hardSpeed = 6.5f)
         {
-            if (instrument == DrumType.Kick)
-                return 0.66f;
             if (float.IsNaN(speed) || float.IsInfinity(speed))
                 return 0f;
             return Mathf.InverseLerp(softSpeed, hardSpeed, speed);

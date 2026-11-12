@@ -3612,6 +3612,8 @@ MonoBehaviour:
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
   minimumStrikeSpeed: 0.45
+  rearmDistance: 0
+  directionOverride: 0
 --- !u!82 &586062821
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5558,6 +5560,8 @@ MonoBehaviour:
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
   minimumStrikeSpeed: 0.45
+  rearmDistance: 0
+  directionOverride: 0
 --- !u!114 &866281838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5990,6 +5994,7 @@ MonoBehaviour:
   - {fileID: 2068179441}
   - {fileID: 866281837}
   - {fileID: 1441478974}
+  - {fileID: 1560994352}
   rearmHeight: 0.015
   minimumDirection: 0.5
   maximumSampleGap: 0.1
@@ -7767,6 +7772,8 @@ MonoBehaviour:
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
   minimumStrikeSpeed: 0.45
+  rearmDistance: 0
+  directionOverride: 0
 --- !u!114 &1392819586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7934,6 +7941,8 @@ MonoBehaviour:
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
   minimumStrikeSpeed: 0.45
+  rearmDistance: 0
+  directionOverride: 0
 --- !u!4 &1441478975
 Transform:
   m_ObjectHideFlags: 0
@@ -8602,6 +8611,8 @@ MonoBehaviour:
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
   minimumStrikeSpeed: 0.45
+  rearmDistance: 0
+  directionOverride: 0
 --- !u!82 &1527520129
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9037,7 +9048,7 @@ GameObject:
   - component: {fileID: 1560994356}
   - component: {fileID: 1560994355}
   m_Layer: 0
-  m_Name: Kick (button only)
+  m_Name: KICK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9085,6 +9096,8 @@ MonoBehaviour:
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
   minimumStrikeSpeed: 0.45
+  rearmDistance: 0
+  directionOverride: 0
 --- !u!82 &1560994353
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9196,6 +9209,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rimshot.KickInput
   kick: {fileID: 1560994352}
   battle: {fileID: 10819755}
+  menu: {fileID: 2078513208}
   binding: <XRController>{RightHand}/secondaryButton
 --- !u!114 &1560994355
 MonoBehaviour:
@@ -11269,6 +11283,7 @@ MonoBehaviour:
   - {fileID: 2068179441}
   - {fileID: 866281837}
   - {fileID: 1441478974}
+  - {fileID: 1560994352}
   rearmHeight: 0.015
   minimumDirection: 0.5
   maximumSampleGap: 0.1
@@ -12366,6 +12381,8 @@ MonoBehaviour:
   softStrikeSpeed: 0.8
   hardStrikeSpeed: 6.5
   minimumStrikeSpeed: 0.45
+  rearmDistance: 0
+  directionOverride: 0
 --- !u!114 &2068179442
 MonoBehaviour:
   m_ObjectHideFlags: 0

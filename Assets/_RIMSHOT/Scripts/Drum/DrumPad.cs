@@ -28,7 +28,7 @@ namespace Rimshot
         internal float SurfaceRadius => radius;
         public float HeightAboveSurface(Vector3 point) => Vector3.Dot(point - transform.position, transform.up);
 
-        public float StrikeStrength(float speed) => DrumVoice.Strength(instrument, speed * PlayerSettings.Get(PlayerSettings.Option.StrikeSensitivity),
+        public float StrikeStrength(float speed, bool button = false) => instrument == DrumType.Kick && button ? .66f : DrumVoice.Strength( speed * PlayerSettings.Get(PlayerSettings.Option.StrikeSensitivity),
             softStrikeSpeed, Mathf.Max(softStrikeSpeed + 0.1f, hardStrikeSpeed));
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -61,8 +61,6 @@ namespace Rimshot
             float minimumNormalSpeed, float minimumDirection, out float fraction)
         {
             fraction = 0;
-            if (instrument == DrumType.Kick)
-                return false;
             var normal = transform.up;
             var normalSpeed = -Vector3.Dot(velocity, normal);
             if (normalSpeed < minimumNormalSpeed || normalSpeed * normalSpeed < velocity.sqrMagnitude * minimumDirection * minimumDirection)
@@ -100,7 +98,7 @@ namespace Rimshot
 
             lastHit = now;
             flashing = true;
-            var strength = StrikeStrength(speed);
+            var strength = StrikeStrength(speed, stick == null);
             var queued = drumVoice != null && drumVoice.Play(strength);
             if (!queued && strikeSound != null)
             {

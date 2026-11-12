@@ -7,39 +7,40 @@ namespace Rimshot
     {
         [SerializeField] private DrumPad kick;
         [SerializeField] private BossBattle battle;
+        [SerializeField] private StageMenuButton menu;
         [SerializeField] private string binding = "<XRController>{RightHand}/secondaryButton";
 
-        private InputAction press;
+        private InputAction button;
+        private InputAction trigger;
 
         private void OnEnable()
         {
-            press = new InputAction(type: InputActionType.Button, binding: binding);
-            press.performed += OnPressed;
-            press.Enable();
+            button = new InputAction(type: InputActionType.Button, binding: binding);
+            trigger = new InputAction(type: InputActionType.Button, binding: "<XRController>{RightHand}/triggerPressed");
+#if UNITY_EDITOR
+            trigger.AddBinding("<XRSimulatedController>{RightHand}/triggerButton");
+#endif
+            button.Enable();
+            trigger.Enable();
         }
 
         private void OnDisable()
         {
-            if (press == null)
-                return;
-            press.performed -= OnPressed;
-            press.Dispose();
-            press = null;
+            button?.Dispose();
+            trigger?.Dispose();
         }
 
-        private void OnPressed(InputAction.CallbackContext context)
+        private void Update()
         {
-            if (kick == null || kick.Instrument != DrumType.Kick ||
+            if (kick == null || kick.Instrument != DrumType.Kick || !Application.isFocused ||
+                StageMenuPanels.PerformancePaused ||
                 (battle != null && (!battle.CanAcceptInput || battle.IsFinished)))
                 return;
 
-            var hand = DrumHand.None;
-            foreach (var usage in context.control.device.usages)
-            {
-                if (usage == CommonUsages.RightHand) hand = DrumHand.Right;
-                if (usage == CommonUsages.LeftHand) hand = DrumHand.Left;
-            }
-            kick.TryPlayHit(3f, null, AudioSettings.dspTime, buttonHand: hand);
+            // The right-hand trigger belongs to the menu when its ray targets a button.
+            if (button.WasPressedThisFrame() ||
+                (trigger.WasPressedThisFrame() && (menu == null || !menu.HasRightHandButton)))
+                kick.TryPlayHit(3f, null, AudioSettings.dspTime, buttonHand: DrumHand.Right);
         }
     }
 }

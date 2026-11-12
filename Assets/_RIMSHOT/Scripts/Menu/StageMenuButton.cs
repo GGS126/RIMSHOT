@@ -159,6 +159,8 @@ namespace Rimshot
             return true;
         }
 
+        internal bool HasRightHandButton => FindHandButton(rightHand, right, out _, out _) != null;
+
         private UnityEngine.UI.Button FindHandButton(TrackedPose pose, ControllerInput input, out Ray ray, out float distance)
         {
             ray = default;

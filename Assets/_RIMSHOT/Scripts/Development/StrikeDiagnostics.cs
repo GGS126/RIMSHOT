@@ -35,7 +35,7 @@ namespace Rimshot
             if (!enabled || now < nextRejection) return;
             foreach (var pad in pads)
             {
-                if (pad == null || pad.Instrument == DrumType.Kick || pad.HeightAboveSurface(from) <= 0f ||
+                if (pad == null || pad.HeightAboveSurface(from) <= 0f ||
                     pad.HeightAboveSurface(to) > 0f ||
                     (pad.transform.position - to).sqrMagnitude > 2f * pad.SurfaceRadius * pad.SurfaceRadius) continue;
                 var normal = -Vector3.Dot(velocity, pad.transform.up);
