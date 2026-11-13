@@ -84,6 +84,8 @@ namespace Rimshot
         [SerializeField] private SongBossSettings bossSettings;
 
         [SerializeField] private PerformanceSection[] performanceSections;
+        [SerializeField] private bool tilePlaytest;
+        public bool TilePlaytest => tilePlaytest;
         [SerializeField] private bool overridePerformanceBalance;
         [SerializeField] private SongPerformanceBalance performanceBalance = new();
         public SongPerformanceBalance PerformanceBalance => overridePerformanceBalance ? performanceBalance : null;

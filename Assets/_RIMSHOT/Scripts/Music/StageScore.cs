@@ -105,6 +105,30 @@ namespace Rimshot
         public double FillSecondsLeft => ModeAt(music.Position, out var section) == PerformanceMode.Fill
             ? music.Song.FirstBeatOffset + section.EndBeat * music.BeatLength - music.Position : 0d;
 
+        internal readonly struct TileCue
+        {
+            public readonly DrumType Instrument;
+            public readonly double Seconds;
+            public TileCue(DrumType instrument, double seconds) { Instrument = instrument; Seconds = seconds; }
+        }
+
+        internal int ReadTileCues(TileCue[] buffer, double horizon)
+        {
+            if (!music.Song.TilePlaytest || music.State != MusicState.Playing || finished) return 0;
+            var now = music.Position - TimingOffset;
+            var count = 0;
+            for (var i = first; i < targets.Length && count < buffer.Length; i++)
+            {
+                ref var target = ref targets[i];
+                var seconds = target.Time - now;
+                if (seconds > horizon) break;
+                if (!target.Resolved) buffer[count++] = new TileCue(target.Instrument, seconds);
+            }
+            return count;
+        }
+
+        internal event Action<DrumType, RhythmGrade, double> TileResolved;
+
         public event Action<SongEndReason, bool> Finished;
         public event Action Reset;
 
@@ -191,7 +215,7 @@ namespace Rimshot
                     crowd.AccentPerformance(music.Position);
                 if (mode != PerformanceMode.Challenge)
                 {
-                    RewardPerformance(judgment, hit, mode, section);
+                    if (!music.Song.TilePlaytest) RewardPerformance(judgment, hit, mode, section);
                     return;
                 }
             }
@@ -200,7 +224,7 @@ namespace Rimshot
             for (var i = 0; i < targets.Length; i++)
             {
                 ref var note = ref targets[i];
-                if (note.Time < hit - GoodWindow) continue;
+                if (note.Time < hit - GoodWindow || (music.Song.TilePlaytest && note.Resolved)) continue;
                 if (note.Time > hit + GoodWindow) break;
                 if (note.Instrument != DrumType.Unassigned && note.Instrument != judgment.Hit.Instrument) continue;
                 var difference = Math.Abs(note.Time - hit);
@@ -220,7 +244,7 @@ namespace Rimshot
                 (music.FeverCueActive ? feverBonus : 0f);
             Score += Mathf.RoundToInt((perfect ? perfectPoints : goodPoints) * multiplier);
             var grade = perfect ? RhythmGrade.Perfect : RhythmGrade.Good;
-            if (UsesSections)
+            if (UsesSections || music.Song.TilePlaytest)
             {
                 flow.ApplyAdjustment(perfect ? 2f : 0.75f);
                 if (crowd != null)
@@ -232,6 +256,7 @@ namespace Rimshot
                 }
             }
             Feedback(grade);
+            if (music.Song.TilePlaytest) TileResolved?.Invoke(judgment.Hit.Instrument, grade, hit - targets[best].Time);
             AdvanceTarget();
             RefreshTarget();
         }
@@ -392,6 +417,7 @@ namespace Rimshot
                         if (crowd != null) crowd.ApplyGrade(RhythmGrade.Miss);
                     }
                     Feedback(RhythmGrade.Miss);
+                    if (!finished && music.Song.TilePlaytest) TileResolved?.Invoke(targets[first].Instrument, RhythmGrade.Miss, 0d);
                 }
                 AdvanceTarget();
             }

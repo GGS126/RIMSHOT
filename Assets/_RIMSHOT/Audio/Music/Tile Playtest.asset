@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: Tile Playtest
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: TILE PLAYTEST
+  clip: {fileID: 8300000, guid: aff8a4e7e03afce4cb6b07ed28c04dec, type: 3}
+  bpm: 120
+  firstBeatOffset: 0.25
+  timeline:
+  - type: 4
+    unit: 0
+    position: 32.25
+    qtePattern: 0
+  recordId: tile-playtest-v1
+  difficulty: "\uC5F0\uC2B5"
+  notes:
+  - beat: 4
+    instrument: 6
+  - beat: 5
+    instrument: 2
+  - beat: 6
+    instrument: 6
+  - beat: 7
+    instrument: 2
+  - beat: 8
+    instrument: 6
+  - beat: 9
+    instrument: 2
+  - beat: 10
+    instrument: 6
+  - beat: 11
+    instrument: 2
+  - beat: 12
+    instrument: 6
+  - beat: 13
+    instrument: 2
+  - beat: 14
+    instrument: 6
+  - beat: 15
+    instrument: 2
+  - beat: 16
+    instrument: 6
+  - beat: 17
+    instrument: 2
+  - beat: 18
+    instrument: 6
+  - beat: 19
+    instrument: 2
+  - beat: 20
+    instrument: 6
+  - beat: 21
+    instrument: 2
+  - beat: 22
+    instrument: 1
+  - beat: 22.5
+    instrument: 1
+  - beat: 23
+    instrument: 2
+  - beat: 24
+    instrument: 6
+  - beat: 25
+    instrument: 2
+  - beat: 26
+    instrument: 1
+  - beat: 27
+    instrument: 2
+  - beat: 28
+    instrument: 6
+  - beat: 29
+    instrument: 2
+  - beat: 30
+    instrument: 1
+  - beat: 30.5
+    instrument: 1
+  - beat: 31
+    instrument: 2
+  - beat: 36
+    instrument: 6
+  - beat: 37
+    instrument: 2
+  - beat: 38
+    instrument: 1
+  - beat: 38.5
+    instrument: 1
+  - beat: 39
+    instrument: 2
+  - beat: 40
+    instrument: 6
+  - beat: 41
+    instrument: 2
+  - beat: 42
+    instrument: 1
+  - beat: 43
+    instrument: 2
+  - beat: 44
+    instrument: 6
+  - beat: 45
+    instrument: 2
+  - beat: 46
+    instrument: 1
+  - beat: 46.5
+    instrument: 1
+  - beat: 47
+    instrument: 2
+  - beat: 48
+    instrument: 6
+  - beat: 49
+    instrument: 2
+  - beat: 50
+    instrument: 1
+  - beat: 51
+    instrument: 2
+  - beat: 52
+    instrument: 6
+  - beat: 53
+    instrument: 2
+  - beat: 54
+    instrument: 1
+  - beat: 54.5
+    instrument: 1
+  - beat: 55
+    instrument: 2
+  - beat: 56
+    instrument: 6
+  - beat: 57
+    instrument: 2
+  - beat: 58
+    instrument: 1
+  - beat: 59
+    instrument: 2
+  - beat: 59
+    instrument: 1
+  - beat: 60
+    instrument: 6
+  - beat: 61
+    instrument: 2
+  - beat: 62
+    instrument: 1
+  - beat: 62.5
+    instrument: 1
+  - beat: 63
+    instrument: 2
+  overrideBoss: 0
+  bossSettings:
+    BossHp: 0
+    PlayerHp: 0
+    CounterDamage: 0
+    AttackDamage: 0
+    QteSeconds: 0
+  performanceSections: []
+  tilePlaytest: 1
+  overridePerformanceBalance: 0
+  performanceBalance:
+    RepeatGrace: 2
+    RepeatFloor: 0.36
+    GrooveFlow: 0.28
+    FillFlow: 0.58
+    VarietyFlow: 0.36
+    GrooveCap: 200
+    FillCap: 300
+    FillSectionCap: 85
+    FeverThreshold: 0.86
+    TimelineFeverThreshold: 0.65
+    FeverDuration: 8
+    FeverCooldown: 30

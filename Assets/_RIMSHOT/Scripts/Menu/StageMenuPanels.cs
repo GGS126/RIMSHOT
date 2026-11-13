@@ -109,6 +109,7 @@ namespace Rimshot
                 MakeButton(pausePanel, "다시 시작", 0, 15, 390, () => BeginCountdown(restart: true));
                 MakeButton(pausePanel, "설정", 0, -53, 390, OpenSettings);
                 MakeButton(pausePanel, "홈으로", 0, -121, 390, navigator.OpenMainMenu);
+                if (music.Song.TilePlaytest) AddTileComparisonButtons();
                 pausePanel.gameObject.SetActive(false);
                 pause = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/secondaryButton");
 #if UNITY_EDITOR || UNITY_STANDALONE

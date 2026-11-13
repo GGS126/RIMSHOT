@@ -4,9 +4,9 @@ namespace Rimshot
 {
     public static class PlayerSettings
     {
-        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo, StrikeSensitivity, StrikeThreshold, StrikeDynamics }
+        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo, StrikeSensitivity, StrikeThreshold, StrikeDynamics, TileRing, TileMix }
         private const string Prefix = "Rimshot.Settings.";
-        private static readonly float[] Values = new float[(int)Option.StrikeDynamics + 1];
+        private static readonly float[] Values = new float[(int)Option.TileMix + 1];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Reload()
@@ -31,7 +31,7 @@ namespace Rimshot
                 AudioListener.volume = value;
         }
 
-        private static float Default(Option option) => option == Option.Timing ? 0f : 1f;
+        private static float Default(Option option) => option is Option.Timing or Option.TileMix ? 0f : 1f;
 
         private static float Validated(Option option, float value)
         {

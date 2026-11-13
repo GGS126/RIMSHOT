@@ -21,6 +21,7 @@ namespace Rimshot
 
         private AudioSource audioSource;
         private float baseVolume;
+        private AudioLowPassFilter tileMusicFilter;
         private (SongEventType type, double seconds, int qtePattern)[] timeline = Array.Empty<(SongEventType, double, int)>();
         private int nextEvent;
         private double position;
@@ -80,7 +81,7 @@ namespace Rimshot
                 return;
             focused = Application.isFocused;
             connected = true;
-            rhythm.UsesPerformanceRules = song.PerformanceSections.Count > 0;
+            rhythm.UsesPerformanceRules = song.TilePlaytest || song.PerformanceSections.Count > 0;
             battle.SetSongMode(true);
             if (song.BossSettings is { } settings) battle.ConfigureSong(settings);
             battle.Restarted += RestartSong;
@@ -126,6 +127,8 @@ namespace Rimshot
 
         private void Update()
         {
+            if (tileMusicFilter != null)
+                tileMusicFilter.enabled = song != null && song.TilePlaytest && PlayerSettings.Get(PlayerSettings.Option.TileMix) >= .5f;
             audioSource.volume = 0.85f * baseVolume * PlayerSettings.Get(PlayerSettings.Option.Music);
             var now = AudioSettings.dspTime;
             UpdatePause(now);
@@ -136,6 +139,14 @@ namespace Rimshot
         {
             audioSource.Stop();
             audioSource.clip = song.Clip;
+            if (song.TilePlaytest && tileMusicFilter == null)
+            {
+                tileMusicFilter = gameObject.AddComponent<AudioLowPassFilter>();
+                tileMusicFilter.cutoffFrequency = 4200f;
+                tileMusicFilter.lowpassResonanceQ = 1f;
+            }
+            if (tileMusicFilter != null)
+                tileMusicFilter.enabled = song.TilePlaytest && PlayerSettings.Get(PlayerSettings.Option.TileMix) >= .5f;
             audioSource.loop = false;
             audioSource.pitch = 1f;
             var clipDuration = (double)song.Clip.samples / song.Clip.frequency;

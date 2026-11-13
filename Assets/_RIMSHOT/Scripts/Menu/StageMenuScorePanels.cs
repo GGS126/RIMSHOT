@@ -108,6 +108,7 @@ namespace Rimshot
             RegisterHud(scoreHud);
             chartPads = FindObjectsByType<DrumPad>(FindObjectsSortMode.None);
             CreateNoteRings();
+            if (music.Song.TilePlaytest) CreateTilePlaytestHud();
 
             resultPanel = NewPanel("Stage Results", 850, 620, new Vector3(0, 1.62f, 1.95f), 5);
             resultPanel.localScale *= .87f;
@@ -130,6 +131,7 @@ namespace Rimshot
         {
             if (scoreHud == null || !scoreHud.gameObject.activeSelf) return;
             SetHudPaused(paused);
+            if (tilePanel != null) UpdateTilePlaytestHud();
             if (paused)
             {
                 SetChartGuides(0, 0f);
@@ -142,6 +144,7 @@ namespace Rimshot
             lastHudRefresh = now;
             nextHudRefresh = now + .033f;
             UpdateStatusCards(elapsed, now);
+            if (tilePanel != null) return;
             var mode = score.Mode;
             var preparing = battle.Phase == BattlePhase.Prepare;
             var counter = mode == PerformanceMode.BossQte;
@@ -218,6 +221,7 @@ namespace Rimshot
         private void ShowResult(SongEndReason reason, bool best)
         {
             ResetRhythmHud();
+            ResetTilePlaytestHud();
             scoreHud.gameObject.SetActive(false);
             foreach (var canvas in stageCanvases) canvas.enabled = false;
             playButton.gameObject.SetActive(false);
@@ -243,6 +247,7 @@ namespace Rimshot
         private void HideResult()
         {
             ResetRhythmHud();
+            ResetTilePlaytestHud();
             resultPanel.gameObject.SetActive(false);
             foreach (var canvas in stageCanvases) canvas.enabled = true;
             scoreHud.gameObject.SetActive(true);
