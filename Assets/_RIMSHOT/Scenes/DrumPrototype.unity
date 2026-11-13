@@ -816,7 +816,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b96961182d2ccec4ebc04dff7663de17, type: 2}
+  - {fileID: 2100000, guid: 74cf7b33dd8d19a4a80658815b5b3e82, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2013,7 +2013,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5200a02665284b44c8fb57879f84949e, type: 2}
+  - {fileID: 2100000, guid: f9c3e30f3f076f544a91d5212d6c0d83, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6814,7 +6814,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b96961182d2ccec4ebc04dff7663de17, type: 2}
+  - {fileID: 2100000, guid: 74cf7b33dd8d19a4a80658815b5b3e82, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7325,7 +7325,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1288403737}
-  m_Text: 'KICK [B]'
+  m_Text: KICK
   m_OffsetZ: 0
   m_CharacterSize: 0.004
   m_LineSpacing: 1

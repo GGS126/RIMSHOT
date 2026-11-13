@@ -14,6 +14,8 @@ namespace Rimshot
         internal Material MarkerMaterial => marker != null && marker.TryGetComponent<Renderer>(out var renderer)
             ? renderer.sharedMaterial : null;
 
+        private bool isSnare;
+        private bool isCrash;
         private Quaternion rest;
         private Vector3 headRest;
         private Vector2 tilt;
@@ -27,6 +29,8 @@ namespace Rimshot
 
         private void Awake()
         {
+            isSnare = pad != null && pad.Instrument == DrumType.Snare;
+            isCrash = pad != null && pad.Instrument is DrumType.Crash or DrumType.LeftCrash;
             if (cymbalSurface != null) rest = cymbalSurface.localRotation;
             if (headVisual != null) headRest = headVisual.localPosition;
         }
@@ -59,10 +63,14 @@ namespace Rimshot
                 if (direction.sqrMagnitude < .00001f) direction = new Vector2(1f, .26f);
                 var impulse = Mathf.Lerp(62f, 410f, strength) * amount;
                 if (pad.Instrument == DrumType.HiHat) impulse *= .46f;
+                if (isCrash) impulse *= Mathf.Lerp(.78f, 1.13f, strength);
                 tiltSpeed = Vector2.ClampMagnitude(tiltSpeed + direction.normalized * impulse, 510f);
             }
             if (headVisual != null)
-                headSpeed = Mathf.Max(-.48f, headSpeed - Mathf.Lerp(.055f, .39f, strength) * amount);
+            {
+                var impulse = Mathf.Lerp(.055f, isSnare ? .46f : .39f, strength);
+                headSpeed = Mathf.Max(-.48f, headSpeed - impulse * amount);
+            }
             if (hit.Stick != null) hit.Stick.ShowImpact(strength * amount);
 
             if (marker != null)
@@ -89,15 +97,15 @@ namespace Rimshot
                 var y = tilt.y;
                 var speedX = tiltSpeed.x;
                 var speedY = tiltSpeed.y;
-                AdvanceSpring(ref x, ref speedX, delta, hiHat ? 47f : 32f, hiHat ? 19f : 8f);
-                AdvanceSpring(ref y, ref speedY, delta, hiHat ? 47f : 32f, hiHat ? 19f : 8f);
+                AdvanceSpring(ref x, ref speedX, delta, hiHat ? 47f : 32f, hiHat ? 19f : isCrash ? 6.8f : 8f);
+                AdvanceSpring(ref y, ref speedY, delta, hiHat ? 47f : 32f, hiHat ? 19f : isCrash ? 6.8f : 8f);
                 tilt = Vector2.ClampMagnitude(new Vector2(x, y), hiHat ? 4f : 11f);
                 tiltSpeed = new Vector2(speedX, speedY);
                 cymbalSurface.localRotation = rest * Quaternion.Euler(tilt.x, 0f, tilt.y);
             }
             if (headVisual != null)
             {
-                AdvanceSpring(ref headOffset, ref headSpeed, delta, 82f, 24f);
+                AdvanceSpring(ref headOffset, ref headSpeed, delta, isSnare ? 105f : 82f, isSnare ? 34f : 24f);
                 headVisual.localPosition = headRest + Vector3.up * Mathf.Clamp(headOffset, -.006f, .003f);
             }
 
@@ -122,7 +130,9 @@ namespace Rimshot
         private void UpdateMarker()
         {
             if (marker == null) return;
-            var life = Mathf.Clamp01(elapsed / Mathf.Lerp(.075f, .15f, strength));
+            var duration = isSnare ? Mathf.Lerp(.055f, .105f, strength) :
+                isCrash ? Mathf.Lerp(.085f, .18f, strength) : Mathf.Lerp(.075f, .15f, strength);
+            var life = Mathf.Clamp01(elapsed / duration);
             var amount = PlayerSettings.Get(PlayerSettings.Option.Impact);
             if (life >= 1f || amount <= 0f)
             {
@@ -130,7 +140,7 @@ namespace Rimshot
                 return;
             }
             var size = Mathf.Lerp(.031f, cymbalSurface != null ? .16f : .10f, strength) *
-                (1f + .55f * life) * (1f + .3f * feverBoost) * amount;
+                (1f + (isCrash ? .7f : isSnare ? .32f : .55f) * life) * (1f + .3f * feverBoost) * amount;
             marker.localScale = new Vector3(size, 1f, size);
         }
 
