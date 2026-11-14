@@ -238,6 +238,13 @@ namespace Rimshot
         private void AdvanceBattle(double target, bool ending)
         {
             var elapsed = Math.Max(0d, target - position);
+            if (battle.Phase == BattlePhase.Recovery && elapsed > battle.RemainingSeconds)
+            {
+                var recovery = battle.RemainingSeconds;
+                position += recovery;
+                battle.AdvanceSong(recovery);
+                elapsed = Math.Max(0d, target - position);
+            }
             position = Math.Max(position, target);
             if (fever != null && !ending) fever.AdvanceTo(position);
             // A challenge expiring exactly on the final cue is cancelled without damage.

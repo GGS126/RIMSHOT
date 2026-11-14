@@ -60,18 +60,24 @@ MonoBehaviour:
     instrument: 6
   - beat: 9
     instrument: 2
+  - beat: 17
+    instrument: 1
   - beat: 24
     instrument: 6
   - beat: 25
     instrument: 2
   - beat: 26
     instrument: 1
+  - beat: 34
+    instrument: 3
   - beat: 42
     instrument: 1
   - beat: 43
     instrument: 2
   - beat: 44
     instrument: 6
+  - beat: 54
+    instrument: 2
   - beat: 59
     instrument: 2
   - beat: 59

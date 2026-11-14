@@ -32,6 +32,8 @@ namespace Rimshot
         private FlowManager flow;
         private QteSequence qte;
         private int first;
+        private int skippedTargets;
+        private double? authoredBlockStart;
         private bool finished;
         private CrowdHype crowd;
         private int lastRewardBeat;
@@ -76,7 +78,7 @@ namespace Rimshot
         public int QteSuccess { get; private set; }
         public int QteAttempts { get; private set; }
         public float PeakFlow { get; private set; }
-        public int Count => targets.Length;
+        public int Count => targets.Length - skippedTargets;
         public float? Accuracy => Count == 0 ? null : (Perfect + .6f * Good) / Count;
         public string Rank => Accuracy is not { } a ? "—" : a >= rankS ? "S" :
             a >= rankA ? "A" : a >= rankB ? "B" : a >= rankC ? "C" : "D";
@@ -143,6 +145,7 @@ namespace Rimshot
             crowd = FindFirstObjectByType<CrowdHype>();
             rhythm.Judged += OnJudged;
             battle.Restarted += ResetScore;
+            battle.Changed += TrackAuthoredBlock;
             flow.ValueChanged += OnFlow;
             qte.Result += OnQte;
             music.Ended += Finish;
@@ -152,7 +155,11 @@ namespace Rimshot
         private void OnDestroy()
         {
             if (rhythm != null) rhythm.Judged -= OnJudged;
-            if (battle != null) battle.Restarted -= ResetScore;
+            if (battle != null)
+            {
+                battle.Restarted -= ResetScore;
+                battle.Changed -= TrackAuthoredBlock;
+            }
             if (flow != null) flow.ValueChanged -= OnFlow;
             if (qte != null) qte.Result -= OnQte;
             if (music != null) music.Ended -= Finish;
@@ -172,6 +179,8 @@ namespace Rimshot
                 .Select(n => new Target { Time = n.Time, Instrument = n.Instrument })
                 .ToArray();
             Score = Combo = MaxCombo = Perfect = Good = Miss = QteSuccess = QteAttempts = first = 0;
+            skippedTargets = 0;
+            authoredBlockStart = null;
             GrooveBonus = FillBonus = FillVariety = fillMask = 0;
             lastRewardBeat = int.MinValue;
             activeFillStart = -1f;
@@ -189,10 +198,39 @@ namespace Rimshot
         private double TimingOffset => PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
         private double GoodWindow => rhythm.GoodWindowMs / 1000d + 1e-9;
 
+        private void TrackAuthoredBlock()
+        {
+            if (battle.Phase == BattlePhase.Qte && battle.AuthoredChallenge != null)
+                authoredBlockStart = music.ChallengeAnchor;
+            else if (battle.Phase != BattlePhase.Recovery)
+                CloseAuthoredBlock();
+        }
+
+        private void CloseAuthoredBlock()
+        {
+            if (authoredBlockStart is not { } start) return;
+            authoredBlockStart = null;
+            SkipObstructedTargets(start, music.Position);
+        }
+
+        private void SkipObstructedTargets(double start, double end)
+        {
+            for (var i = first; i < targets.Length && targets[i].Time < end; i++)
+            {
+                ref var note = ref targets[i];
+                if (note.Resolved || note.Time < start) continue;
+                note.Resolved = true;
+                skippedTargets++;
+            }
+            AdvanceTarget();
+        }
+
         private void LateUpdate()
         {
             if (music != null && music.State == MusicState.Playing)
             {
+                if (authoredBlockStart is { } start)
+                    SkipObstructedTargets(start, music.Position);
                 Expire(music.Position - TimingOffset);
                 if (ModeAt(music.Position, out var section) == PerformanceMode.Fill && activeFillStart != section.StartBeat)
                 {
@@ -461,6 +499,7 @@ namespace Rimshot
         private void Finish(SongEndReason reason)
         {
             if (finished) return;
+            CloseAuthoredBlock();
             finished = true;
             Expire(double.PositiveInfinity);
             Finished?.Invoke(reason, SongRecords.SaveBest(music.Song, this));

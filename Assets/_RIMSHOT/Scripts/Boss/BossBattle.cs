@@ -142,6 +142,8 @@ namespace Rimshot
             if (Phase != BattlePhase.Qte)
                 return false;
 
+            var recovery = success && AuthoredChallenge?.Kind == SongChallengeKind.DualCrash
+                ? 0f : recoverySeconds;
             AuthoredChallenge = null;
             if (success)
             {
@@ -149,9 +151,9 @@ namespace Rimshot
                 var bonus = fever == null ? 0f : fever.CounterBonus;
                 BossHp = Mathf.Max(0, BossHp - counterDamage - Mathf.RoundToInt(counterDamage * bonus));
                 if (BossHp == 0)
-                    Enter(completePerformance ? BattlePhase.Recovery : BattlePhase.Victory, BossState.Defeated, recoverySeconds);
+                    Enter(completePerformance ? BattlePhase.Recovery : BattlePhase.Victory, BossState.Defeated, completePerformance ? recovery : 0f);
                 else
-                    Enter(BattlePhase.Recovery, BossState.Stunned, recoverySeconds);
+                    Enter(BattlePhase.Recovery, BossState.Stunned, recovery);
             }
             else
             {
