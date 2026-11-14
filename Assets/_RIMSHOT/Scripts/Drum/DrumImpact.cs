@@ -14,6 +14,10 @@ namespace Rimshot
         internal Material MarkerMaterial => marker != null && marker.TryGetComponent<Renderer>(out var renderer)
             ? renderer.sharedMaterial : null;
 
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        private Renderer markerRenderer;
+        private MaterialPropertyBlock markerProperties;
+        private Color markerTint;
         private bool isSnare;
         private bool isCrash;
         private Quaternion rest;
@@ -31,6 +35,11 @@ namespace Rimshot
         {
             isSnare = pad != null && pad.Instrument == DrumType.Snare;
             isCrash = pad != null && pad.Instrument is DrumType.Crash or DrumType.LeftCrash;
+            if (marker != null && marker.TryGetComponent(out markerRenderer))
+            {
+                markerProperties = new MaterialPropertyBlock();
+                markerRenderer.GetPropertyBlock(markerProperties);
+            }
             if (cymbalSurface != null) rest = cymbalSurface.localRotation;
             if (headVisual != null) headRest = headVisual.localPosition;
         }
@@ -76,6 +85,8 @@ namespace Rimshot
             if (marker != null)
             {
                 marker.position = hit.Position + transform.up * .008f;
+                var instrumentColor = DrumPresentation.ColorFor(hit.Instrument);
+                markerTint = Color.Lerp(instrumentColor, Color.white, .12f + .5f * strength);
                 marker.gameObject.SetActive(amount > 0f);
             }
             UpdateMarker();
@@ -142,6 +153,12 @@ namespace Rimshot
             var size = Mathf.Lerp(.031f, cymbalSurface != null ? .16f : .10f, strength) *
                 (1f + (isCrash ? .7f : isSnare ? .32f : .55f) * life) * (1f + .3f * feverBoost) * amount;
             marker.localScale = new Vector3(size, 1f, size);
+            if (markerRenderer != null)
+            {
+                var brightness = Mathf.Lerp(.85f + .15f * strength, .22f, life * life);
+                markerProperties.SetColor(BaseColor, markerTint * brightness);
+                markerRenderer.SetPropertyBlock(markerProperties);
+            }
         }
 
         private void ResetVisual()

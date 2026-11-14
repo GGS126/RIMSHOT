@@ -13,6 +13,7 @@ namespace Rimshot
         private AudioSource[] voices;
         private int nextVoice;
         private int variation;
+        private float hardLayerBalance = .5f;
         private bool cymbal;
         private DrumType instrument;
         private static readonly float[] PitchOffsets = { -.014f, .006f, .012f, -.004f, .002f };
@@ -48,11 +49,22 @@ namespace Rimshot
             return Mathf.InverseLerp(softSpeed, hardSpeed, speed);
         }
 
+        private static bool UseHardLayer(float blend, ref float balance)
+        {
+            if (blend <= 0f) return false;
+            if (blend >= 1f) return true;
+
+            balance += blend;
+            if (balance < 1f) return false;
+            balance -= 1f;
+            return true;
+        }
+
         public bool Play(float strength)
         {
             strength = Mathf.Clamp01(strength);
             var layerBlend = Mathf.InverseLerp(.34f, .70f, strength);
-            var hardAttack = layerBlend > (variation + .5f) / PitchOffsets.Length;
+            var hardAttack = UseHardLayer(layerBlend, ref hardLayerBalance);
             var clip = hardAttack ? hardClip : softClip;
             if (clip == null)
                 clip = hardAttack ? softClip : hardClip;
