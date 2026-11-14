@@ -196,9 +196,17 @@ namespace Rimshot
 
             var effects = intensity * PlayerSettings.Get(PlayerSettings.Option.Stage);
             var beatLight = playing ? look.BeatGain * (.12f * pulse + .055f * backbeat) : 0f;
-            var brightness = .53f + effects * (beatLight + .23f * energy + .24f * hitAccent);
-            properties.SetColor(StageTint, Color.Lerp(Ice * .42f, tint * brightness, effects));
+            // Keep the kit's foreground reference visible while the arena changes state.
+            var foreground = Color.Lerp(Ice * .56f, look.Accent * .68f, effects);
+            foreground += look.Peak * (.22f * feverBlend * effects);
+            foreground += look.Accent * ((beatLight * .5f + .10f * hitAccent) * effects);
+            if (warning || attack) foreground = Color.Lerp(foreground, Ice * .58f, effects * .65f);
+            properties.SetColor(StageTint, foreground);
             if (stageTrim != null) stageTrim.SetPropertyBlock(properties);
+
+            var backdrop = warning || attack ? .48f :
+                .48f + beatLight + .25f * feverBlend + .13f * energy + .12f * hitAccent;
+            properties.SetColor(StageTint, Color.Lerp(Ice * .42f, tint * backdrop, effects));
             if (arenaTrim != null) arenaTrim.SetPropertyBlock(properties);
 
             properties.SetColor(StageTint, Color.Lerp(new Color(.44f, .50f, .63f), tint * .60f, effects * .6f));
@@ -212,7 +220,7 @@ namespace Rimshot
                 properties.SetFloat(Energy, energy);
                 properties.SetFloat(Accent, hitAccent);
                 properties.SetFloat(Mode, warning || attack ? 1f : feverBlend * .75f);
-                properties.SetFloat(Gain, effects);
+                properties.SetFloat(Gain, effects * (warning || attack ? .62f : Mathf.Lerp(.76f, .96f, feverBlend)));
                 led.SetPropertyBlock(properties);
             }
             properties.Clear();
