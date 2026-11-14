@@ -17,6 +17,8 @@ namespace Rimshot
         };
         private readonly Text[] padLabels = new Text[PadOrder.Length];
         private readonly Image[] padFaces = new Image[PadOrder.Length];
+        private readonly RectTransform[] targetFrames = new RectTransform[2];
+        private const float LaneStrikeY = -25f;
         private Image strikeLine;
         private Image cueProgress;
         private Text nextCue;
@@ -48,6 +50,33 @@ namespace Rimshot
             }
             var style = music.Song.RhythmGuide;
             strikeLine.enabled = style == RhythmGuideStyle.MovingTiles;
+            if (style == RhythmGuideStyle.FallingLanes)
+            {
+                strikeLine.enabled = true;
+                strikeLine.rectTransform.anchoredPosition = new Vector2(0f, LaneStrikeY);
+                strikeLine.rectTransform.sizeDelta = new Vector2(568f, 4f);
+                for (var i = 0; i < PadOrder.Length; i++)
+                    Label(tilePanel, GuideName(PadOrder[i], true), (i - 3) * 80f, -43f, 79f, 26f, 17);
+            }
+            if (style == RhythmGuideStyle.TargetFrame)
+            {
+                for (var i = 0; i < targetFrames.Length; i++)
+                {
+                    var frame = Rect("Timing Frame", tilePanel, 0f, 0f, 148f, 58f);
+                    targetFrames[i] = frame;
+                    for (var j = 0; j < 4; j++)
+                    {
+                        var horizontal = j < 2;
+                        var side = j % 2 == 0 ? -1f : 1f;
+                        var edge = Rect("Frame Edge", frame, horizontal ? 0f : side * 74f,
+                            horizontal ? side * 29f : 0f, horizontal ? 148f : 3f, horizontal ? 3f : 58f)
+                            .gameObject.AddComponent<Image>();
+                        edge.color = CyanTint;
+                        edge.raycastTarget = false;
+                    }
+                    frame.SetAsLastSibling();
+                }
+            }
             if (style == RhythmGuideStyle.FocusCard)
             {
                 nextCue = Label(tilePanel, "", 169f, 15f, 225f, 45f, 25);
@@ -138,6 +167,12 @@ namespace Rimshot
                 case RhythmGuideStyle.BeatPads:
                     UpdateBeatPads(mask, approach);
                     break;
+                case RhythmGuideStyle.FallingLanes:
+                    UpdateFallingLanes(count);
+                    break;
+                case RhythmGuideStyle.TargetFrame:
+                    UpdateTargetFrame(upcoming);
+                    break;
                 default:
                     UpdateMovingTiles(count);
                     break;
@@ -221,6 +256,49 @@ namespace Rimshot
                     : idle;
                 padLabels[i].color = active && approach >= .45f ? new Color32(12, 25, 36, 255) : Color.white;
                 padFaces[i].rectTransform.localScale = Vector3.one * (active ? 1f + .07f * approach : 1f);
+            }
+        }
+
+        private void UpdateFallingLanes(int count)
+        {
+            // Show closer notes in front when two notes share a lane.
+            for (var i = tiles.Length - 1; i >= 0; i--)
+            {
+                var tile = tiles[i];
+                tile.gameObject.SetActive(i < count);
+                if (i >= count) continue;
+                var cue = tileCues[i];
+                var lane = System.Array.IndexOf(PadOrder, cue.Instrument);
+                var remaining = Mathf.Clamp01((float)(cue.Seconds / TileHorizon));
+                tile.sizeDelta = new Vector2(68f, 17f);
+                tile.anchoredPosition = new Vector2((lane - 3) * 80f, LaneStrikeY + remaining * 91f);
+                tile.SetAsLastSibling();
+                tileFaces[i].color = DrumPresentation.ColorFor(cue.Instrument);
+                SetText(tileLabels[i], "");
+            }
+        }
+
+        private void UpdateTargetFrame(int upcoming)
+        {
+            for (var i = 0; i < tiles.Length; i++)
+            {
+                var visible = i < upcoming && i < targetFrames.Length;
+                tiles[i].gameObject.SetActive(visible);
+                if (i < targetFrames.Length) targetFrames[i].gameObject.SetActive(visible);
+                if (!visible) continue;
+                var cue = tileCues[i];
+                var center = new Vector2(upcoming == 1 ? 0f : (i == 0 ? -124f : 124f), 10f);
+                tiles[i].sizeDelta = new Vector2(148f, 58f);
+                tiles[i].anchoredPosition = center;
+                tileLabels[i].rectTransform.sizeDelta = new Vector2(145f, 55f);
+                tileLabels[i].fontSize = 28;
+                tileFaces[i].color = DrumPresentation.ColorFor(cue.Instrument);
+                SetText(tileLabels[i], GuideName(cue.Instrument));
+
+                var frame = targetFrames[i];
+                var remaining = Mathf.Clamp01((float)(cue.Seconds / TileHorizon));
+                frame.anchoredPosition = center;
+                frame.localScale = Vector3.one * Mathf.Lerp(1.04f, 1.72f, remaining);
             }
         }
 
