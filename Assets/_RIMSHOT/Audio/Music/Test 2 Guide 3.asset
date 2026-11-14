@@ -1,0 +1,484 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: Test 2 Guide 3
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: 테스트2 · 고정 패드
+  clip: {fileID: 8300000, guid: e3006ed79c755d94bab17fbe503f5ae7, type: 3}
+  bpm: 135
+  firstBeatOffset: 0.025
+  timeline: []
+  recordId: test2-rhythm-guide-3-v1
+  difficulty: 비교 연주
+  notes:
+  - beat: 8
+    instrument: 6
+  - beat: 9
+    instrument: 2
+  - beat: 11
+    instrument: 2
+  - beat: 12
+    instrument: 6
+  - beat: 13
+    instrument: 2
+  - beat: 15
+    instrument: 2
+  - beat: 16
+    instrument: 6
+  - beat: 17
+    instrument: 2
+  - beat: 19
+    instrument: 2
+  - beat: 20
+    instrument: 6
+  - beat: 21
+    instrument: 2
+  - beat: 23
+    instrument: 2
+  - beat: 24
+    instrument: 6
+  - beat: 25
+    instrument: 2
+  - beat: 27
+    instrument: 2
+  - beat: 28
+    instrument: 6
+  - beat: 29
+    instrument: 2
+  - beat: 31
+    instrument: 2
+  - beat: 32
+    instrument: 6
+  - beat: 33
+    instrument: 2
+  - beat: 34
+    instrument: 6
+  - beat: 35
+    instrument: 2
+  - beat: 36
+    instrument: 6
+  - beat: 37
+    instrument: 2
+  - beat: 38
+    instrument: 6
+  - beat: 39
+    instrument: 2
+  - beat: 40
+    instrument: 6
+  - beat: 41
+    instrument: 2
+  - beat: 42
+    instrument: 6
+  - beat: 43
+    instrument: 2
+  - beat: 44
+    instrument: 6
+  - beat: 45
+    instrument: 2
+  - beat: 46
+    instrument: 6
+  - beat: 47
+    instrument: 2
+  - beat: 48
+    instrument: 6
+  - beat: 49
+    instrument: 2
+  - beat: 50
+    instrument: 6
+  - beat: 51
+    instrument: 2
+  - beat: 52
+    instrument: 6
+  - beat: 53
+    instrument: 2
+  - beat: 54
+    instrument: 6
+  - beat: 55
+    instrument: 2
+  - beat: 56
+    instrument: 6
+  - beat: 57
+    instrument: 2
+  - beat: 58
+    instrument: 6
+  - beat: 59
+    instrument: 2
+  - beat: 64
+    instrument: 1
+  - beat: 66
+    instrument: 2
+  - beat: 68
+    instrument: 1
+  - beat: 70
+    instrument: 2
+  - beat: 72
+    instrument: 1
+  - beat: 74
+    instrument: 2
+  - beat: 76
+    instrument: 1
+  - beat: 78
+    instrument: 2
+  - beat: 84
+    instrument: 1
+  - beat: 86
+    instrument: 2
+  - beat: 88
+    instrument: 6
+  - beat: 89
+    instrument: 2
+  - beat: 90
+    instrument: 1
+  - beat: 90.5
+    instrument: 1
+  - beat: 91
+    instrument: 2
+  - beat: 92
+    instrument: 6
+  - beat: 93
+    instrument: 2
+  - beat: 94
+    instrument: 1
+  - beat: 94.5
+    instrument: 1
+  - beat: 95
+    instrument: 2
+  - beat: 96
+    instrument: 6
+  - beat: 97
+    instrument: 2
+  - beat: 98
+    instrument: 1
+  - beat: 98.5
+    instrument: 1
+  - beat: 99
+    instrument: 2
+  - beat: 100
+    instrument: 6
+  - beat: 101
+    instrument: 2
+  - beat: 102
+    instrument: 1
+  - beat: 102.5
+    instrument: 1
+  - beat: 103
+    instrument: 2
+  - beat: 104
+    instrument: 6
+  - beat: 105
+    instrument: 2
+  - beat: 106
+    instrument: 1
+  - beat: 106.5
+    instrument: 1
+  - beat: 107
+    instrument: 2
+  - beat: 108
+    instrument: 6
+  - beat: 109
+    instrument: 2
+  - beat: 110
+    instrument: 1
+  - beat: 110.5
+    instrument: 1
+  - beat: 111
+    instrument: 2
+  - beat: 112
+    instrument: 6
+  - beat: 113
+    instrument: 2
+  - beat: 114
+    instrument: 1
+  - beat: 114.5
+    instrument: 1
+  - beat: 115
+    instrument: 2
+  - beat: 116
+    instrument: 6
+  - beat: 117
+    instrument: 2
+  - beat: 118
+    instrument: 1
+  - beat: 118.5
+    instrument: 1
+  - beat: 119
+    instrument: 2
+  - beat: 124
+    instrument: 6
+  - beat: 125
+    instrument: 2
+  - beat: 126
+    instrument: 1
+  - beat: 126.5
+    instrument: 1
+  - beat: 127
+    instrument: 2
+  - beat: 128
+    instrument: 5
+  - beat: 129
+    instrument: 2
+  - beat: 129.5
+    instrument: 1
+  - beat: 130
+    instrument: 6
+  - beat: 131
+    instrument: 2
+  - beat: 131.5
+    instrument: 1
+  - beat: 132
+    instrument: 6
+  - beat: 133
+    instrument: 2
+  - beat: 133.5
+    instrument: 1
+  - beat: 134
+    instrument: 6
+  - beat: 135
+    instrument: 2
+  - beat: 135.5
+    instrument: 3
+  - beat: 136
+    instrument: 6
+  - beat: 137
+    instrument: 2
+  - beat: 137.5
+    instrument: 1
+  - beat: 138
+    instrument: 6
+  - beat: 139
+    instrument: 2
+  - beat: 139.5
+    instrument: 1
+  - beat: 140
+    instrument: 6
+  - beat: 141
+    instrument: 2
+  - beat: 141.5
+    instrument: 1
+  - beat: 142
+    instrument: 6
+  - beat: 143
+    instrument: 2
+  - beat: 143.5
+    instrument: 3
+  - beat: 144
+    instrument: 6
+  - beat: 145
+    instrument: 2
+  - beat: 145.5
+    instrument: 1
+  - beat: 146
+    instrument: 6
+  - beat: 147
+    instrument: 2
+  - beat: 147.5
+    instrument: 1
+  - beat: 148
+    instrument: 6
+  - beat: 149
+    instrument: 2
+  - beat: 149.5
+    instrument: 1
+  - beat: 150
+    instrument: 6
+  - beat: 151
+    instrument: 2
+  - beat: 151.5
+    instrument: 3
+  - beat: 152
+    instrument: 6
+  - beat: 153
+    instrument: 2
+  - beat: 153.5
+    instrument: 1
+  - beat: 154
+    instrument: 6
+  - beat: 155
+    instrument: 2
+  - beat: 155.5
+    instrument: 1
+  - beat: 160
+    instrument: 5
+  - beat: 161
+    instrument: 2
+  - beat: 161.5
+    instrument: 1
+  - beat: 162
+    instrument: 6
+  - beat: 163
+    instrument: 2
+  - beat: 163.5
+    instrument: 1
+  - beat: 164
+    instrument: 6
+  - beat: 165
+    instrument: 2
+  - beat: 165.5
+    instrument: 1
+  - beat: 166
+    instrument: 6
+  - beat: 167
+    instrument: 2
+  - beat: 167.5
+    instrument: 3
+  - beat: 168
+    instrument: 6
+  - beat: 169
+    instrument: 2
+  - beat: 169.5
+    instrument: 1
+  - beat: 170
+    instrument: 6
+  - beat: 171
+    instrument: 2
+  - beat: 171.5
+    instrument: 1
+  - beat: 172
+    instrument: 6
+  - beat: 173
+    instrument: 2
+  - beat: 173.5
+    instrument: 1
+  - beat: 174
+    instrument: 6
+  - beat: 175
+    instrument: 2
+  - beat: 175.5
+    instrument: 3
+  - beat: 176
+    instrument: 6
+  - beat: 177
+    instrument: 2
+  - beat: 177.5
+    instrument: 1
+  - beat: 178
+    instrument: 6
+  - beat: 179
+    instrument: 2
+  - beat: 179.5
+    instrument: 1
+  - beat: 180
+    instrument: 6
+  - beat: 181
+    instrument: 2
+  - beat: 181.5
+    instrument: 1
+  - beat: 182
+    instrument: 6
+  - beat: 183
+    instrument: 2
+  - beat: 183.5
+    instrument: 3
+  - beat: 184
+    instrument: 6
+  - beat: 185
+    instrument: 2
+  - beat: 185.5
+    instrument: 1
+  - beat: 186
+    instrument: 6
+  - beat: 187
+    instrument: 2
+  - beat: 187.5
+    instrument: 1
+  - beat: 192
+    instrument: 5
+  - beat: 193
+    instrument: 2
+  - beat: 193.5
+    instrument: 1
+  - beat: 194
+    instrument: 6
+  - beat: 195
+    instrument: 2
+  - beat: 195.5
+    instrument: 1
+  - beat: 196
+    instrument: 6
+  - beat: 197
+    instrument: 2
+  - beat: 197.5
+    instrument: 1
+  - beat: 198
+    instrument: 6
+  - beat: 199
+    instrument: 2
+  - beat: 199.5
+    instrument: 3
+  - beat: 200
+    instrument: 6
+  - beat: 201
+    instrument: 2
+  - beat: 201.5
+    instrument: 1
+  - beat: 202
+    instrument: 6
+  - beat: 203
+    instrument: 2
+  - beat: 203.5
+    instrument: 1
+  - beat: 204
+    instrument: 6
+  - beat: 205
+    instrument: 2
+  - beat: 205.5
+    instrument: 1
+  - beat: 206
+    instrument: 6
+  - beat: 207
+    instrument: 2
+  - beat: 207.5
+    instrument: 3
+  - beat: 208
+    instrument: 5
+  - beat: 209
+    instrument: 2
+  - beat: 209.5
+    instrument: 1
+  - beat: 210
+    instrument: 6
+  - beat: 211
+    instrument: 2
+  - beat: 211.5
+    instrument: 1
+  - beat: 212
+    instrument: 6
+  - beat: 213
+    instrument: 2
+  - beat: 213.5
+    instrument: 1
+  - beat: 214
+    instrument: 6
+  - beat: 215
+    instrument: 2
+  - beat: 215.5
+    instrument: 3
+  - beat: 220
+    instrument: 6
+  - beat: 221
+    instrument: 2
+  - beat: 221.5
+    instrument: 1
+  - beat: 222
+    instrument: 6
+  - beat: 223
+    instrument: 2
+  - beat: 223.5
+    instrument: 3
+  - beat: 224
+    instrument: 6
+  - beat: 226
+    instrument: 7
+  tilePlaytest: 1
+  rhythmGuide: 2
+  completePerformance: 1
+  overrideBoss: 0
