@@ -479,6 +479,5 @@ MonoBehaviour:
   - beat: 226
     instrument: 7
   tilePlaytest: 1
-  rhythmGuide: 0
   completePerformance: 1
   overrideBoss: 0

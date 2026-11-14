@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
-  m_Name: Test 2 Guide 4
+  m_Name: Test 2 Symbols
   m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
-  title: 테스트2 · 낙하 레인
+  title: 테스트2 · 도형 타격
   clip: {fileID: 8300000, guid: e3006ed79c755d94bab17fbe503f5ae7, type: 3}
   bpm: 135
   firstBeatOffset: 0.025
   timeline: []
-  recordId: test2-rhythm-guide-4-v1
+  recordId: test2-symbols-v1
   difficulty: 비교 연주
   notes:
   - beat: 8
@@ -479,6 +479,6 @@ MonoBehaviour:
   - beat: 226
     instrument: 7
   tilePlaytest: 1
-  rhythmGuide: 3
   completePerformance: 1
   overrideBoss: 0
+  symbolNotes: 1
