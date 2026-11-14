@@ -68,7 +68,7 @@ namespace Rimshot
             var clip = battle.Phase switch
             {
                 BattlePhase.Prepare => warning,
-                BattlePhase.Recovery when battle.Boss == BossState.Stunned => counterImpact,
+                BattlePhase.Recovery when battle.Boss is BossState.Stunned or BossState.Defeated => counterImpact,
                 BattlePhase.Victory => counterImpact,
                 BattlePhase.Recovery when battle.Boss == BossState.Attack => attack,
                 BattlePhase.Defeat => attack,

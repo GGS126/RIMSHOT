@@ -71,7 +71,13 @@ namespace Rimshot
                     var keyboard = Keyboard.current;
                     var speed = keyboard?.leftShiftKey.isPressed == true ? 6.5f :
                         keyboard?.leftCtrlKey.isPressed == true ? 1.05f : 3f;
-                    pad.TryPlayHit(speed, null, AudioSettings.dspTime);
+                    var hand = pad.Instrument switch
+                    {
+                        DrumType.LeftCrash => DrumHand.Left,
+                        DrumType.Crash => DrumHand.Right,
+                        _ => DrumHand.None
+                    };
+                    pad.TryPlayHit(speed, null, AudioSettings.dspTime, buttonHand: hand);
                 }
             };
             action.Enable();

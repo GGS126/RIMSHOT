@@ -38,7 +38,7 @@ namespace Rimshot
         internal void SetHudOpacity(float opacity)
         {
             hudOpacity = opacity;
-            SetVisible(sequence.IsActive || resultVisible);
+            SetVisible(sequence.IsActive || sequence.HasPreview || resultVisible);
         }
 
         private void OnEnable()
@@ -69,6 +69,12 @@ namespace Rimshot
             if (sequence == null || StageMenuPanels.PerformancePaused)
                 return;
 
+            if (sequence.Authored is { } authored)
+            {
+                UpdateAuthored(authored);
+                return;
+            }
+
             if (sequence.IsActive)
             {
                 var tenth = Mathf.CeilToInt(sequence.RemainingSeconds * 10f);
@@ -93,10 +99,53 @@ namespace Rimshot
             }
         }
 
+        private void UpdateAuthored(SongChallenge cue)
+        {
+            if (music == null || timerText == null) return;
+            var remaining = sequence.HasPreview ? (float)music.AttackWarningRemaining : sequence.RemainingSeconds;
+            var tenth = Mathf.CeilToInt(remaining * 10f);
+            SetTimeFill(sequence.IsActive && cue.Kind == SongChallengeKind.ChargeBlock
+                ? (float)sequence.Progress / sequence.RequiredRollHits
+                : remaining / (sequence.HasPreview ? 3f : sequence.TotalAuthoredSeconds));
+            if (tenth == lastTenth) return;
+            lastTenth = tenth;
+            if (sequence.HasPreview)
+                timerText.text = $"{tenth / 10f:0.0}초 후 시작";
+            else if (cue.Kind == SongChallengeKind.ChargeBlock)
+                timerText.text = $"{sequence.Progress}/{sequence.RequiredRollHits}  ·  {tenth / 10f:0.0}초";
+            else if (cue.Notes != null && cue.Notes.Length > 0)
+            {
+                var next = cue.Notes[Mathf.Min(sequence.Progress, cue.Notes.Length - 1)];
+                var until = sequence.CueTime(next.Beat) - music.Position;
+                timerText.text = until > .15d ? $"타격까지 {until:0.0}초" : "지금!";
+            }
+        }
+
         private void Refresh()
         {
             resultVisible = false;
-            SetVisible(sequence.IsActive);
+            SetVisible(sequence.IsActive || sequence.HasPreview);
+            if (sequence.Authored is { } cue && patternText != null)
+            {
+                patternLabel.Clear();
+                if (cue.Kind == SongChallengeKind.ChargeBlock)
+                    patternLabel.Append(DrumPresentation.Label(cue.RollInstrument)).Append(" 연타");
+                else if (cue.Kind == SongChallengeKind.DualCrash)
+                    patternLabel.Append("왼쪽 + 오른쪽 크래시 동시 타격");
+                else if (cue.Notes != null)
+                    for (var i = 0; i < cue.Notes.Length; i++)
+                    {
+                        if (i > 0) patternLabel.Append(" > ");
+                        var selected = sequence.IsActive && i == sequence.Progress;
+                        if (selected) patternLabel.Append("<b>[");
+                        patternLabel.Append(DrumPresentation.Label(cue.Notes[i].Instrument));
+                        if (selected) patternLabel.Append("]</b>");
+                    }
+                patternText.text = patternLabel.ToString();
+                lastTenth = -1;
+                UpdateAuthored(cue);
+                return;
+            }
             SetTimeFill(sequence.IsActive ? sequence.RemainingSeconds / sequence.TotalSeconds : 0f);
             if (!sequence.IsActive || patternText == null)
                 return;

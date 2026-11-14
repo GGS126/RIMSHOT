@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: Combat Playtest
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: COMBAT PLAYTEST
+  clip: {fileID: 8300000, guid: aff8a4e7e03afce4cb6b07ed28c04dec, type: 3}
+  bpm: 120
+  firstBeatOffset: 0.25
+  timeline:
+  - type: 0
+    unit: 1
+    position: 10
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 16
+    qtePattern: 1
+  - type: 0
+    unit: 1
+    position: 27
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 33
+    qtePattern: 2
+  - type: 0
+    unit: 1
+    position: 45
+    qtePattern: 0
+  - type: 1
+    unit: 1
+    position: 51
+    qtePattern: 3
+  - type: 4
+    unit: 0
+    position: 32.25
+    qtePattern: 0
+  recordId: combat-playtest-v1
+  difficulty: "\uC5F0\uC2B5"
+  notes:
+  - beat: 4
+    instrument: 6
+  - beat: 5
+    instrument: 2
+  - beat: 6
+    instrument: 6
+  - beat: 7
+    instrument: 2
+  - beat: 8
+    instrument: 6
+  - beat: 9
+    instrument: 2
+  - beat: 24
+    instrument: 6
+  - beat: 25
+    instrument: 2
+  - beat: 26
+    instrument: 1
+  - beat: 42
+    instrument: 1
+  - beat: 43
+    instrument: 2
+  - beat: 44
+    instrument: 6
+  - beat: 59
+    instrument: 2
+  - beat: 59
+    instrument: 1
+  - beat: 60
+    instrument: 6
+  - beat: 61
+    instrument: 2
+  - beat: 62
+    instrument: 1
+  - beat: 62.5
+    instrument: 1
+  - beat: 63
+    instrument: 2
+  overrideBoss: 1
+  bossSettings:
+    BossHp: 60
+    PlayerHp: 100
+    CounterDamage: 20
+    AttackDamage: 20
+    QteSeconds: 5
+  performanceSections: []
+  tilePlaytest: 1
+  completePerformance: 1
+  challenges:
+  - Kind: 1
+    Notes:
+    - beat: 1
+      instrument: 1
+    - beat: 1.5
+      instrument: 1
+    - beat: 2
+      instrument: 2
+    DurationBeats: 3
+    RollInstrument: 2
+    RollHits: 8
+    CrashSeparation: 0.09
+  - Kind: 2
+    Notes: []
+    DurationBeats: 5
+    RollInstrument: 3
+    RollHits: 8
+    CrashSeparation: 0.09
+  - Kind: 3
+    Notes:
+    - beat: 2
+      instrument: 5
+    DurationBeats: 3
+    RollInstrument: 2
+    RollHits: 8
+    CrashSeparation: 0.09
+  overridePerformanceBalance: 0
+  performanceBalance:
+    RepeatGrace: 2
+    RepeatFloor: 0.36
+    GrooveFlow: 0.28
+    FillFlow: 0.58
+    VarietyFlow: 0.36
+    GrooveCap: 200
+    FillCap: 300
+    FillSectionCap: 85
+    FeverThreshold: 0.86
+    TimelineFeverThreshold: 0.65
+    FeverDuration: 8
+    FeverCooldown: 30

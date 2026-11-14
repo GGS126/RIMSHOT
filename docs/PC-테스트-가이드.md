@@ -145,3 +145,7 @@ Play Mode의 Game 탭에서 `F8`로 **XR Device Simulator**를 켜거나 끕니�
 
 - Unity 상단 **RIMSHOT → Strike Diagnostics**를 켜면 Console에서 손, 악기, 접근 속도, 강도, 접촉 DSP와 오디오 요청 DSP를 확인할 수 있다. 시뮬레이션 타격도 확인할 수 있으며 햅틱 로그는 OpenXR 요청이 있었을 때만 표시된다.
 - **설정 → 타격 설정**의 강도 감도는 같은 스윙의 강약에, 최소 타격 속도는 스윙 승인에, 소리 강약 차이는 볼륨 곡선에 적용된다. 설정값은 저장된다.
+
+## COMBAT PLAYTEST
+
+MainMenu에서 게임 시작 후 COMBAT PLAYTEST를 선택한다. 박자 반격은 A → A → S, 차징 차단은 D 연타, 양손 크래시는 H와 G를 동시에 누른다. 각 요구 동작은 3초 전에 표시된다.

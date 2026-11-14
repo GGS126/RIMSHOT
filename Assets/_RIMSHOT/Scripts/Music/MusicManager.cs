@@ -51,6 +51,7 @@ namespace Rimshot
         public double BeatLength => 60d / song.Bpm;
         public double BeatPhase => Mathf.Repeat((float)((position - song.FirstBeatOffset) / BeatLength), 1f);
         private double attackDeadline;
+        public double ChallengeAnchor { get; private set; }
         public SongEndReason? EndReason { get; private set; }
         public event Action<SongEventType> EventFired;
         public event Action<SongEndReason> Ended;
@@ -82,7 +83,7 @@ namespace Rimshot
             focused = Application.isFocused;
             connected = true;
             rhythm.UsesPerformanceRules = song.TilePlaytest || song.PerformanceSections.Count > 0;
-            battle.SetSongMode(true);
+            battle.SetSongMode(true, song.CompletePerformance);
             if (song.BossSettings is { } settings) battle.ConfigureSong(settings);
             battle.Restarted += RestartSong;
             battle.Restart();
@@ -250,21 +251,25 @@ namespace Rimshot
             {
                 case SongEventType.BossAttack:
                     attackDeadline = Duration;
+                    SongChallenge preview = null;
                     for (var i = nextEvent; i < timeline.Length; i++)
                     {
                         if (timeline[i].type != SongEventType.Qte)
                             continue;
                         attackDeadline = Math.Min(Duration, timeline[i].seconds);
+                        preview = song.ChallengeAt(timeline[i].qtePattern);
                         break;
                     }
-                    battle.PrepareSongAttack();
+                    battle.PrepareSongAttack(preview);
                     break;
                 case SongEventType.Qte:
-                    battle.StartChartChallenge(qtePattern);
+                    ChallengeAnchor = position;
+                    battle.StartChartChallenge(qtePattern, song.ChallengeAt(qtePattern), BeatLength);
                     break;
 
                 case SongEventType.SongEnd:
-                    Finish(SongEndReason.Completed);
+                    Finish(battle.BossHp == 0 ? SongEndReason.Victory :
+                        battle.PlayerHp == 0 ? SongEndReason.Defeat : SongEndReason.Completed);
                     EventFired?.Invoke(type);
                     return;
             }
@@ -295,7 +300,7 @@ namespace Rimshot
             EndReason = reason;
             attackDeadline = 0d;
             SetTransportGate(false);
-            if (reason == SongEndReason.Completed)
+            if (reason == SongEndReason.Completed || song.CompletePerformance)
                 battle.EndSong();
             Ended?.Invoke(reason);
         }

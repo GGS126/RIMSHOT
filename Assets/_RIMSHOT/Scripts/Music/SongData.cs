@@ -6,6 +6,19 @@ namespace Rimshot
     public enum SongEventType { BossAttack, Qte, FeverStart, FeverEnd, SongEnd }
     public enum SongTimeUnit { Seconds, Beats }
 
+    public enum SongChallengeKind { Sequence, BeatCounter, ChargeBlock, DualCrash }
+
+    [Serializable]
+    public sealed class SongChallenge
+    {
+        public SongChallengeKind Kind;
+        public SongNote[] Notes;
+        [Min(.25f)] public float DurationBeats = 4f;
+        public DrumType RollInstrument = DrumType.Snare;
+        [Min(1)] public int RollHits = 8;
+        [Min(.01f)] public float CrashSeparation = .09f;
+    }
+
     [Serializable]
     public struct SongEvent
     {
@@ -86,6 +99,12 @@ namespace Rimshot
         [SerializeField] private PerformanceSection[] performanceSections;
         [SerializeField] private bool tilePlaytest;
         public bool TilePlaytest => tilePlaytest;
+        [SerializeField] private bool completePerformance;
+        [SerializeField] private SongChallenge[] challenges;
+        public bool CompletePerformance => completePerformance;
+        public SongChallenge ChallengeAt(int oneBasedIndex) =>
+            challenges != null && oneBasedIndex > 0 && oneBasedIndex <= challenges.Length
+                ? challenges[oneBasedIndex - 1] : null;
         [SerializeField] private bool overridePerformanceBalance;
         [SerializeField] private SongPerformanceBalance performanceBalance = new();
         public SongPerformanceBalance PerformanceBalance => overridePerformanceBalance ? performanceBalance : null;

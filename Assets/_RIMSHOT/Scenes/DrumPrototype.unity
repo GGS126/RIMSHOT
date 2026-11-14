@@ -12554,6 +12554,8 @@ MonoBehaviour:
   metronome: {fileID: 875183742}
   songs:
   - {fileID: 11400000, guid: 4c6c94b1b2b7b46459c8af7eb2e0526c, type: 2}
+  - {fileID: 11400000, guid: 35d923358b9d12f40a2d56dcb33ba777, type: 2}
+  - {fileID: 11400000, guid: 45a66e2157c444f9a7682b2cc838166f, type: 2}
   score: {fileID: 2078513210}
 --- !u!114 &2078513210
 MonoBehaviour:

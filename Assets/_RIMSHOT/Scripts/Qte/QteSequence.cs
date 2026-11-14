@@ -27,7 +27,17 @@ namespace Rimshot
             new[] { DrumType.LeftCrash, DrumType.Snare, DrumType.Tom2, DrumType.Crash }
         };
 
+        private MusicManager music;
+        private double leftCrashTime;
+        private double rightCrashTime;
+        private DrumHand leftCrashHand;
+        private DrumHand rightCrashHand;
         private int nextPattern;
+        public SongChallenge Authored => battle != null ? battle.AuthoredChallenge : null;
+        public bool HasPreview => Authored != null && battle.Phase == BattlePhase.Prepare;
+        public float TotalAuthoredSeconds => Authored.DurationBeats * (float)music.BeatLength;
+        public int RequiredRollHits => Mathf.Max(1, Authored.RollHits);
+        public double CueTime(float beat) => music.ChallengeAnchor + beat * music.BeatLength;
         private DrumType[] pattern;
         public int Progress { get; private set; }
         public float CounterStrikeStrength { get; private set; } = .5f;
@@ -45,6 +55,7 @@ namespace Rimshot
             if (battle == null)
                 return;
 
+            music = FindAnyObjectByType<MusicManager>();
             if (instruments != null)
                 foreach (var pad in instruments)
                     if (pad != null) pad.Hit += OnHit;
@@ -78,7 +89,17 @@ namespace Rimshot
             if (battle.Phase == BattlePhase.Qte)
             {
                 var authored = battle.SongChallengePattern - 1;
-                if (authored >= 0 && authored < Patterns.Length)
+                if (Authored != null)
+                {
+                    pattern = Authored.Kind == SongChallengeKind.ChargeBlock
+                        ? new[] { Authored.RollInstrument }
+                        : Authored.Kind == SongChallengeKind.DualCrash
+                            ? new[] { DrumType.LeftCrash, DrumType.Crash }
+                            : Array.ConvertAll(Authored.Notes ?? Array.Empty<SongNote>(), note => note.Instrument);
+                    leftCrashTime = rightCrashTime = double.NegativeInfinity;
+                    leftCrashHand = rightCrashHand = DrumHand.None;
+                }
+                else if (authored >= 0 && authored < Patterns.Length)
                     pattern = Patterns[authored];
                 else if (authored >= Patterns.Length && authored < Patterns.Length + AuthoredPatterns.Length)
                     pattern = AuthoredPatterns[authored - Patterns.Length];
@@ -103,7 +124,9 @@ namespace Rimshot
             if (instruments == null)
                 return;
             foreach (var pad in instruments)
-                if (pad != null) pad.SetGuided(IsActive && pad.Instrument == pattern[Progress]);
+                if (pad != null) pad.SetGuided(IsActive && pattern.Length != 0 &&
+                    (Authored?.Kind == SongChallengeKind.DualCrash ? Array.IndexOf(pattern, pad.Instrument) >= 0 :
+                        pad.Instrument == pattern[Mathf.Min(Progress, pattern.Length - 1)]));
         }
 
         private void SetRegularPlay(bool active)
@@ -116,6 +139,12 @@ namespace Rimshot
         {
             if (!IsActive || !battle.CanAcceptInput)
                 return;
+
+            if (Authored != null)
+            {
+                AcceptAuthoredHit(hit);
+                return;
+            }
 
             if (hit.Instrument != pattern[Progress])
             {
@@ -134,6 +163,62 @@ namespace Rimshot
                 UpdateGuide();
                 ProgressChanged?.Invoke();
             }
+        }
+
+        private void AcceptAuthoredHit(DrumHit hit)
+        {
+            if (music == null || music.State != MusicState.Playing)
+                return;
+            var cue = Authored;
+            var time = music.SongTimeAt(hit.DspTime) - PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
+            if (time < music.ChallengeAnchor || time > CueTime(cue.DurationBeats))
+                return;
+
+            switch (cue.Kind)
+            {
+                case SongChallengeKind.ChargeBlock:
+                    if (hit.Instrument != cue.RollInstrument) return;
+                    Progress++;
+                    if (Progress < RequiredRollHits) break;
+                    CompleteAuthored(hit);
+                    return;
+                case SongChallengeKind.DualCrash:
+                    if (cue.Notes == null || cue.Notes.Length == 0 || hit.Hand == DrumHand.None ||
+                        Math.Abs(time - CueTime(cue.Notes[0].Beat)) > .15d) return;
+                    if (hit.Instrument == DrumType.LeftCrash)
+                    {
+                        leftCrashTime = time;
+                        leftCrashHand = hit.Hand;
+                    }
+                    else if (hit.Instrument == DrumType.Crash)
+                    {
+                        rightCrashTime = time;
+                        rightCrashHand = hit.Hand;
+                    }
+                    else return;
+                    Progress = 1;
+                    if (leftCrashHand == rightCrashHand ||
+                        Math.Abs(leftCrashTime - rightCrashTime) > Mathf.Max(.01f, cue.CrashSeparation)) break;
+                    Progress = 2;
+                    CompleteAuthored(hit);
+                    return;
+                default:
+                    if (cue.Notes == null || Progress >= cue.Notes.Length) return;
+                    var target = cue.Notes[Progress];
+                    if (hit.Instrument != target.Instrument || Math.Abs(time - CueTime(target.Beat)) > .15d) return;
+                    Progress++;
+                    if (Progress < cue.Notes.Length) break;
+                    CompleteAuthored(hit);
+                    return;
+            }
+            UpdateGuide();
+            ProgressChanged?.Invoke();
+        }
+
+        private void CompleteAuthored(DrumHit hit)
+        {
+            CounterStrikeStrength = hit.Strength;
+            battle.ResolveChallenge(true);
         }
 
         private void OnResolved(bool success)

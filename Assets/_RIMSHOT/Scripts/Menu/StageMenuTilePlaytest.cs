@@ -83,7 +83,7 @@ namespace Rimshot
 
         private void UpdateTilePlaytestHud()
         {
-            var visible = !paused && music.State == MusicState.Playing;
+            var visible = !paused && music.State == MusicState.Playing && (qte == null || qte.Authored == null) && battle.Phase != BattlePhase.Recovery;
             tileCanvas.enabled = visible;
             if (!visible)
             {

@@ -25,6 +25,8 @@ namespace Rimshot
         private bool skipResumeFrame;
         private bool songMode;
         private bool songInputBlocked;
+        private bool completePerformance;
+        public SongChallenge AuthoredChallenge { get; private set; }
 
         public event Action Changed;
         public event Action Restarted;
@@ -74,7 +76,7 @@ namespace Rimshot
             {
                 case BattlePhase.Ready:
                 case BattlePhase.Recovery:
-                    Enter(BattlePhase.FreePlay, BossState.Idle, attackInterval);
+                    Enter(BattlePhase.FreePlay, BossHp == 0 ? BossState.Defeated : BossState.Idle, attackInterval);
                     break;
                 case BattlePhase.FreePlay:
                     Enter(BattlePhase.Prepare, BossState.Prepare, prepareSeconds);
@@ -88,7 +90,12 @@ namespace Rimshot
             }
         }
 
-        public void SetSongMode(bool enabled) => songMode = enabled;
+        public void SetSongMode(bool enabled, bool complete = false)
+        {
+            songMode = enabled;
+            completePerformance = enabled && complete;
+            AuthoredChallenge = null;
+        }
         public void SetSongInputBlocked(bool blocked) => songInputBlocked = blocked;
 
         public void BeginSong()
@@ -97,20 +104,25 @@ namespace Rimshot
                 Enter(BattlePhase.FreePlay, BossState.Idle, 0f);
         }
 
-        public void PrepareSongAttack()
+        public void PrepareSongAttack(SongChallenge authored = null)
         {
-            if (songMode && Phase == BattlePhase.FreePlay)
+            if (songMode && Phase == BattlePhase.FreePlay && BossHp > 0 && PlayerHp > 0)
+            {
+                AuthoredChallenge = authored;
                 Enter(BattlePhase.Prepare, BossState.Prepare, 0f);
+            }
         }
 
         public void StartSongChallenge() => StartChartChallenge(0);
 
-        public void StartChartChallenge(int pattern)
+        public void StartChartChallenge(int pattern, SongChallenge authored = null, double beatLength = .5d)
         {
-            if (!songMode || (Phase != BattlePhase.Prepare && Phase != BattlePhase.FreePlay))
+            if (!songMode || BossHp == 0 || PlayerHp == 0 || (Phase != BattlePhase.Prepare && Phase != BattlePhase.FreePlay))
                 return;
+            AuthoredChallenge = authored;
             SongChallengePattern = pattern;
-            Enter(BattlePhase.Qte, BossState.Prepare, challengeSeconds);
+            var duration = authored == null ? challengeSeconds : Mathf.Max(.25f, authored.DurationBeats) * (float)beatLength;
+            Enter(BattlePhase.Qte, BossState.Prepare, duration);
         }
 
         public void AdvanceSong(float elapsed)
@@ -122,7 +134,7 @@ namespace Rimshot
         public void EndSong()
         {
             if (songMode && !IsFinished)
-                Enter(BattlePhase.SongEnded, BossState.Idle, 0f);
+                Enter(BattlePhase.SongEnded, BossHp == 0 ? BossState.Defeated : BossState.Idle, 0f);
         }
 
         public bool ResolveChallenge(bool success)
@@ -130,13 +142,14 @@ namespace Rimshot
             if (Phase != BattlePhase.Qte)
                 return false;
 
+            AuthoredChallenge = null;
             if (success)
             {
                 CounterImpactBoost = fever == null ? 0f : fever.ActiveIntensity;
                 var bonus = fever == null ? 0f : fever.CounterBonus;
                 BossHp = Mathf.Max(0, BossHp - counterDamage - Mathf.RoundToInt(counterDamage * bonus));
                 if (BossHp == 0)
-                    Enter(BattlePhase.Victory, BossState.Defeated, 0f);
+                    Enter(completePerformance ? BattlePhase.Recovery : BattlePhase.Victory, BossState.Defeated, recoverySeconds);
                 else
                     Enter(BattlePhase.Recovery, BossState.Stunned, recoverySeconds);
             }
@@ -144,7 +157,7 @@ namespace Rimshot
             {
                 PlayerHp = Mathf.Max(0, PlayerHp - attackDamage);
                 if (PlayerHp == 0)
-                    Enter(BattlePhase.Defeat, BossState.Attack, 0f);
+                    Enter(completePerformance ? BattlePhase.Recovery : BattlePhase.Defeat, BossState.Attack, recoverySeconds);
                 else
                     Enter(BattlePhase.Recovery, BossState.Attack, recoverySeconds);
             }
@@ -166,6 +179,7 @@ namespace Rimshot
         {
             CounterImpactBoost = 0f;
             SongChallengePattern = 0;
+            AuthoredChallenge = null;
             BossHp = bossMaxHp;
             PlayerHp = playerMaxHp;
             Enter(BattlePhase.Ready, BossState.Idle, readySeconds);
