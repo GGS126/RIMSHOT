@@ -4,6 +4,7 @@ using UnityEngine;
 namespace Rimshot
 {
     public enum SongEventType { BossAttack, Qte, FeverStart, FeverEnd, SongEnd }
+    public enum TileVariant { Original, IntegratedHud, DrumLane, ClosingOutline }
     public enum SongTimeUnit { Seconds, Beats }
 
     public enum SongChallengeKind { Sequence, BeatCounter, ChargeBlock, DualCrash }
@@ -101,6 +102,8 @@ namespace Rimshot
         public bool TilePlaytest => tilePlaytest;
         [SerializeField] private bool symbolNotes;
         public bool SymbolNotes => symbolNotes;
+        [SerializeField] private TileVariant tileVariant;
+        public TileVariant GuideVariant => tileVariant;
         [SerializeField] private bool completePerformance;
         [SerializeField] private SongChallenge[] challenges;
         public bool CompletePerformance => completePerformance;
