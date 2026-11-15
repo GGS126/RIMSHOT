@@ -29,3 +29,7 @@
 **/.env.*
 /*_BackUpThisFolder_ButDontShipItWithYourGame/
 /*_BurstDebugInformation_DoNotShip/
+
+# Local Unity Asset Store texture
+/Assets/_RIMSHOT/Resources/LocalCartoonFx/
+/Assets/_RIMSHOT/Resources/LocalCartoonFx.meta

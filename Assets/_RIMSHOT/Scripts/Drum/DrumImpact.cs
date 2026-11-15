@@ -18,6 +18,8 @@ namespace Rimshot
         private Renderer markerRenderer;
         private MaterialPropertyBlock markerProperties;
         private Color markerTint;
+        private ParticleSystem hitSparks;
+        private Material sparkMaterial;
         private bool isSnare;
         private bool isCrash;
         private Quaternion rest;
@@ -42,6 +44,8 @@ namespace Rimshot
             }
             if (cymbalSurface != null) rest = cymbalSurface.localRotation;
             if (headVisual != null) headRest = headVisual.localPosition;
+            if (isSnare || isCrash || pad?.Instrument is DrumType.Tom1 or DrumType.Tom2)
+                CreateHitSparks();
         }
 
         private void OnEnable()
@@ -54,6 +58,7 @@ namespace Rimshot
         {
             if (pad != null) pad.Hit -= Show;
             if (battle != null) battle.Restarted -= ResetVisual;
+            if (hitSparks != null) hitSparks.Clear();
             ResetVisual();
         }
 
@@ -90,6 +95,58 @@ namespace Rimshot
                 marker.gameObject.SetActive(amount > 0f);
             }
             UpdateMarker();
+            if (hitSparks != null && amount > 0f && strength >= .55f)
+            {
+                hitSparks.transform.SetPositionAndRotation(hit.Position + transform.up * .014f,
+                    Quaternion.LookRotation(transform.up, transform.forward));
+                hitSparks.Emit(new ParticleSystem.EmitParams
+                {
+                    startColor = DrumPresentation.ColorFor(hit.Instrument),
+                    startSize = Mathf.Lerp(.018f, isCrash ? .055f : .04f, strength) * amount
+                }, isCrash ? 6 : 4);
+            }
+        }
+
+        private void CreateHitSparks()
+        {
+            var texture = Resources.Load<Texture2D>("LocalCartoonFx/DrumSpark");
+            var shader = Resources.Load<Shader>("RimshotDrumSpark");
+            if (texture == null || shader == null) return;
+
+            var effect = new GameObject("Drum Hit Sparks");
+            effect.SetActive(false);
+            effect.transform.SetParent(transform, false);
+            hitSparks = effect.AddComponent<ParticleSystem>();
+            var settings = hitSparks.main;
+            settings.playOnAwake = false;
+            settings.loop = false;
+            settings.simulationSpace = ParticleSystemSimulationSpace.World;
+            settings.maxParticles = 24;
+            settings.startLifetime = new ParticleSystem.MinMaxCurve(.08f, .17f);
+            settings.startSpeed = new ParticleSystem.MinMaxCurve(.22f, .65f);
+            settings.startRotation = new ParticleSystem.MinMaxCurve(0f, 2f * Mathf.PI);
+            var emission = hitSparks.emission;
+            emission.enabled = false;
+            var shape = hitSparks.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 68f;
+            shape.radius = .006f;
+            var fade = hitSparks.colorOverLifetime;
+            fade.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(.8f, 0f), new GradientAlphaKey(0f, 1f) });
+            fade.color = gradient;
+            sparkMaterial = new Material(shader) { mainTexture = texture };
+            var renderer = effect.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = sparkMaterial;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            effect.SetActive(true);
+        }
+
+        private void OnDestroy()
+        {
+            if (sparkMaterial != null) Destroy(sparkMaterial);
         }
 
         private void Update()
