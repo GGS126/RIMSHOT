@@ -18,6 +18,10 @@ namespace Rimshot
         [SerializeField] private MusicManager music;
         [SerializeField] private AudioClip patternCue;
         private bool playedLeadBeat;
+        [SerializeField] private bool useFantasyEffects = true;
+        private AudioClip fantasyWarning;
+        private AudioClip fantasyDamage;
+        private AudioClip fantasyCounter;
 
         private void Update()
         {
@@ -34,7 +38,16 @@ namespace Rimshot
                 source.PlayOneShot(patternCue, gain * PlayerSettings.Get(PlayerSettings.Option.Sfx));
         }
 
-        private void Awake() => source = GetComponent<AudioSource>();
+        private void Awake()
+        {
+            source = GetComponent<AudioSource>();
+            fantasyWarning = Resources.Load<AudioClip>("LocalFantasySfx/Warning");
+            fantasyDamage = Resources.Load<AudioClip>("LocalFantasySfx/Damage");
+            fantasyCounter = Resources.Load<AudioClip>("LocalFantasySfx/Counter");
+        }
+
+        private AudioClip ChooseEffect(AudioClip original, AudioClip fantasy) =>
+            useFantasyEffects && fantasy != null ? fantasy : original;
 
         private void OnEnable()
         {
@@ -67,11 +80,11 @@ namespace Rimshot
 
             var clip = battle.Phase switch
             {
-                BattlePhase.Prepare => warning,
-                BattlePhase.Recovery when battle.Boss is BossState.Stunned or BossState.Defeated => counterImpact,
-                BattlePhase.Victory => counterImpact,
-                BattlePhase.Recovery when battle.Boss == BossState.Attack => attack,
-                BattlePhase.Defeat => attack,
+                BattlePhase.Prepare => ChooseEffect(warning, fantasyWarning),
+                BattlePhase.Recovery when battle.Boss is BossState.Stunned or BossState.Defeated => ChooseEffect(counterImpact, fantasyCounter),
+                BattlePhase.Victory => ChooseEffect(counterImpact, fantasyCounter),
+                BattlePhase.Recovery when battle.Boss == BossState.Attack => ChooseEffect(attack, fantasyDamage),
+                BattlePhase.Defeat => ChooseEffect(attack, fantasyDamage),
                 _ => null
             };
             if (clip != null)

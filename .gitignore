@@ -37,3 +37,7 @@
 # Local Unity Asset Store HUD frame
 /Assets/_RIMSHOT/Resources/LocalSciFiHud/
 /Assets/_RIMSHOT/Resources/LocalSciFiHud.meta
+
+# Local Unity Asset Store boss audio
+/Assets/_RIMSHOT/Resources/LocalFantasySfx/
+/Assets/_RIMSHOT/Resources/LocalFantasySfx.meta
