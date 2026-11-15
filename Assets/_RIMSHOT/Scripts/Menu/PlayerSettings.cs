@@ -4,9 +4,9 @@ namespace Rimshot
 {
     public static class PlayerSettings
     {
-        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo, StrikeSensitivity, StrikeThreshold, StrikeDynamics, TileRing, TileMix }
+        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo, StrikeSensitivity, StrikeThreshold, StrikeDynamics, TileRing, TileMix, TileStatusHud }
         private const string Prefix = "Rimshot.Settings.";
-        private static readonly float[] Values = new float[(int)Option.TileMix + 1];
+        private static readonly float[] Values = new float[(int)Option.TileStatusHud + 1];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Reload()

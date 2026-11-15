@@ -33,3 +33,7 @@
 # Local Unity Asset Store texture
 /Assets/_RIMSHOT/Resources/LocalCartoonFx/
 /Assets/_RIMSHOT/Resources/LocalCartoonFx.meta
+
+# Local Unity Asset Store HUD frame
+/Assets/_RIMSHOT/Resources/LocalSciFiHud/
+/Assets/_RIMSHOT/Resources/LocalSciFiHud.meta

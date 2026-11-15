@@ -16,6 +16,15 @@ namespace Rimshot
         private readonly RhythmNoteShape[] symbols = new RhythmNoteShape[5];
         private RhythmNoteShape strikeRing;
         private Image strikeLine;
+        private RectTransform movingStatus;
+        private RectTransform movingFlowFill;
+        private UnityEngine.UI.Image movingFlowImage;
+        private RectTransform movingHealth;
+        private readonly UnityEngine.UI.Image[] healthImages = new UnityEngine.UI.Image[2];
+        private readonly int[] lastHealth = { -1, -1 };
+        private readonly float[] damageUntil = new float[2];
+        private bool movingSongHasBattle;
+        private bool IsMovingTileSong => !music.Song.SymbolNotes && music.Song.GuideVariant == TileVariant.Original;
         private readonly RhythmNoteShape[] approachOutlines = new RhythmNoteShape[5];
         private readonly RectTransform[] statusFills = new RectTransform[3];
         private readonly Color[] statusColors =
@@ -42,6 +51,7 @@ namespace Rimshot
             strikeLine.color = CyanTint;
             var variant = music.Song.GuideVariant;
             var useShapes = music.Song.SymbolNotes || variant is TileVariant.DrumLane or TileVariant.ClosingOutline;
+            if (IsMovingTileSong) CreateMovingStatus();
             if (variant == TileVariant.IntegratedHud) CreateTileStatus();
             if (variant == TileVariant.DrumLane)
             {
@@ -92,8 +102,16 @@ namespace Rimshot
 
         private void AddTileComparisonButtons()
         {
-            var ring = MakeButton(pausePanel, "", -145f, -187f, 266f, () => { }, 43f);
-            var mix = MakeButton(pausePanel, "", 145f, -187f, 266f, () => { }, 43f);
+            var moving = IsMovingTileSong;
+            var ring = MakeButton(pausePanel, "", moving ? -196f : -145f, -187f, moving ? 184f : 266f, () => { }, 43f);
+            var mix = MakeButton(pausePanel, "", moving ? 0f : 145f, -187f, moving ? 184f : 266f, () => { }, 43f);
+            if (moving)
+            {
+                var hud = MakeButton(pausePanel, "", 196f, -187f, 184f, () => { }, 43f);
+                ConfigureComparisonButton(hud, PlayerSettings.Option.TileStatusHud, "HUD · 기존", "HUD · 상태 표시");
+                ring.GetComponentInChildren<Text>().resizeTextForBestFit = true;
+                mix.GetComponentInChildren<Text>().resizeTextForBestFit = true;
+            }
             ConfigureComparisonButton(ring, PlayerSettings.Option.TileRing, "드럼 안내 링 · 끔", "드럼 안내 링 · 켬");
             ConfigureComparisonButton(mix, PlayerSettings.Option.TileMix, "배경음 · 기본", "배경음 · 타격 강조");
         }
@@ -127,6 +145,11 @@ namespace Rimshot
             if (tilePanel == null) return;
             tileCanvas.enabled = false;
             tileHitMask = 0;
+            for (var i = 0; i < lastHealth.Length; i++)
+            {
+                lastHealth[i] = -1;
+                damageUntil[i] = 0f;
+            }
             tileResultUntil = 0f;
             SetText(tileResult, "");
         }
@@ -136,7 +159,16 @@ namespace Rimshot
             var visible = !paused && music.State == MusicState.Playing && (qte == null || (!qte.IsActive && qte.Authored == null)) && battle.Phase != BattlePhase.Recovery;
             var integrated = music.Song.GuideVariant == TileVariant.IntegratedHud;
             var showStatus = integrated && !paused && music.State == MusicState.Playing;
-            tileCanvas.enabled = visible || showStatus;
+            var showMovingStatus = movingStatus != null && !paused && music.State == MusicState.Playing &&
+                PlayerSettings.Get(PlayerSettings.Option.TileStatusHud) >= .5f;
+            tileCanvas.enabled = visible || showStatus || showMovingStatus;
+            if (movingStatus != null)
+            {
+                movingStatus.gameObject.SetActive(showMovingStatus);
+                strikeLine.enabled = visible;
+                if (showMovingStatus) UpdateMovingStatus();
+                if (visible && !showMovingStatus) strikeLine.color = CyanTint;
+            }
             if (integrated)
             {
                 strikeLine.enabled = visible;
@@ -144,7 +176,7 @@ namespace Rimshot
             }
             if (!visible)
             {
-                if (showStatus)
+                if (showStatus || showMovingStatus)
                 {
                     foreach (var tile in tiles) tile.gameObject.SetActive(false);
                     tileResult.enabled = false;
@@ -161,6 +193,11 @@ namespace Rimshot
                 upcoming++;
             }
             var approach = count > 0 ? 1f - Mathf.Clamp01((float)(tileCues[0].Seconds / TileHorizon)) : 0f;
+            if (showMovingStatus)
+            {
+                var nearStrike = count != 0 && System.Math.Abs(tileCues[0].Seconds) <= rhythm.PerfectWindowMs / 1000d;
+                strikeLine.color = nearStrike ? Color.white : CyanTint;
+            }
             switch (music.Song.GuideVariant)
             {
                 case TileVariant.DrumLane:
@@ -252,6 +289,70 @@ namespace Rimshot
             }
         }
 
+        private void CreateMovingStatus()
+        {
+            movingStatus = Rect("Moving Tile Status", tilePanel, 0f, 0f, 620f, 154f);
+            movingStatus.SetAsFirstSibling();
+            var frame = Resources.Load<Texture2D>("LocalSciFiHud/TileFrame");
+            if (frame != null)
+            {
+                var art = Rect("SF Frame", movingStatus, 0f, 0f, 620f, 154f)
+                    .gameObject.AddComponent<UnityEngine.UI.RawImage>();
+                art.texture = frame;
+                art.color = new Color(1f, 1f, 1f, .65f);
+                art.raycastTarget = false;
+            }
+
+            var track = Rect("Flow Track", movingStatus, -288f, 8f, 10f, 91f);
+            var back = track.gameObject.AddComponent<UnityEngine.UI.Image>();
+            back.color = new Color32(34, 55, 76, 245);
+            back.raycastTarget = false;
+            movingFlowFill = Rect("Flow Fill", track, 0f, 0f, 0f, 0f);
+            movingFlowImage = movingFlowFill.gameObject.AddComponent<UnityEngine.UI.Image>();
+            movingFlowImage.raycastTarget = false;
+            movingFlowFill.anchorMin = Vector2.zero;
+            movingFlowFill.anchorMax = Vector2.right;
+            movingFlowFill.offsetMin = movingFlowFill.offsetMax = Vector2.zero;
+            Label(movingStatus, "FLOW", -285f, -48f, 48f, 22f, 12);
+
+            foreach (var cue in music.Song.Timeline)
+            {
+                if (cue.Type != SongEventType.BossAttack && cue.Type != SongEventType.Qte) continue;
+                movingSongHasBattle = true;
+                break;
+            }
+            if (movingSongHasBattle)
+            {
+                movingHealth = Rect("Battle Health", movingStatus, 0f, 0f, 620f, 154f);
+                for (var i = 0; i < healthImages.Length; i++)
+                    healthImages[i] = CreateTileStatusBar(i, i == 0 ? "내 체력" : "보스 체력",
+                        i == 0 ? -151f : 151f, 88f, 274f, movingHealth);
+            }
+            movingStatus.gameObject.SetActive(false);
+        }
+
+        private void UpdateMovingStatus()
+        {
+            movingFlowFill.anchorMax = new Vector2(1f, flow.Normalized);
+            movingFlowImage.color = music.FeverCueActive ? new Color32(255, 198, 92, 255) : statusColors[2];
+            if (movingHealth == null) return;
+
+            var now = Time.unscaledTime;
+            UpdateMovingHealthBar(0, battle.PlayerHp, battle.PlayerMaxHp, now);
+            UpdateMovingHealthBar(1, battle.BossHp, battle.BossMaxHp, now);
+            movingHealth.gameObject.SetActive(battle.Phase is BattlePhase.Prepare or BattlePhase.Qte or BattlePhase.Recovery ||
+                now < damageUntil[0] || now < damageUntil[1]);
+        }
+
+        private void UpdateMovingHealthBar(int index, int current, int maximum, float now)
+        {
+            if (lastHealth[index] >= 0 && current < lastHealth[index]) damageUntil[index] = now + .38f;
+            lastHealth[index] = current;
+            statusFills[index].anchorMax = new Vector2((float)current / Mathf.Max(1, maximum), 1f);
+            var emphasis = Mathf.Clamp01((damageUntil[index] - now) / .38f);
+            healthImages[index].color = Color.Lerp(statusColors[index], Color.white, emphasis * .75f);
+        }
+
         private void CreateTileStatus()
         {
             CreateTileStatusBar(0, "내 체력", -151f, 88f, 274f);
@@ -259,9 +360,9 @@ namespace Rimshot
             CreateTileStatusBar(2, "FLOW", 0f, -88f, 576f);
         }
 
-        private void CreateTileStatusBar(int index, string title, float x, float y, float width)
+        private UnityEngine.UI.Image CreateTileStatusBar(int index, string title, float x, float y, float width, RectTransform parent = null)
         {
-            var track = Rect(title, tilePanel, x, y, width, 19f);
+            var track = Rect(title, parent != null ? parent : tilePanel, x, y, width, 19f);
             var background = track.gameObject.AddComponent<Image>();
             background.color = new Color32(14, 26, 43, 245);
             background.raycastTarget = false;
@@ -275,6 +376,7 @@ namespace Rimshot
             var label = Label(track, title, 0f, 0f, width, 19f, 15);
             label.color = Color.white;
             label.gameObject.AddComponent<Outline>().effectColor = new Color32(12, 21, 35, 255);
+            return fill;
         }
 
         private void UpdateTileStatus()
