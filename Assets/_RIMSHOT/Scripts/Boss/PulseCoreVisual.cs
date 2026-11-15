@@ -164,13 +164,18 @@ namespace Rimshot
                 charge > 0f ? Color.Lerp(Amber, Red, charge) * (.4f + .6f * charge) :
                 damaged ? (critical ? Red : Amber) * (.65f + .35f * pulse) : Blue * .36f);
 
-            var release = qte ? Mathf.Clamp01(phaseAge / .32f) : Mathf.Clamp01(phaseAge / .46f);
-            wave.enabled = effects > 0f && release < 1f && (qte || attacking || hitReaction);
+            var release = Mathf.Clamp01(phaseAge / (qte ? .32f : .46f));
+            wave.enabled = effects > 0f && (preparing || (release < 1f && (qte || attacking || hitReaction)));
             if (wave.enabled)
             {
-                wave.transform.localScale = Vector3.one * Mathf.Lerp(.48f, defeated ? 2.5f : 1.65f, release);
-                wave.transform.localPosition = new Vector3(0f, 0f, -.44f - .72f * release);
-                SetTint(wave, (defeated ? Amber : counter ? Mint : qte ? Amber : Red) * (effects * (1f - release)));
+                var travel = Mathf.Sin(release * Mathf.PI * .5f);
+                var size = preparing ? Mathf.Lerp(1.48f, .48f, charge) :
+                    Mathf.Lerp(.48f, defeated ? 2.5f : 1.65f, travel);
+                wave.transform.localScale = Vector3.one * size;
+                wave.transform.localPosition = new Vector3(0f, 0f, -.44f - (preparing ? 0f : .72f * travel));
+                var brightness = preparing ? Mathf.Lerp(.16f, .52f, charge) : (1f - release) * (1f - release);
+                SetTint(wave, (defeated || preparing || qte ? Amber : counter ? Mint : Red) *
+                    (effects * brightness));
             }
 
             var damageSpark = damaged && Mathf.Repeat(beat, critical ? 2f : 4f) < .19f;

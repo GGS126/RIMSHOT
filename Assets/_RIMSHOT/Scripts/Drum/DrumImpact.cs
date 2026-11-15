@@ -150,12 +150,13 @@ namespace Rimshot
                 if (marker.gameObject.activeSelf) marker.gameObject.SetActive(false);
                 return;
             }
+            var spread = 1f - (1f - life) * (1f - life);
             var size = Mathf.Lerp(.031f, cymbalSurface != null ? .16f : .10f, strength) *
-                (1f + (isCrash ? .7f : isSnare ? .32f : .55f) * life) * (1f + .3f * feverBoost) * amount;
+                (1f + (isCrash ? .7f : isSnare ? .32f : .55f) * spread) * (1f + .3f * feverBoost) * amount;
             marker.localScale = new Vector3(size, 1f, size);
             if (markerRenderer != null)
             {
-                var brightness = Mathf.Lerp(.85f + .15f * strength, .22f, life * life);
+                var brightness = Mathf.Lerp(.77f + .23f * strength, .14f, spread);
                 markerProperties.SetColor(BaseColor, markerTint * brightness);
                 markerRenderer.SetPropertyBlock(markerProperties);
             }
