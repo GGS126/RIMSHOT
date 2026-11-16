@@ -1906,6 +1906,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 185e56368e1f4d3dafa4a926d32e367f, type: 2}
   - {fileID: 11400000, guid: 7b2334973a344e5f85b9c0d522c4bead, type: 2}
   - {fileID: 11400000, guid: f54abc624f1a0294c93df41039fc6090, type: 2}
+  - {fileID: 11400000, guid: b088361e3557d004eac4d69046c1dedb, type: 2}
+  - {fileID: 11400000, guid: 6be2572a0aaee47448af4489c03d4e70, type: 2}
   score: {fileID: 0}
 --- !u!1 &1946765622
 GameObject:

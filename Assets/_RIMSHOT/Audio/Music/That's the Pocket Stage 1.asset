@@ -1,0 +1,469 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: That's the Pocket Stage 1
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: That's the Pocket (1)
+  clip: {fileID: 8300000, guid: d9e409a9335b75b419ee82b972be0c55, type: 3}
+  bpm: 111
+  firstBeatOffset: 0.36
+  timeline: []
+  recordId: thats-the-pocket-1-draft-v1
+  difficulty: "\uC784\uC2DC \uCC28\uD2B8"
+  notes:
+  - beat: 4.09775
+    instrument: 2
+  - beat: 6.05875
+    instrument: 2
+  - beat: 9.94375
+    instrument: 2
+  - beat: 16.23375
+    instrument: 6
+  - beat: 18.13925
+    instrument: 1
+  - beat: 19.30475
+    instrument: 2
+  - beat: 20.28525
+    instrument: 1
+  - beat: 21.28425
+    instrument: 2
+  - beat: 22.22775
+    instrument: 1
+  - beat: 23.20825
+    instrument: 1
+  - beat: 24.22575
+    instrument: 2
+  - beat: 25.15075
+    instrument: 2
+  - beat: 26.14975
+    instrument: 6
+  - beat: 27.13025
+    instrument: 2
+  - beat: 28.11075
+    instrument: 6
+  - beat: 29.05425
+    instrument: 2
+  - beat: 30.07175
+    instrument: 2
+  - beat: 31.03375
+    instrument: 2
+  - beat: 32.03275
+    instrument: 1
+  - beat: 33.03175
+    instrument: 2
+  - beat: 34.04925
+    instrument: 1
+  - beat: 35.02975
+    instrument: 1
+  - beat: 36.01025
+    instrument: 1
+  - beat: 37.00925
+    instrument: 2
+  - beat: 37.97125
+    instrument: 1
+  - beat: 38.95175
+    instrument: 1
+  - beat: 39.93225
+    instrument: 1
+  - beat: 40.89425
+    instrument: 2
+  - beat: 41.89325
+    instrument: 1
+  - beat: 42.87375
+    instrument: 1
+  - beat: 43.83575
+    instrument: 1
+  - beat: 44.81625
+    instrument: 1
+  - beat: 45.79675
+    instrument: 1
+  - beat: 46.77725
+    instrument: 1
+  - beat: 47.73925
+    instrument: 2
+  - beat: 48.71975
+    instrument: 2
+  - beat: 49.53375
+    instrument: 2
+  - beat: 50.49575
+    instrument: 2
+  - beat: 51.45775
+    instrument: 7
+  - beat: 52.45675
+    instrument: 1
+  - beat: 53.62225
+    instrument: 1
+  - beat: 54.62125
+    instrument: 2
+  - beat: 55.10225
+    instrument: 1
+  - beat: 55.58325
+    instrument: 1
+  - beat: 56.58225
+    instrument: 2
+  - beat: 57.56275
+    instrument: 2
+  - beat: 58.56175
+    instrument: 2
+  - beat: 59.56075
+    instrument: 6
+  - beat: 60.55975
+    instrument: 2
+  - beat: 61.52175
+    instrument: 6
+  - beat: 62.50225
+    instrument: 2
+  - beat: 63.02025
+    instrument: 1
+  - beat: 63.53825
+    instrument: 2
+  - beat: 64.50025
+    instrument: 2
+  - beat: 65.49925
+    instrument: 2
+  - beat: 66.49825
+    instrument: 2
+  - beat: 66.99775
+    instrument: 1
+  - beat: 67.47875
+    instrument: 2
+  - beat: 68.45925
+    instrument: 2
+  - beat: 69.45825
+    instrument: 2
+  - beat: 70.45725
+    instrument: 1
+  - beat: 70.93825
+    instrument: 1
+  - beat: 71.43775
+    instrument: 1
+  - beat: 72.43675
+    instrument: 2
+  - beat: 73.41725
+    instrument: 2
+  - beat: 74.41625
+    instrument: 2
+  - beat: 74.91575
+    instrument: 1
+  - beat: 75.41525
+    instrument: 2
+  - beat: 76.41425
+    instrument: 2
+  - beat: 77.39475
+    instrument: 3
+  - beat: 78.39375
+    instrument: 4
+  - beat: 78.91175
+    instrument: 1
+  - beat: 79.41125
+    instrument: 2
+  - beat: 81.16875
+    instrument: 2
+  - beat: 83.16675
+    instrument: 2
+  - beat: 85.38675
+    instrument: 1
+  - beat: 87.38475
+    instrument: 2
+  - beat: 91.38075
+    instrument: 1
+  - beat: 92.37975
+    instrument: 7
+  - beat: 93.13825
+    instrument: 6
+  - beat: 94.22975
+    instrument: 2
+  - beat: 94.85875
+    instrument: 1
+  - beat: 95.35825
+    instrument: 2
+  - beat: 96.35725
+    instrument: 2
+  - beat: 97.37475
+    instrument: 6
+  - beat: 98.37375
+    instrument: 2
+  - beat: 98.87325
+    instrument: 1
+  - beat: 99.37275
+    instrument: 6
+  - beat: 100.35325
+    instrument: 2
+  - beat: 101.35225
+    instrument: 2
+  - beat: 102.35125
+    instrument: 2
+  - beat: 103.38725
+    instrument: 2
+  - beat: 104.36775
+    instrument: 2
+  - beat: 105.38525
+    instrument: 1
+  - beat: 106.38425
+    instrument: 2
+  - beat: 106.90225
+    instrument: 1
+  - beat: 107.38325
+    instrument: 1
+  - beat: 108.38225
+    instrument: 2
+  - beat: 109.39975
+    instrument: 2
+  - beat: 110.41725
+    instrument: 2
+  - beat: 110.89825
+    instrument: 1
+  - beat: 111.39775
+    instrument: 1
+  - beat: 112.39675
+    instrument: 2
+  - beat: 113.39575
+    instrument: 2
+  - beat: 114.41325
+    instrument: 2
+  - beat: 114.91275
+    instrument: 1
+  - beat: 115.41225
+    instrument: 2
+  - beat: 116.41125
+    instrument: 2
+  - beat: 117.41025
+    instrument: 2
+  - beat: 118.42775
+    instrument: 2
+  - beat: 118.90875
+    instrument: 1
+  - beat: 119.40825
+    instrument: 1
+  - beat: 120.42575
+    instrument: 2
+  - beat: 121.40625
+    instrument: 3
+  - beat: 122.42375
+    instrument: 4
+  - beat: 122.92325
+    instrument: 1
+  - beat: 123.40425
+    instrument: 2
+  - beat: 124.42175
+    instrument: 2
+  - beat: 125.40225
+    instrument: 1
+  - beat: 125.93875
+    instrument: 3
+  - beat: 126.41975
+    instrument: 2
+  - beat: 126.91925
+    instrument: 3
+  - beat: 127.40025
+    instrument: 2
+  - beat: 128.41776
+    instrument: 2
+  - beat: 129.39825
+    instrument: 2
+  - beat: 129.91624
+    instrument: 3
+  - beat: 130.41576
+    instrument: 2
+  - beat: 130.93375
+    instrument: 3
+  - beat: 131.41475
+    instrument: 2
+  - beat: 132.41376
+    instrument: 2
+  - beat: 133.41275
+    instrument: 1
+  - beat: 133.93076
+    instrument: 3
+  - beat: 134.41174
+    instrument: 2
+  - beat: 134.91125
+    instrument: 3
+  - beat: 135.39224
+    instrument: 1
+  - beat: 136.40974
+    instrument: 2
+  - beat: 137.40875
+    instrument: 2
+  - beat: 138.20425
+    instrument: 2
+  - beat: 138.70375
+    instrument: 3
+  - beat: 139.40675
+    instrument: 2
+  - beat: 140.40575
+    instrument: 2
+  - beat: 141.42325
+    instrument: 2
+  - beat: 142.20026
+    instrument: 2
+  - beat: 142.69975
+    instrument: 3
+  - beat: 143.40276
+    instrument: 2
+  - beat: 144.42026
+    instrument: 2
+  - beat: 145.41925
+    instrument: 2
+  - beat: 145.91875
+    instrument: 3
+  - beat: 146.41824
+    instrument: 2
+  - beat: 146.91776
+    instrument: 3
+  - beat: 147.41725
+    instrument: 2
+  - beat: 148.39775
+    instrument: 2
+  - beat: 149.41525
+    instrument: 3
+  - beat: 149.91475
+    instrument: 4
+  - beat: 150.41425
+    instrument: 4
+  - beat: 150.93225
+    instrument: 3
+  - beat: 151.43175
+    instrument: 2
+  - beat: 153.41125
+    instrument: 1
+  - beat: 159.51625
+    instrument: 1
+  - beat: 161.53275
+    instrument: 1
+  - beat: 167.63776
+    instrument: 2
+  - beat: 168.63675
+    instrument: 7
+  - beat: 169.43225
+    instrument: 6
+  - beat: 169.95026
+    instrument: 3
+  - beat: 170.46825
+    instrument: 2
+  - beat: 170.96774
+    instrument: 3
+  - beat: 171.68925
+    instrument: 2
+  - beat: 172.22575
+    instrument: 3
+  - beat: 172.68825
+    instrument: 2
+  - beat: 173.20625
+    instrument: 3
+  - beat: 173.70575
+    instrument: 4
+  - beat: 174.72325
+    instrument: 6
+  - beat: 175.20425
+    instrument: 1
+  - beat: 175.72224
+    instrument: 2
+  - beat: 176.72125
+    instrument: 2
+  - beat: 177.23924
+    instrument: 3
+  - beat: 177.73875
+    instrument: 4
+  - beat: 178.23825
+    instrument: 1
+  - beat: 178.73775
+    instrument: 2
+  - beat: 179.23724
+    instrument: 3
+  - beat: 179.75525
+    instrument: 3
+  - beat: 180.27325
+    instrument: 1
+  - beat: 180.75426
+    instrument: 1
+  - beat: 181.27225
+    instrument: 3
+  - beat: 181.77174
+    instrument: 4
+  - beat: 182.27126
+    instrument: 3
+  - beat: 182.77075
+    instrument: 2
+  - beat: 183.27025
+    instrument: 3
+  - beat: 183.76974
+    instrument: 2
+  - beat: 184.26926
+    instrument: 1
+  - beat: 184.78725
+    instrument: 1
+  - beat: 185.86024
+    instrument: 4
+  - beat: 186.72975
+    instrument: 2
+  - beat: 187.83975
+    instrument: 3
+  - beat: 188.87575
+    instrument: 2
+  - beat: 189.35675
+    instrument: 3
+  - beat: 189.89325
+    instrument: 4
+  - beat: 190.26324
+    instrument: 3
+  - beat: 190.89224
+    instrument: 2
+  - beat: 191.28075
+    instrument: 3
+  - beat: 191.72475
+    instrument: 3
+  - beat: 192.26125
+    instrument: 4
+  - beat: 192.68675
+    instrument: 2
+  - beat: 193.29726
+    instrument: 3
+  - beat: 193.96326
+    instrument: 4
+  - beat: 194.96225
+    instrument: 6
+  - beat: 196.03525
+    instrument: 6
+  - beat: 197.01575
+    instrument: 2
+  - beat: 198.07025
+    instrument: 4
+  - beat: 199.08775
+    instrument: 5
+  overrideBoss: 0
+  bossSettings:
+    BossHp: 0
+    PlayerHp: 0
+    CounterDamage: 0
+    AttackDamage: 0
+    QteSeconds: 0
+  performanceSections: []
+  tilePlaytest: 1
+  symbolNotes: 0
+  tileVariant: 4
+  completePerformance: 1
+  challenges: []
+  overridePerformanceBalance: 0
+  performanceBalance:
+    RepeatGrace: 2
+    RepeatFloor: 0.36
+    GrooveFlow: 0.28
+    FillFlow: 0.58
+    VarietyFlow: 0.36
+    GrooveCap: 200
+    FillCap: 300
+    FillSectionCap: 85
+    FeverThreshold: 0.86
+    TimelineFeverThreshold: 0.65
+    FeverDuration: 8
+    FeverCooldown: 30
