@@ -110,6 +110,9 @@ namespace Rimshot
                 MakeButton(pausePanel, "설정", 0, -53, 390, OpenSettings);
                 MakeButton(pausePanel, "홈으로", 0, -121, 390, navigator.OpenMainMenu);
                 if (music.Song.TilePlaytest) AddTileComparisonButtons();
+#if UNITY_EDITOR
+                AddBattleAudioComparison();
+#endif
                 pausePanel.gameObject.SetActive(false);
                 pause = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/secondaryButton");
 #if UNITY_EDITOR || UNITY_STANDALONE
@@ -122,6 +125,35 @@ namespace Rimshot
             if (battle == null && openSelectorOnLoad) ShowSongSelection();
             if (battle != null && music.enabled) CreateScorePanels();
         }
+
+#if UNITY_EDITOR
+        private void AddBattleAudioComparison()
+        {
+            foreach (var cue in music.Song.Timeline)
+            {
+                if (cue.Type is not (SongEventType.BossAttack or SongEventType.Qte)) continue;
+
+                var audio = FindFirstObjectByType<BattleAudio>();
+                if (audio == null) return;
+                var button = MakeButton(pausePanel, "", 0f, 123f, 350f, () => { }, 28f);
+                var caption = button.GetComponentInChildren<UnityEngine.UI.Text>();
+                caption.fontSize = 17;
+                void Refresh()
+                {
+                    caption.text = !audio.HasFantasyEffects ? "보스음 · 클립 없음 (기존음)" :
+                        audio.FantasyEffectsSelected ? "보스음 · Fantasy SFX" : "보스음 · 기존";
+                    button.interactable = audio.HasFantasyEffects;
+                }
+                button.onClick.AddListener(() =>
+                {
+                    audio.ToggleFantasyEffectsForPlaytest();
+                    Refresh();
+                });
+                Refresh();
+                return;
+            }
+        }
+#endif
 
         private void OnDestroy()
         {

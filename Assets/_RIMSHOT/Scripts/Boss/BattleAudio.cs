@@ -49,6 +49,17 @@ namespace Rimshot
         private AudioClip ChooseEffect(AudioClip original, AudioClip fantasy) =>
             useFantasyEffects && fantasy != null ? fantasy : original;
 
+#if UNITY_EDITOR
+        internal bool FantasyEffectsSelected => useFantasyEffects;
+        internal bool HasFantasyEffects => fantasyWarning != null && fantasyDamage != null && fantasyCounter != null;
+
+        internal void ToggleFantasyEffectsForPlaytest()
+        {
+            source.Stop();
+            useFantasyEffects = !useFantasyEffects;
+        }
+#endif
+
         private void OnEnable()
         {
             if (battle != null)

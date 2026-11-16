@@ -42,6 +42,12 @@ namespace Rimshot
         {
             catalog = (songs ?? System.Array.Empty<SongData>())
                 .Where(s => s != null && s.Clip != null && s.Duration > 0).Distinct().ToArray();
+#if UNITY_EDITOR
+            var combatTest = UnityEditor.AssetDatabase.LoadAssetAtPath<SongData>(
+                "Assets/_RIMSHOT/Audio/Music/Combat Playtest.asset");
+            if (combatTest != null && combatTest.Clip != null && !catalog.Contains(combatTest))
+                catalog = catalog.Append(combatTest).ToArray();
+#endif
             selectionPanel = NewPanel("Song Selection", 850, 535, new Vector3(0, 1.55f, 2.30f), 4);
             Label(selectionPanel, "곡 선택", 0, 212, 750, 58, 43);
             selectionTitle = Label(selectionPanel, "", 0, 122, 720, 70, 42);
