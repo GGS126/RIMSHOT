@@ -24,7 +24,9 @@ namespace Rimshot
         private readonly int[] lastHealth = { -1, -1 };
         private readonly float[] damageUntil = new float[2];
         private bool movingSongHasBattle;
-        private bool IsMovingTileSong => !music.Song.SymbolNotes && music.Song.GuideVariant == TileVariant.Original;
+        private bool HasLargeJudgment => music.Song.GuideVariant == TileVariant.LargeJudgment;
+        private bool IsMovingTileSong => !music.Song.SymbolNotes &&
+            (music.Song.GuideVariant == TileVariant.Original || HasLargeJudgment);
         private readonly RhythmNoteShape[] approachOutlines = new RhythmNoteShape[5];
         private readonly RectTransform[] statusFills = new RectTransform[3];
         private readonly Color[] statusColors =
@@ -69,7 +71,16 @@ namespace Rimshot
                 strikeRing.raycastTarget = false;
                 strikeRing.color = CyanTint;
             }
-            tileResult = Label(tilePanel, "", 0f, -63f, 530f, 25f, 23);
+            tileResult = HasLargeJudgment
+                ? Label(tilePanel, "", -165f, -105f, 280f, 54f, 48)
+                : Label(tilePanel, "", 0f, -63f, 530f, 25f, 23);
+            if (HasLargeJudgment)
+            {
+                tileResult.fontStyle = FontStyle.Bold;
+                var outline = tileResult.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                outline.effectColor = new Color32(8, 16, 28, 255);
+                outline.effectDistance = new Vector2(2f, -2f);
+            }
             for (var i = 0; i < tiles.Length; i++)
             {
                 var tile = Rect("Approaching Note", tilePanel, 0f, 0f, 108f, 38f);
@@ -102,7 +113,7 @@ namespace Rimshot
 
         private void AddTileComparisonButtons()
         {
-            var moving = IsMovingTileSong;
+            var moving = IsMovingTileSong && !HasLargeJudgment;
             var ring = MakeButton(pausePanel, "", moving ? -196f : -145f, -187f, moving ? 184f : 266f, () => { }, 43f);
             var mix = MakeButton(pausePanel, "", moving ? 0f : 145f, -187f, moving ? 184f : 266f, () => { }, 43f);
             if (moving)
@@ -133,9 +144,10 @@ namespace Rimshot
             var now = Time.unscaledTime;
             if (now >= tileResultUntil) tileHitMask = 0;
             if (grade != RhythmGrade.Miss) tileHitMask |= 1 << (int)instrument;
-            tileResultUntil = now + .26f;
+            tileResultUntil = now + (HasLargeJudgment ? .55f : .26f);
             tileResult.color = grade == RhythmGrade.Miss ? WarningTint : CyanTint;
-            var feedback = grade == RhythmGrade.Good ? (offset < 0d ? "GOOD · 빠름" : "GOOD · 늦음") :
+            if (HasLargeJudgment && grade == RhythmGrade.Good) tileResult.color = new Color32(255, 222, 137, 255);
+            var feedback = grade == RhythmGrade.Good ? (HasLargeJudgment ? "GOOD" : offset < 0d ? "GOOD · 빠름" : "GOOD · 늦음") :
                 grade == RhythmGrade.Perfect ? "PERFECT" : "MISS";
             SetText(tileResult, feedback);
         }
@@ -160,7 +172,7 @@ namespace Rimshot
             var integrated = music.Song.GuideVariant == TileVariant.IntegratedHud;
             var showStatus = integrated && !paused && music.State == MusicState.Playing;
             var showMovingStatus = movingStatus != null && !paused && music.State == MusicState.Playing &&
-                PlayerSettings.Get(PlayerSettings.Option.TileStatusHud) >= .5f;
+                (HasLargeJudgment || PlayerSettings.Get(PlayerSettings.Option.TileStatusHud) >= .5f);
             tileCanvas.enabled = visible || showStatus || showMovingStatus;
             if (movingStatus != null)
             {
