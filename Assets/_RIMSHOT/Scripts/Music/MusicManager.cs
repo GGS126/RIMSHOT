@@ -21,6 +21,7 @@ namespace Rimshot
 
         private AudioSource audioSource;
         private float baseVolume;
+        private float songGain = 1f;
         private AudioLowPassFilter tileMusicFilter;
         private (SongEventType type, double seconds, int qtePattern)[] timeline = Array.Empty<(SongEventType, double, int)>();
         private int nextEvent;
@@ -130,7 +131,7 @@ namespace Rimshot
         {
             if (tileMusicFilter != null)
                 tileMusicFilter.enabled = song != null && song.TilePlaytest && PlayerSettings.Get(PlayerSettings.Option.TileMix) >= .5f;
-            audioSource.volume = 0.85f * baseVolume * PlayerSettings.Get(PlayerSettings.Option.Music);
+            audioSource.volume = Mathf.Clamp01(0.85f * baseVolume * songGain * PlayerSettings.Get(PlayerSettings.Option.Music));
             var now = AudioSettings.dspTime;
             UpdatePause(now);
             Tick(now);
@@ -140,14 +141,17 @@ namespace Rimshot
         {
             audioSource.Stop();
             audioSource.clip = song.Clip;
+            songGain = song.MusicGain;
             if (song.TilePlaytest && tileMusicFilter == null)
             {
                 tileMusicFilter = gameObject.AddComponent<AudioLowPassFilter>();
-                tileMusicFilter.cutoffFrequency = 4200f;
                 tileMusicFilter.lowpassResonanceQ = 1f;
             }
             if (tileMusicFilter != null)
+            {
+                tileMusicFilter.cutoffFrequency = song.TileMixCutoffHz;
                 tileMusicFilter.enabled = song.TilePlaytest && PlayerSettings.Get(PlayerSettings.Option.TileMix) >= .5f;
+            }
             audioSource.loop = false;
             audioSource.pitch = 1f;
             var clipDuration = (double)song.Clip.samples / song.Clip.frequency;

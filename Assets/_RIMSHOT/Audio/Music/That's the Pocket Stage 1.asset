@@ -451,6 +451,8 @@ MonoBehaviour:
   tilePlaytest: 1
   symbolNotes: 0
   tileVariant: 4
+  musicGainDb: 5
+  tileMixCutoffHz: 14000
   completePerformance: 1
   challenges: []
   overridePerformanceBalance: 0
