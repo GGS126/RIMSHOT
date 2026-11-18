@@ -482,3 +482,4 @@ MonoBehaviour:
   completePerformance: 1
   overrideBoss: 0
   tileVariant: 4
+  focusNextDrum: 1

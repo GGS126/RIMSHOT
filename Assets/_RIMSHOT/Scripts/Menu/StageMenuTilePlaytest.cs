@@ -228,13 +228,7 @@ namespace Rimshot
                 return;
             }
             var count = score.ReadTileCues(tileCues, TileHorizon);
-            var mask = 0;
-            var upcoming = 0;
-            while (upcoming < count && System.Math.Abs(tileCues[upcoming].Seconds - tileCues[0].Seconds) < .001d)
-            {
-                mask |= 1 << (int)tileCues[upcoming].Instrument;
-                upcoming++;
-            }
+            var focusNextDrum = music.Song.FocusNextDrum;
             var approach = count > 0 ? 1f - Mathf.Clamp01((float)(tileCues[0].Seconds / TileHorizon)) : 0f;
             if (showMovingStatus)
             {
@@ -262,7 +256,18 @@ namespace Rimshot
                 ShowNoteRings(0, 0f, false);
                 return;
             }
-            var hitMask = showResult ? tileHitMask : 0;
+            UpdateTileNoteRings(count, approach, showResult, focusNextDrum);
+        }
+
+        private void UpdateTileNoteRings(int count, float approach, bool showResult, bool focusNextDrum)
+        {
+            var mask = 0;
+            for (var i = 0; i < count && System.Math.Abs(tileCues[i].Seconds - tileCues[0].Seconds) < .001d; i++)
+            {
+                mask |= 1 << (int)tileCues[i].Instrument;
+                if (focusNextDrum) break;
+            }
+            var hitMask = !focusNextDrum && showResult ? tileHitMask : 0;
             ShowNoteRings(mask | hitMask, approach, false);
             for (var i = 0; i < noteRings.Length; i++)
             {
@@ -270,7 +275,9 @@ namespace Rimshot
                 if (ring == null || !ring.enabled) continue;
                 var instrument = chartPads[i].Instrument;
                 var hit = (hitMask & (1 << (int)instrument)) != 0;
-                var intensity = hit ? 1f : Mathf.Lerp(.32f, .83f, approach);
+                var intensity = focusNextDrum
+                    ? Mathf.Lerp(.23f, .95f, Mathf.SmoothStep(0f, 1f, approach))
+                    : hit ? 1f : Mathf.Lerp(.32f, .83f, approach);
                 var color = Color.Lerp(PanelTint, hit ? Color.white : DrumPresentation.ColorFor(instrument), intensity);
                 noteTint.SetColor(BaseColor, color);
                 noteTint.SetColor(TintColor, color);

@@ -104,6 +104,8 @@ namespace Rimshot
         public bool SymbolNotes => symbolNotes;
         [SerializeField] private TileVariant tileVariant;
         public TileVariant GuideVariant => tileVariant;
+        [SerializeField] private bool focusNextDrum;
+        public bool FocusNextDrum => focusNextDrum;
         [SerializeField, Range(-12f, 6f)] private float musicGainDb;
         [SerializeField, Range(1000f, 22000f)] private float tileMixCutoffHz = 4200f;
         public float MusicGain => Mathf.Pow(10f, musicGainDb / 20f);
