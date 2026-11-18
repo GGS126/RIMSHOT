@@ -9,6 +9,7 @@ namespace Rimshot
         [SerializeField] private StageScore score;
         private static SongData selectedSong;
         private static bool openSelectorOnLoad;
+        private static string lastPlayedRecordId;
         private SongData[] catalog;
         private int songIndex;
         private RectTransform selectionPanel;
@@ -48,6 +49,8 @@ namespace Rimshot
             if (combatTest != null && combatTest.Clip != null && !catalog.Contains(combatTest))
                 catalog = catalog.Append(combatTest).ToArray();
 #endif
+            var previousIndex = System.Array.FindIndex(catalog, song => song.RecordId == lastPlayedRecordId);
+            if (previousIndex >= 0) songIndex = previousIndex;
             selectionPanel = NewPanel("Song Selection", 850, 535, new Vector3(0, 1.55f, 2.30f), 4);
             Label(selectionPanel, "곡 선택", 0, 212, 750, 58, 43);
             selectionTitle = Label(selectionPanel, "", 0, 122, 720, 70, 42);
@@ -93,6 +96,7 @@ namespace Rimshot
         private void StartSelectedSong()
         {
             selectedSong = catalog[songIndex];
+            lastPlayedRecordId = selectedSong.RecordId;
             navigator.OpenStage();
         }
 
@@ -126,7 +130,7 @@ namespace Rimshot
                 openSelectorOnLoad = true;
                 navigator.OpenMainMenu();
             });
-            MakeButton(resultPanel, "홈으로", 269, -229, 246, navigator.OpenMainMenu);
+            MakeButton(resultPanel, "메인 메뉴", 269, -229, 246, navigator.OpenMainMenu);
             resultPanel.gameObject.SetActive(false);
             score.Finished += ShowResult;
             score.Reset += HideResult;

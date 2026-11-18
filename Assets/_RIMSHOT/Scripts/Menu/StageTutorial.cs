@@ -71,7 +71,7 @@ namespace Rimshot
             if (qte != null) qte.Result -= OnQte;
         }
 
-        private void ResetStep()
+        private void ResetStep(bool retry = false)
         {
             hits = 0;
             instruments.Clear();
@@ -91,7 +91,7 @@ namespace Rimshot
             guide.rotation = showBoss ? Quaternion.Euler(0f, -26f, 0f) : Quaternion.identity;
             guide.localScale = showBoss ? centerScale * .60f : centerScale;
             resetting = false;
-            Refresh();
+            Refresh(retry);
         }
 
         public void Previous()
@@ -119,8 +119,9 @@ namespace Rimshot
             if (battle == null || !battle.CanAcceptInput) return;
             if (pendingStep >= 0)
             {
+                var retry = pendingStep == step;
                 step = pendingStep;
-                ResetStep();
+                ResetStep(retry);
                 return;
             }
             if (step == 6) battle.AdvanceSong(Time.deltaTime);
@@ -165,7 +166,7 @@ namespace Rimshot
             pendingStep = success ? step + 1 : step;
         }
 
-        private void Refresh()
+        private void Refresh(bool retry = false)
         {
             title.text = $"{step + 1} / {Titles.Length}    {Titles[step]}";
             instruction.text = step switch
@@ -175,8 +176,9 @@ namespace Rimshot
                 2 => $"아무 악기나 네 번 연주하세요.  {hits} / 4",
                 3 => $"메트로놈에 맞춰 PERFECT 또는 GOOD을 세 번 내세요.  {hits} / 3",
                 4 => "박자에 맞춰 FLOW를 5 올리세요. 쉬면 FLOW가 줄어듭니다.",
-                5 => "주황색 경고가 뜨면 반격을 준비하세요.\n본게임에서는 예고 뒤 두 박자에 패턴이 나옵니다.",
-                6 => "시간 안에 강조된 악기를 순서대로 치세요.\n틀리면 이 단계부터 다시 시작합니다.",
+                5 => "주황색 예고와 남은 박자를 보며 반격을 준비하세요.\n다음을 누르면 직접 반격을 연습합니다.",
+                6 when retry => "반격 실패 · 같은 패턴을 다시 연습합니다.\n강조된 악기를 순서대로 치세요.",
+                6 => "시간 안에 강조된 악기를 순서대로 치세요.\n패턴을 완료하면 다음 단계로 넘어갑니다.",
                 7 => "FLOW가 90%에 도달하거나 곡의 지정 구간이 오면 피버가 발동합니다.\n타격 효과와 관객 반응이 강해집니다.",
                 _ => "연습을 마쳤습니다. 홈으로를 눌러 첫 화면으로 돌아가세요."
             };

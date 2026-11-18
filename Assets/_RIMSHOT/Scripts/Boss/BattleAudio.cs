@@ -26,7 +26,8 @@ namespace Rimshot
         private void Update()
         {
             if (playedLeadBeat || lastPhase != BattlePhase.Prepare || music == null ||
-                music.State != MusicState.Playing || music.AttackWarningRemaining > music.BeatLength)
+                music.State != MusicState.Playing || music.AttackWarningRemaining > music.BeatLength ||
+                music.AttackWarningRemaining < .12d)
                 return;
             playedLeadBeat = true;
             PlayPatternCue(0.32f);
@@ -87,7 +88,7 @@ namespace Rimshot
                 return;
             lastPhase = battle.Phase;
             if (lastPhase == BattlePhase.Prepare) playedLeadBeat = false;
-            if (lastPhase == BattlePhase.Qte) PlayPatternCue(0.62f);
+            if (lastPhase == BattlePhase.Qte) PlayPatternCue(0.52f);
 
             var clip = battle.Phase switch
             {
@@ -98,8 +99,10 @@ namespace Rimshot
                 BattlePhase.Defeat => ChooseEffect(attack, fantasyDamage),
                 _ => null
             };
-            if (clip != null)
-                source.PlayOneShot(clip, effectVolume * PlayerSettings.Get(PlayerSettings.Option.Sfx));
+            if (clip == null) return;
+            var emphasis = lastPhase == BattlePhase.Prepare ? .82f :
+                battle.Boss == BossState.Attack ? .90f : 1f;
+            source.PlayOneShot(clip, emphasis * effectVolume * PlayerSettings.Get(PlayerSettings.Option.Sfx));
         }
     }
 }

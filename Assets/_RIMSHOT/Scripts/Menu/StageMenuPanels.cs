@@ -41,6 +41,7 @@ namespace Rimshot
             IsTestingDrums = false;
             PerformancePaused = false;
             selectedSong = null;
+            lastPlayedRecordId = null;
             openSelectorOnLoad = false;
         }
 
@@ -209,6 +210,8 @@ namespace Rimshot
             }
         }
 
+        private UnityEngine.UI.Text countdownHeading;
+
         private void BeginResume() => BeginCountdown(restart: false);
 
         private void BeginCountdown(bool restart)
@@ -217,11 +220,12 @@ namespace Rimshot
             if (countdownLabel == null)
             {
                 var panel = NewPanel("Resume Countdown", 340, 245, new Vector3(0, 1.55f, 2f), 4);
-                Label(panel, "곧 다시 시작합니다", 0, 73, 310, 38, 23);
+                countdownHeading = Label(panel, "", 0, 73, 310, 38, 23);
                 countdownLabel = Label(panel, "3", 0, -13, 280, 123, 108);
             }
             pausePanel.gameObject.SetActive(false);
             restartAfterCountdown = restart;
+            countdownHeading.text = restart ? "처음부터 다시 시작" : "이어서 연주";
             countdownRemaining = 3f;
             countdownLabel.text = "3";
             countdownLabel.transform.parent.gameObject.SetActive(true);

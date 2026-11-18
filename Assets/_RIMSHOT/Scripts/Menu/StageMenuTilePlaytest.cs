@@ -20,6 +20,7 @@ namespace Rimshot
         private RectTransform movingFlowFill;
         private UnityEngine.UI.Image movingFlowImage;
         private RectTransform movingHealth;
+        private Text movingBattleCue;
         private readonly UnityEngine.UI.Image[] healthImages = new UnityEngine.UI.Image[2];
         private readonly int[] lastHealth = { -1, -1 };
         private readonly float[] damageUntil = new float[2];
@@ -173,7 +174,10 @@ namespace Rimshot
             var showStatus = integrated && !paused && music.State == MusicState.Playing;
             var showMovingStatus = movingStatus != null && !paused && music.State == MusicState.Playing &&
                 (HasLargeJudgment || PlayerSettings.Get(PlayerSettings.Option.TileStatusHud) >= .5f);
-            tileCanvas.enabled = visible || showStatus || showMovingStatus;
+            var showBattle = movingHealth != null && !paused && music.State == MusicState.Playing &&
+                UpdateMovingBattle();
+            if (movingHealth != null) movingHealth.gameObject.SetActive(showBattle);
+            tileCanvas.enabled = visible || showStatus || showMovingStatus || showBattle;
             if (movingStatus != null)
             {
                 movingStatus.gameObject.SetActive(showMovingStatus);
@@ -188,7 +192,7 @@ namespace Rimshot
             }
             if (!visible)
             {
-                if (showStatus || showMovingStatus)
+                if (showStatus || showMovingStatus || showBattle)
                 {
                     foreach (var tile in tiles) tile.gameObject.SetActive(false);
                     tileResult.enabled = false;
@@ -335,7 +339,11 @@ namespace Rimshot
             }
             if (movingSongHasBattle)
             {
-                movingHealth = Rect("Battle Health", movingStatus, 0f, 0f, 620f, 154f);
+                movingHealth = Rect("Battle Status", tilePanel, 0f, 0f, 620f, 154f);
+                movingBattleCue = Label(movingHealth, "", 0f, 119f, 460f, 38f, 28);
+                movingBattleCue.fontStyle = FontStyle.Bold;
+                movingBattleCue.gameObject.AddComponent<Outline>().effectColor = new Color32(12, 21, 35, 255);
+                movingHealth.gameObject.SetActive(false);
                 for (var i = 0; i < healthImages.Length; i++)
                     healthImages[i] = CreateTileStatusBar(i, i == 0 ? "내 체력" : "보스 체력",
                         i == 0 ? -151f : 151f, 88f, 274f, movingHealth);
@@ -347,23 +355,36 @@ namespace Rimshot
         {
             movingFlowFill.anchorMax = new Vector2(1f, flow.Normalized);
             movingFlowImage.color = music.FeverCueActive ? new Color32(255, 198, 92, 255) : statusColors[2];
-            if (movingHealth == null) return;
+        }
 
+        private bool UpdateMovingBattle()
+        {
             var now = Time.unscaledTime;
             UpdateMovingHealthBar(0, battle.PlayerHp, battle.PlayerMaxHp, now);
             UpdateMovingHealthBar(1, battle.BossHp, battle.BossMaxHp, now);
-            movingHealth.gameObject.SetActive(battle.Phase is BattlePhase.Prepare or BattlePhase.Qte or BattlePhase.Recovery ||
-                now < damageUntil[0] || now < damageUntil[1]);
+            var preparing = battle.Phase == BattlePhase.Prepare;
+            var playerHit = now < damageUntil[0];
+            var counterHit = now < damageUntil[1];
+            var beats = preparing ? Mathf.Max(1, Mathf.CeilToInt((float)(music.AttackWarningRemaining / music.BeatLength))) : 0;
+            movingBattleCue.color = preparing || playerHit ? WarningTint : CyanTint;
+            SetText(movingBattleCue, preparing ? $"공격 예고 · {beats}박 뒤 반격" :
+                playerHit ? "피격" : counterHit ? "반격 성공" : "");
+            return preparing || battle.Phase is BattlePhase.Qte or BattlePhase.Recovery ||
+                playerHit || counterHit || IsLowHealth(battle.PlayerHp, battle.PlayerMaxHp) ||
+                IsLowHealth(battle.BossHp, battle.BossMaxHp);
         }
 
         private void UpdateMovingHealthBar(int index, int current, int maximum, float now)
         {
-            if (lastHealth[index] >= 0 && current < lastHealth[index]) damageUntil[index] = now + .38f;
+            if (lastHealth[index] >= 0 && current < lastHealth[index]) damageUntil[index] = now + .75f;
             lastHealth[index] = current;
             statusFills[index].anchorMax = new Vector2((float)current / Mathf.Max(1, maximum), 1f);
-            var emphasis = Mathf.Clamp01((damageUntil[index] - now) / .38f);
-            healthImages[index].color = Color.Lerp(statusColors[index], Color.white, emphasis * .75f);
+            var emphasis = Mathf.Clamp01((damageUntil[index] - now) / .75f);
+            var tint = IsLowHealth(current, maximum) ? WarningTint : statusColors[index];
+            healthImages[index].color = Color.Lerp(tint, Color.white, emphasis * .75f);
         }
+
+        private static bool IsLowHealth(int current, int maximum) => current > 0 && current <= maximum * .25f;
 
         private void CreateTileStatus()
         {
