@@ -25,7 +25,7 @@ namespace Rimshot
         private readonly int[] lastHealth = { -1, -1 };
         private readonly float[] damageUntil = new float[2];
         private bool movingSongHasBattle;
-        private bool HasLargeJudgment => music.Song.GuideVariant == TileVariant.LargeJudgment;
+        private bool HasLargeJudgment => training || music.Song.GuideVariant == TileVariant.LargeJudgment;
         private bool IsMovingTileSong => !music.Song.SymbolNotes &&
             (music.Song.GuideVariant == TileVariant.Original || HasLargeJudgment);
         private readonly RhythmNoteShape[] approachOutlines = new RhythmNoteShape[5];
@@ -46,15 +46,16 @@ namespace Rimshot
         {
             tilePanel = NewPanel("Tile Playtest", 620, 154, new Vector3(0f, 1.34f, 1.95f), 2);
             tilePanel.localScale = Vector3.one * .0017f;
-            RegisterHud(tilePanel);
+            if (!training) RegisterHud(tilePanel);
             tilePanel.GetComponent<Image>().color = new Color32(8, 21, 36, 148);
             tileCanvas = tilePanel.GetComponent<Canvas>();
             strikeLine = Rect("Strike Line", tilePanel, StrikeX, 0f, 5f, 136f).gameObject.AddComponent<Image>();
             strikeLine.raycastTarget = false;
             strikeLine.color = CyanTint;
-            var variant = music.Song.GuideVariant;
-            var useShapes = music.Song.SymbolNotes || variant is TileVariant.DrumLane or TileVariant.ClosingOutline;
-            if (IsMovingTileSong) CreateMovingStatus();
+            var variant = training ? TileVariant.LargeJudgment : music.Song.GuideVariant;
+            var symbolNotes = !training && music.Song.SymbolNotes;
+            var useShapes = symbolNotes || variant is TileVariant.DrumLane or TileVariant.ClosingOutline;
+            if (!training && IsMovingTileSong) CreateMovingStatus();
             if (variant == TileVariant.IntegratedHud) CreateTileStatus();
             if (variant == TileVariant.DrumLane)
             {
@@ -63,7 +64,7 @@ namespace Rimshot
                 lane.raycastTarget = false;
             }
             if (useShapes) strikeLine.enabled = false;
-            if (music.Song.SymbolNotes || variant == TileVariant.DrumLane)
+            if (symbolNotes || variant == TileVariant.DrumLane)
             {
                 strikeLine.enabled = false;
                 strikeRing = Rect("Strike Ring", tilePanel, StrikeX, SymbolY, 53f, 53f)
@@ -108,8 +109,34 @@ namespace Rimshot
                     }
                 }
             }
+            if (training)
+            {
+                ResetTilePlaytestHud();
+                return;
+            }
             score.TileResolved += OnTileResolved;
             scoreHud.GetComponent<Canvas>().enabled = false;
+        }
+
+        internal void ResetTutorialTiles() => ResetTilePlaytestHud();
+
+        internal void ShowTutorialJudgment(DrumType instrument, RhythmGrade grade, double offsetSeconds) =>
+            OnTileResolved(instrument, grade, offsetSeconds);
+
+        internal void ShowTutorialTiles(DrumType[] pattern, int first, double seconds, double spacing)
+        {
+            var count = 0;
+            for (var i = first; i < pattern.Length && count < tileCues.Length; i++)
+            {
+                var remaining = seconds + (i - first) * spacing;
+                if (remaining > TileHorizon) break;
+                tileCues[count++] = new StageScore.TileCue(pattern[i], remaining);
+            }
+            tileCanvas.enabled = true;
+            strikeLine.color = count > 0 && System.Math.Abs(tileCues[0].Seconds) <= rhythm.PerfectWindowMs / 1000d
+                ? Color.white : CyanTint;
+            UpdateMovingTiles(count);
+            tileResult.enabled = Time.unscaledTime < tileResultUntil;
         }
 
         private void AddTileComparisonButtons()

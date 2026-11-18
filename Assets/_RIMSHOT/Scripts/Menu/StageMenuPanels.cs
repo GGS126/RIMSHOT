@@ -99,7 +99,9 @@ namespace Rimshot
                 var previous = MakeButton(panel, "이전", -272, -77, 245, () => GetComponent<StageTutorial>().Previous());
                 var next = MakeButton(panel, "다음", 0, -77, 245, () => GetComponent<StageTutorial>().Next());
                 MakeButton(panel, "홈으로", 272, -77, 245, navigator.OpenMainMenu);
-                gameObject.AddComponent<StageTutorial>().Initialize(battle, rhythm, flow, qte, metronome, panel, title, instruction, previous, next);
+                CreateTilePlaytestHud();
+                gameObject.AddComponent<StageTutorial>().Initialize(this, battle, rhythm, flow, qte, metronome,
+                    panel, title, instruction, previous, next);
                 return;
             }
             else
