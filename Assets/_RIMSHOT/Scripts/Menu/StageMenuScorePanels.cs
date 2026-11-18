@@ -125,9 +125,10 @@ namespace Rimshot
             resultTitle = Label(resultPanel, "", 0, 246, 805, 88, 36);
             resultStats = Label(resultPanel, "", 0, 26, 800, 326, 31);
             MakeButton(resultPanel, "다시 플레이", -269, -229, 246, battle.Restart);
-            MakeButton(resultPanel, "곡 선택", 0, -229, 246, () =>
+            MakeButton(resultPanel, combatPractice ? "연습 메뉴" : "곡 선택", 0, -229, 246, () =>
             {
-                openSelectorOnLoad = true;
+                openTutorialMenuOnLoad = combatPractice;
+                openSelectorOnLoad = !combatPractice;
                 navigator.OpenMainMenu();
             });
             MakeButton(resultPanel, "메인 메뉴", 269, -229, 246, navigator.OpenMainMenu);
@@ -237,7 +238,7 @@ namespace Rimshot
             playButton.gameObject.SetActive(false);
             var title = reason == SongEndReason.Victory ? "보스 격파" :
                 reason == SongEndReason.Defeat ? "플레이어 패배" : "곡 완료";
-            resultTitle.text = $"{title}\n{music.Song.Title}";
+            resultTitle.text = $"{title}\n{(combatPractice ? "보스전 연습" : music.Song.Title)}";
             var accuracy = score.Accuracy is { } value ? value.ToString("P1") : "—";
             var qteRate = score.QteAttempts == 0 ? "—" : ((float)score.QteSuccess / score.QteAttempts).ToString("P0");
             resultStats.text = $"{score.Score:N0}점    랭크 {score.Rank}    정확도 {accuracy}\n" +

@@ -1902,6 +1902,7 @@ MonoBehaviour:
   flow: {fileID: 0}
   qte: {fileID: 0}
   metronome: {fileID: 1593626513}
+  combatPracticeSong: {fileID: 11400000, guid: 45a66e2157c444f9a7682b2cc838166f, type: 2}
   songs:
   - {fileID: 11400000, guid: 185e56368e1f4d3dafa4a926d32e367f, type: 2}
   - {fileID: 11400000, guid: 7b2334973a344e5f85b9c0d522c4bead, type: 2}

@@ -16,6 +16,12 @@ namespace Rimshot
         [SerializeField] private FlowManager flow;
         [SerializeField] private QteSequence qte;
         [SerializeField] private AudioSource metronome;
+        [SerializeField] private SongData combatPracticeSong;
+
+        private static bool combatPracticeRequested;
+        private static bool openTutorialMenuOnLoad;
+        private bool combatPractice;
+        private RectTransform tutorialMenu;
 
         private StageMenuButton navigator;
         private RectTransform pausePanel;
@@ -36,6 +42,8 @@ namespace Rimshot
         private static void ResetRoute()
         {
             TutorialRequested = false;
+            combatPracticeRequested = false;
+            openTutorialMenuOnLoad = false;
             CalibrationRequested = false;
             IsCalibrating = false;
             IsTestingDrums = false;
@@ -63,7 +71,12 @@ namespace Rimshot
             if (battle != null)
             {
                 TutorialRequested = false;
-                if (!training && !calibration) music.SelectSong(selectedSong);
+                if (!training && !calibration)
+                {
+                    music.SelectSong(selectedSong);
+                    combatPractice = combatPracticeRequested && selectedSong != null && music.Song == selectedSong;
+                }
+                combatPracticeRequested = false;
                 selectedSong = null;
             }
             if (training)
@@ -80,7 +93,7 @@ namespace Rimshot
             if (battle == null)
             {
                 home = playButton.transform.parent.gameObject;
-                MakeButton((RectTransform)home.transform, "튜토리얼", -255, -169, 224, navigator.OpenTutorial);
+                MakeButton((RectTransform)home.transform, "튜토리얼", -255, -169, 224, ShowTutorialMenu);
                 MakeButton((RectTransform)home.transform, "드럼 배치", 0, -169, 224, navigator.OpenDrumSetup);
                 MakeButton((RectTransform)home.transform, "설정", 255, -169, 224, OpenSettings);
                 var hint = home.transform.Find("Input Hint") as RectTransform;
@@ -125,8 +138,40 @@ namespace Rimshot
                 pause.Enable();
             }
             CreateSettings();
-            if (battle == null && openSelectorOnLoad) ShowSongSelection();
+            if (battle == null)
+            {
+                if (openTutorialMenuOnLoad) ShowTutorialMenu();
+                else if (openSelectorOnLoad) ShowSongSelection();
+            }
             if (battle != null && music.enabled) CreateScorePanels();
+        }
+
+        private void ShowTutorialMenu()
+        {
+            openTutorialMenuOnLoad = false;
+            if (tutorialMenu == null)
+            {
+                tutorialMenu = NewPanel("Tutorial Menu", 720, 415, new Vector3(0f, 1.55f, 2.30f), 4);
+                Label(tutorialMenu, "튜토리얼", 0, 141, 640, 62, 42);
+                MakeButton(tutorialMenu, "기본 조작 연습", 0, 43, 480, navigator.OpenTutorial);
+                var practice = MakeButton(tutorialMenu, "보스전 연습", 0, -37, 480, StartCombatPractice);
+                practice.interactable = combatPracticeSong != null && combatPracticeSong.Clip != null;
+                MakeButton(tutorialMenu, "뒤로", 0, -135, 280, () =>
+                {
+                    tutorialMenu.gameObject.SetActive(false);
+                    home.SetActive(true);
+                });
+            }
+            home.SetActive(false);
+            tutorialMenu.gameObject.SetActive(true);
+        }
+
+        private void StartCombatPractice()
+        {
+            if (combatPracticeSong == null || combatPracticeSong.Clip == null) return;
+            selectedSong = combatPracticeSong;
+            combatPracticeRequested = true;
+            navigator.OpenStage();
         }
 
 #if UNITY_EDITOR
