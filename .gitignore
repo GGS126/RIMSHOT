@@ -41,3 +41,8 @@
 # Local Unity Asset Store boss audio
 /Assets/_RIMSHOT/Resources/LocalFantasySfx/
 /Assets/_RIMSHOT/Resources/LocalFantasySfx.meta
+
+# Local asset-review resources (licensed originals and generated test scenes)
+/Assets/Editor/_LocalAssetReview/
+/Assets/Editor/_LocalAssetReview.meta
+/Tools/AssetReview/AssetLab/
