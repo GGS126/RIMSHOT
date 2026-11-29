@@ -1,0 +1,12 @@
+RIMSHOT — Third-party art credits
+
+drum kit — Kroko.blend
+Source: https://sketchfab.com/3d-models/drum-kit-cc07e928ecd74e8c91b48e5a69ad1540
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Modified by RIMSHOT: separated and combined geometry, reoriented/rescaled per
+instrument, new materials, adapted to the existing seven-pad VR drum rig.
+Original stock-image textures were not used. Existing RIMSHOT stands, guidance
+rings, labels, input, sound and haptic systems are retained.
+No endorsement by the original creator is implied.
