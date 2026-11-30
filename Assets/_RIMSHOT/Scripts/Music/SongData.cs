@@ -47,11 +47,15 @@ namespace Rimshot
         public PerformanceMode Mode;
     }
 
+    public enum NoteTechnique { Normal, Soft, Power }
+
     [Serializable]
     public struct SongNote
     {
         [SerializeField, Min(0f)] private float beat;
         [SerializeField] private DrumType instrument;
+        [SerializeField] private NoteTechnique technique;
+        public NoteTechnique Technique => technique;
         public float Beat => beat;
         public DrumType Instrument => instrument;
     }

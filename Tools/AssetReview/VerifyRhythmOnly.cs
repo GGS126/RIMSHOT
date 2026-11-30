@@ -9,7 +9,7 @@ var m=UnityEngine.Object.FindFirstObjectByType<MusicManager>();var menu=UnityEng
 int n=0;void Check(bool ok,string msg){if(!ok)throw new Exception(msg);n++;}object R(object o,string x)=>o.GetType().GetField(x,F).GetValue(o);void Set(object o,string x,object v)=>o.GetType().GetField(x,F).SetValue(o,v);object Call(object o,string x,params object[] a){try{return o.GetType().GetMethod(x,F).Invoke(o,a);}catch(TargetInvocationException e){throw new Exception(x+": "+e.InnerException);}}
 string key="Rimshot.SongBest.v1."+m.Song.RecordId;bool had=PlayerPrefs.HasKey(key);string saved=PlayerPrefs.GetString(key);
 try{
-Check(m.RhythmOnly&&m.Song.Notes.Count==202,"New song data");Check(m.Song.RecordId=="pocket2-rhythm-only-v1","Record isolation");
+Check(m.RhythmOnly&&m.Song.Notes.Count==202,"New song data");Check(m.Song.RecordId=="pocket2-rhythm-technique-v1","Record isolation");
 Call(m,"OnApplicationFocus",true);Call(b,"OnApplicationFocus",true);m.RestartPerformance();
 void Clock(double t){Set(m,"focused",true);Set(m,"scheduledDspTime",0d);Set(m,"scheduledPosition",0d);Set(m,"<State>k__BackingField",MusicState.Scheduled);Call(m,"Tick",t);Call(s,"LateUpdate");Call(menu,"UpdateFallingHud");}
 Clock(0);Check(m.State==MusicState.Playing,"Start");Check(!UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include,FindObjectsSortMode.None).Any(t=>t.name=="PULSE CORE"&&t.gameObject.activeInHierarchy),"Boss still visible");
@@ -27,5 +27,3 @@ m.RestartPerformance();Check(s.Score==0&&s.Combo==0&&s.Perfect==0&&s.Miss==0,"Re
 return new{passed=n,mode=m.Song.Title,apkBuilt=false};
 }finally{if(had)PlayerPrefs.SetString(key,saved);else PlayerPrefs.DeleteKey(key);PlayerPrefs.Save();}
 }}
-
-

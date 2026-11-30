@@ -110,7 +110,14 @@ namespace Rimshot
 #endif
             flashColor = Color.Lerp(baseColor, hitColor, Mathf.Lerp(0.30f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Impact));
             SetColor(flashColor);
-            Hit?.Invoke(new DrumHit(this, stick, speed, hitDspTime, hitPosition, buttonHand));
+            float simulatedDistance = 0f; bool simulated = false;
+#if UNITY_EDITOR
+            simulated = stick == null && UnityEngine.InputSystem.Keyboard.current != null &&
+                UnityEngine.InputSystem.Keyboard.current.leftShiftKey.isPressed;
+            if (simulated) simulatedDistance = .24f;
+#endif
+            Hit?.Invoke(new DrumHit(this, stick, speed, hitDspTime, hitPosition, buttonHand,
+                simulatedDistance, stick == null && (simulated || speed <= 1.4f), simulatedMotion: stick == null));
             return true;
         }
 

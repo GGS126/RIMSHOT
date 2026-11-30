@@ -17,10 +17,31 @@ namespace Rimshot
         [SerializeField, Range(0f, 1f)] private float rankB = .70f;
         [SerializeField, Range(0f, 1f)] private float rankC = .50f;
 
+        [SerializeField, Min(.01f)] private float softMaximumSpeed = 1.4f;
+        [SerializeField, Min(.01f)] private float powerMinimumSpeed = 3.5f;
+        [SerializeField, Min(.01f)] private float powerMinimumTravel = .16f;
+        [SerializeField, Min(0)] private int techniquePoints = 25;
+        public int TechniqueBonus { get; private set; }
+        public int TechniqueSuccess { get; private set; }
+        public NoteTechnique LastTechnique { get; private set; }
+        public bool LastTechniqueSucceeded { get; private set; }
+        public bool EvaluateTechnique(NoteTechnique kind, DrumHit hit)
+        {
+            if (kind == NoteTechnique.Normal) return false;
+#if !UNITY_EDITOR
+            if (hit.SimulatedMotion) return false;
+#endif
+            if (!hit.MotionValid || float.IsNaN(hit.Speed) || float.IsInfinity(hit.Speed) || hit.Speed < 0f || hit.Speed > 8f) return false;
+            return kind == NoteTechnique.Soft ? hit.Speed <= softMaximumSpeed :
+                kind == NoteTechnique.Power && hit.Speed >= powerMinimumSpeed &&
+                !float.IsNaN(hit.SwingDistance) && hit.SwingDistance >= powerMinimumTravel && hit.SwingDistance <= 1f;
+        }
+
         private struct Target
         {
             public double Time;
             public DrumType Instrument;
+            public NoteTechnique Technique;
             public bool Resolved;
             public bool Hit;
         }
@@ -111,7 +132,8 @@ namespace Rimshot
         {
             public readonly DrumType Instrument;
             public readonly double Seconds;
-            public TileCue(DrumType instrument, double seconds) { Instrument = instrument; Seconds = seconds; }
+            public readonly NoteTechnique Technique;
+            public TileCue(DrumType instrument, double seconds, NoteTechnique technique = NoteTechnique.Normal) { Instrument = instrument; Seconds = seconds; Technique = technique; }
         }
 
         internal int ReadTileCues(TileCue[] buffer, double horizon)
@@ -124,7 +146,7 @@ namespace Rimshot
                 ref var target = ref targets[i];
                 var seconds = target.Time - now;
                 if (seconds > horizon) break;
-                if (!target.Resolved) buffer[count++] = new TileCue(target.Instrument, seconds);
+                if (!target.Resolved) buffer[count++] = new TileCue(target.Instrument, seconds, target.Technique);
             }
             return count;
         }
@@ -170,15 +192,16 @@ namespace Rimshot
             var song = music.Song;
             var duration = song == null ? 0d : song.Duration;
             targets = song == null ? Array.Empty<Target>() : song.Notes
-                .Select(n => (Time: song.FirstBeatOffset + n.Beat * 60d / song.Bpm, n.Instrument))
+                .Select(n => (Time: song.FirstBeatOffset + n.Beat * 60d / song.Bpm, n.Instrument, n.Technique))
                 .Where(n => n.Time >= 0d && n.Time < duration &&
                     (!UsesSections || (ModeAt(n.Time - GoodWindow, out _) == PerformanceMode.Challenge &&
                         ModeAt(n.Time + GoodWindow, out _) == PerformanceMode.Challenge)))
-                .Distinct()
+                .GroupBy(n => (n.Time, n.Instrument)).Select(g => g.First())
                 .OrderBy(n => n.Time)
-                .Select(n => new Target { Time = n.Time, Instrument = n.Instrument })
+                .Select(n => new Target { Time = n.Time, Instrument = n.Instrument, Technique = n.Technique })
                 .ToArray();
             Score = Combo = MaxCombo = Perfect = Good = Miss = QteSuccess = QteAttempts = first = 0;
+            TechniqueBonus = TechniqueSuccess = 0; LastTechnique = NoteTechnique.Normal; LastTechniqueSucceeded = false;
             skippedTargets = 0;
             authoredBlockStart = null;
             GrooveBonus = FillBonus = FillVariety = fillMask = 0;
@@ -281,6 +304,9 @@ namespace Rimshot
             var multiplier = 1f + maxComboBonus * Mathf.Clamp01((Combo - 1f) / Mathf.Max(1, comboStep)) +
                 (!music.RhythmOnly && music.FeverCueActive ? feverBonus : 0f);
             Score += Mathf.RoundToInt((perfect ? perfectPoints : goodPoints) * multiplier);
+            LastTechnique = targets[best].Technique;
+            LastTechniqueSucceeded = EvaluateTechnique(LastTechnique, judgment.Hit);
+            if (LastTechniqueSucceeded) { TechniqueSuccess++; TechniqueBonus += techniquePoints; Score += techniquePoints; }
             var grade = perfect ? RhythmGrade.Perfect : RhythmGrade.Good;
             if (UsesSections || music.Song.TilePlaytest)
             {
@@ -454,6 +480,7 @@ namespace Rimshot
                         flow.ApplyAdjustment(-2f);
                         if (crowd != null) crowd.ApplyGrade(RhythmGrade.Miss);
                     }
+                    LastTechnique = targets[first].Technique; LastTechniqueSucceeded = false;
                     Feedback(RhythmGrade.Miss);
                     if (!finished && music.Song.TilePlaytest) TileResolved?.Invoke(targets[first].Instrument, RhythmGrade.Miss, 0d);
                 }

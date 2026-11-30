@@ -245,7 +245,7 @@ namespace Rimshot
             var qteRate = score.QteAttempts == 0 ? "—" : ((float)score.QteSuccess / score.QteAttempts).ToString("P0");
             resultStats.text = $"{score.Score:N0}점    랭크 {score.Rank}    정확도 {accuracy}\n" +
                 $"PERFECT {score.Perfect}    GOOD {score.Good}    MISS {score.Miss}\n" +
-                (music.RhythmOnly ? $"최대 콤보 {score.MaxCombo}\n" :
+                (music.RhythmOnly ? $"최대 콤보 {score.MaxCombo}\n동작 성공 {score.TechniqueSuccess}    동작 보너스 +{score.TechniqueBonus}\n" :
                 $"최대 콤보 {score.MaxCombo}    최고 FLOW {score.PeakFlow:0}\nQTE {score.QteSuccess}/{score.QteAttempts}    성공률 {qteRate}\n") +
                 (score.UsesSections ? $"GROOVE +{score.GrooveBonus}    FILL +{score.FillBonus}\n" : "") +
                 (best ? "최고 기록 갱신" : " ");

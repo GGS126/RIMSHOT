@@ -26,6 +26,29 @@ namespace Rimshot
         private float impactStrength;
 
         private readonly System.Collections.Generic.HashSet<DrumPad> blockedPads = new();
+        private readonly Vector3[] motionSteps = new Vector3[64];
+        private readonly double[] motionTimes = new double[64];
+        private int motionHead, motionCount;
+        public float LastSwingDistance { get; private set; }
+        public bool LastMotionValid { get; private set; }
+        private void ClearMotion() { motionCount = motionHead = 0; LastMotionValid = false; LastSwingDistance = 0f; }
+        private void RecordMotion(Vector3 step, double now)
+        {
+            motionSteps[motionHead] = step; motionTimes[motionHead] = now;
+            motionHead = (motionHead + 1) % 64; motionCount = Mathf.Min(64, motionCount + 1);
+        }
+        private void CaptureMotion(Vector3 normal, double now, float fraction)
+        {
+            var net = Vector3.zero; int count = 0; double oldest = now;
+            for (int i = 0; i < motionCount; i++)
+            {
+                int at = (motionHead - 1 - i + 64) % 64;
+                if (now - motionTimes[at] > .20d) break;
+                net += motionSteps[at] * (i == 0 ? fraction : 1f); oldest = motionTimes[at]; count++;
+            }
+            LastSwingDistance = Mathf.Clamp(-Vector3.Dot(net, normal), 0f, 1f);
+            LastMotionValid = count >= 2 && now - oldest >= .025d;
+        }
         private Vector3 previousTip;
         private Vector3? previousVelocity;
         private double previousTipDspTime;
@@ -84,6 +107,7 @@ namespace Rimshot
         private void ResetStrikeState()
         {
             hasPreviousTip = false;
+            ClearMotion();
             padPoseValid = false;
             previousVelocity = null;
             blockedPads.Clear();
@@ -97,6 +121,7 @@ namespace Rimshot
                 controller == null || !controller.IsTracked || tip == null)
             {
                 hasPreviousTip = false;
+            ClearMotion();
                 return;
             }
 
@@ -120,6 +145,7 @@ namespace Rimshot
                 displacement.sqrMagnitude > travelLimit * travelLimit)
             {
                 previousVelocity = null;
+                ClearMotion();
                 blockedPads.Clear();
                 if (pads != null)
                     foreach (var pad in pads)
@@ -128,6 +154,7 @@ namespace Rimshot
                 return;
             }
 
+            RecordMotion(displacement, sampleTime);
             var velocity = displacement / dt;
             var prior = previousVelocity ?? velocity;
             previousVelocity = velocity;
@@ -191,7 +218,10 @@ namespace Rimshot
             previousDown = Mathf.Clamp(previousDown, currentDown * .62f, currentDown * 1.38f);
             var historyWeight = .33f * Mathf.Exp(-deltaTime / .025f);
             var speed = Mathf.Lerp(currentDown, previousDown, historyWeight);
-            return first.TryPlayHit(speed, this, hitDspTime, Vector3.LerpUnclamped(from, to, earliest));
+            CaptureMotion(normal, Time.unscaledTimeAsDouble, earliest);
+            bool accepted = first.TryPlayHit(speed, this, hitDspTime, Vector3.LerpUnclamped(from, to, earliest));
+            ClearMotion();
+            return accepted;
         }
     }
 }

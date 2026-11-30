@@ -203,12 +203,15 @@ namespace Rimshot
                 var cue=fallingCues[i];float progress=(float)(cue.Seconds/horizon);
                 fallingNotes[i].anchoredPosition=new Vector2(FallingX(cue.Instrument),FallingStrikeY+Mathf.Clamp(progress,-.06f,1)*300);
                 float width=FallingChipWidth(cue.Instrument);
-                fallingNotes[i].sizeDelta=new Vector2(width,26);
-                fallingChipBorders[i].rectTransform.sizeDelta=new Vector2(width-4,20);
+                bool soft = cue.Technique == NoteTechnique.Soft; bool power = cue.Technique == NoteTechnique.Power;
+                fallingNotes[i].sizeDelta=new Vector2(width,power ? 32 : soft ? 15 : 26);
+                fallingChipBorders[i].rectTransform.sizeDelta=new Vector2(width-4,power ? 26 : soft ? 9 : 20);
                 fallingChipGlints[i].rectTransform.sizeDelta=new Vector2(width-8,3);
                 fallingFaces[i].color=new Color32(2,7,14,255);
                 fallingChipBorders[i].color=Color.Lerp(DrumPresentation.ColorFor(cue.Instrument),Color.white,battleInput ? .35f : .12f);
-                SetText(fallingNoteLabels[i],battleInput?"반격":"");
+                if (power) fallingFaces[i].color = new Color32(255,196,75,255);
+                fallingNoteLabels[i].fontSize = power ? 22 : 12;
+                SetText(fallingNoteLabels[i],battleInput ? "반격" : power ? "∧" : soft ? "약" : "");
             }
             if(mask==0&&count>0)mask=1<<(int)fallingCues[0].Instrument;
             if(PlayerSettings.Get(PlayerSettings.Option.TileRing)<.5f)mask=0;
