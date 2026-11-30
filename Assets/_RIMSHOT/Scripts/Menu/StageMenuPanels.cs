@@ -206,6 +206,8 @@ namespace Rimshot
         private void OnDestroy()
         {
             pause?.Dispose();
+            if (score != null) score.TileResolved -= OnTileResolved;
+            if (qte != null) qte.Result -= OnFallingBattleResult;
             DisposeRhythmHud();
             if (paused) PerformancePaused = false;
             if (calibration)

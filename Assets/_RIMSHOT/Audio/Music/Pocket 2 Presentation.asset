@@ -470,7 +470,7 @@ MonoBehaviour:
   performanceSections: []
   tilePlaytest: 1
   symbolNotes: 0
-  tileVariant: 4
+  tileVariant: 5
   focusNextDrum: 1
   musicGainDb: 5
   tileMixCutoffHz: 14000

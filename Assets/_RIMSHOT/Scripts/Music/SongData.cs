@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Rimshot
 {
     public enum SongEventType { BossAttack, Qte, FeverStart, FeverEnd, SongEnd }
-    public enum TileVariant { Original, IntegratedHud, DrumLane, ClosingOutline, LargeJudgment }
+    public enum TileVariant { Original, IntegratedHud, DrumLane, ClosingOutline, LargeJudgment, CentralFalling }
     public enum SongTimeUnit { Seconds, Beats }
 
     public enum SongChallengeKind { Sequence, BeatCounter, ChargeBlock, DualCrash }
