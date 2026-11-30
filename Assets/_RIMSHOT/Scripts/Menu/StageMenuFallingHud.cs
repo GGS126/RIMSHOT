@@ -16,9 +16,23 @@ namespace Rimshot
         private readonly Image[] fallingLanes = new Image[7];
         private readonly Text[] fallingNoteLabels = new Text[32];
         private Text fallingBattle, fallingStats;
-        private Canvas fallingQteCanvas;
+        private Canvas fallingQteCanvas, fallingLegacyBattleCanvas;
         private Image fallingFlow, fallingBoss, fallingHp, fallingRoll;
         private readonly Text[] fallingLaneLabels = new Text[7];
+        private readonly Image[] fallingReceptors = new Image[7];
+        private readonly RectTransform[] fallingBeatLines = new RectTransform[12];
+        private readonly Image[] fallingBeatImages = new Image[12];
+        private readonly Image[] fallingChipGlints = new Image[32];
+        private readonly Image[] fallingChipBorders = new Image[32];
+        private float fallingTextRefresh;
+        private readonly float[] fallingKeyHitUntil = new float[7];
+
+        private static float FallingChipWidth(DrumType type) => type == DrumType.Kick ? 82f :
+            type is DrumType.Crash or DrumType.LeftCrash ? 78f : type == DrumType.HiHat ? 65f : 72f;
+        private static string FallingKeyName(DrumType type) => type switch {
+            DrumType.LeftCrash => "왼심벌", DrumType.Crash => "오른심벌",
+            DrumType.Tom1 => "탐1", DrumType.Tom2 => "탐2", _ => GuideName(type)
+        };
 
         private static float FallingX(DrumType type) => (Array.IndexOf(FallingOrder, type)-3)*86f;
 
@@ -31,20 +45,32 @@ namespace Rimshot
         private void CreateFallingHud()
         {
             tilePanel=NewPanel("Central Falling Lanes",680,530,new Vector3(0f,1.62f,2.05f),2);
-            tilePanel.localScale=Vector3.one*.00165f;
+            tilePanel.localScale=Vector3.one*.00188f;
             RegisterHud(tilePanel);
-            tilePanel.GetComponent<Image>().color=new Color32(7,16,29,100);
+            tilePanel.GetComponent<Image>().color=new Color32(5,11,20,224);
             tileCanvas=tilePanel.GetComponent<Canvas>();
+            FallingImage("Top Accent",tilePanel,0,233,632,3,new Color32(91,204,228,220));
+            FallingImage("Left Frame",tilePanel,-315,22,2,412,new Color32(68,112,141,210));
+            FallingImage("Right Frame",tilePanel,315,22,2,412,new Color32(68,112,141,210));
+            Label(tilePanel,"RIMSHOT  /  LIVE DRUMS",0,249,610,20,15).color=new Color32(131,169,189,255);
             for(int lane=0;lane<7;lane++)
             {
                 float x=(lane-3)*86f;var tint=DrumPresentation.ColorFor(FallingOrder[lane]);
-                fallingLanes[lane]=FallingImage("Lane "+FallingOrder[lane],tilePanel,x,33,80,330,new Color(tint.r,tint.g,tint.b,.08f));
-                FallingImage("Lane Rail",tilePanel,x+42,33,1,330,new Color(1,1,1,.12f));
-                FallingImage("Instrument Key",tilePanel,x,-161,80,37,Color.Lerp(new Color(.02f,.04f,.07f),tint,.48f));
-                fallingLaneLabels[lane]=Label(tilePanel,GuideName(FallingOrder[lane]),x,-161,80,34,17);
+                fallingLanes[lane]=FallingImage("Lane "+FallingOrder[lane],tilePanel,x,33,80,330,Color.Lerp(new Color(.018f,.028f,.045f,.98f),new Color(tint.r,tint.g,tint.b,.98f),.055f));
+                FallingImage("Lane Rail",tilePanel,x+42,33,1,330,new Color(1,1,1,.18f));
+                FallingImage("Instrument Key",tilePanel,x,-161,80,37,new Color32(15,26,42,255));
+                FallingImage("Key Color",tilePanel,x,-179,80,3,tint);
+                fallingReceptors[lane]=FallingImage("Strike Receptor",tilePanel,x,FallingStrikeY,80,9,tint*.8f);
+                fallingLaneLabels[lane]=Label(tilePanel,FallingKeyName(FallingOrder[lane]),x,-160,78,30,20);
+                fallingLaneLabels[lane].resizeTextForBestFit=true;
+                fallingLaneLabels[lane].resizeTextMinSize=16;fallingLaneLabels[lane].resizeTextMaxSize=20;
                 fallingLaneLabels[lane].fontStyle=FontStyle.Bold;
             }
-            strikeLine=FallingImage("Strike Line",tilePanel,0,FallingStrikeY,602,5,CyanTint);
+            for(int i=0;i<fallingBeatLines.Length;i++) {
+                fallingBeatImages[i]=FallingImage("Beat Guide",tilePanel,0,0,602,1,new Color(1,1,1,.1f));
+                fallingBeatLines[i]=fallingBeatImages[i].rectTransform;
+            }
+            strikeLine=FallingImage("Strike Line",tilePanel,0,FallingStrikeY,602,3,new Color32(229,246,255,255));
             tileResult=Label(tilePanel,"",0,-204,540,40,36);tileResult.fontStyle=FontStyle.Bold;
             var outline=tileResult.gameObject.AddComponent<Outline>();outline.effectColor=new Color32(3,9,18,255);outline.effectDistance=new Vector2(2,-2);
             fallingBattle=Label(tilePanel,"",0,-246,630,30,23);fallingBattle.fontStyle=FontStyle.Bold;
@@ -59,21 +85,29 @@ namespace Rimshot
             {
                 fallingFaces[i]=FallingImage("Falling Note",tilePanel,0,0,72,21,Color.white);
                 fallingNotes[i]=fallingFaces[i].rectTransform;
+                fallingChipBorders[i]=FallingImage("Chip Rim",fallingNotes[i],0,0,72,26,new Color32(2,7,14,255));
+                fallingChipGlints[i]=FallingImage("Chip Glint",fallingNotes[i],0,6,68,3,new Color(1,1,1,.82f));
+                FallingImage("Chip Foot",fallingNotes[i],0,-7,68,3,new Color(0,0,0,.45f));
                 fallingNoteLabels[i]=Label(fallingNotes[i],"",0,0,70,21,12);
                 fallingNoteLabels[i].color=new Color32(6,14,25,255);fallingNoteLabels[i].fontStyle=FontStyle.Bold;
                 fallingNotes[i].gameObject.SetActive(false);
             }
             tileResult.transform.SetAsLastSibling();
+            foreach(var entry in hudPanels) {
+                if(entry.panel.name is "Player Status" or "Score and Combo")entry.panel.gameObject.SetActive(false);
+            }
             score.TileResolved+=OnTileResolved;
             if(qte!=null)qte.Result+=OnFallingBattleResult;
             if(scoreHud!=null)scoreHud.GetComponent<Canvas>().enabled=false;
+            fallingLegacyBattleCanvas=GetComponent<Canvas>();
+            if(fallingLegacyBattleCanvas!=null)fallingLegacyBattleCanvas.enabled=false;
             // Reuse the battle feedback audio; its text is rendered next to the lanes below.
             if(qteHud!=null){fallingQteCanvas=qteHud.GetComponent<Canvas>();fallingQteCanvas.enabled=false;}
             var core=GameObject.Find("PULSE CORE");
             if(core!=null)
             {
                 var offset=new GameObject("Boss Visual Above Lanes").transform;
-                offset.SetParent(core.transform.parent,false);offset.localPosition=new Vector3(0,.85f,.9f);
+                offset.SetParent(core.transform.parent,false);offset.localPosition=new Vector3(0,1.05f,.9f);
                 core.transform.SetParent(offset,false);
             }
             ResetTilePlaytestHud();
@@ -81,7 +115,7 @@ namespace Rimshot
 
         private Image FallingMeter(string title,float x,float y,float width,Color color)
         {
-            var track=FallingImage(title,tilePanel,x,y,width,9,new Color32(24,38,56,255));
+            var track=FallingImage(title,tilePanel,x,y,width,9,new Color32(22,35,49,255));
             var fill=FallingImage("Fill",track.transform,0,0,width,9,color);
             fill.rectTransform.anchorMin=Vector2.zero;fill.rectTransform.anchorMax=Vector2.one;
             fill.rectTransform.offsetMin=fill.rectTransform.offsetMax=Vector2.zero;return fill;
@@ -97,13 +131,17 @@ namespace Rimshot
         private void UpdateFallingHud()
         {
             if(fallingQteCanvas!=null)fallingQteCanvas.enabled=false;
+            if(fallingLegacyBattleCanvas!=null)fallingLegacyBattleCanvas.enabled=false;
             bool visible=!paused&&music.State==MusicState.Playing;
             tileCanvas.enabled=visible;
             if(!visible){ShowNoteRings(0,0,false);return;}
             fallingFlow.rectTransform.anchorMax=new Vector2(flow.Normalized,1);
             fallingHp.rectTransform.anchorMax=new Vector2((float)battle.PlayerHp/Mathf.Max(1,battle.PlayerMaxHp),1);
             fallingBoss.rectTransform.anchorMax=new Vector2((float)battle.BossHp/Mathf.Max(1,battle.BossMaxHp),1);
-            SetText(fallingStats,$"FLOW {flow.Current:0}   ·   내 HP {battle.PlayerHp}   ·   보스 {battle.BossHp}   ·   {score.Score:N0}점  {score.Combo} COMBO");
+            if(Time.unscaledTime>=fallingTextRefresh) {
+                fallingTextRefresh=Time.unscaledTime+.1f;
+                SetText(fallingStats,$"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
+            }
             int count=0,mask=0;double horizon=FallingHorizon;
             var authored=qte!=null?qte.Authored:null;
             bool battleInput=authored!=null&&(qte.HasPreview||qte.IsActive);
@@ -121,6 +159,7 @@ namespace Rimshot
                 }
                 else if(authored.Kind==SongChallengeKind.DualCrash)
                 {
+                    mask=(1<<(int)DrumType.LeftCrash)|(1<<(int)DrumType.Crash);
                     double beat=authored.Notes!=null&&authored.Notes.Length>0?authored.Notes[0].Beat:0;
                     double remaining=qte.CueTime((float)beat)-music.Position;
                     fallingCues[count++]=new StageScore.TileCue(DrumType.LeftCrash,remaining);
@@ -139,11 +178,16 @@ namespace Rimshot
                 SetText(fallingBattle,battle.Phase==BattlePhase.Prepare?$"공격 예고":battle.Phase==BattlePhase.Recovery?"연주로 복귀":"판정선에 닿을 때 타격");
                 fallingBattle.color=battle.Phase==BattlePhase.Prepare?WarningTint:CyanTint;
             }
+            int nextLaneMask=mask!=0?mask:count>0?1<<(int)fallingCues[0].Instrument:0;
             for(int lane=0;lane<7;lane++)
             {
-                var tint=DrumPresentation.ColorFor(FallingOrder[lane]);bool roll=(mask&(1<<(int)FallingOrder[lane]))!=0;
-                fallingLanes[lane].color=new Color(tint.r,tint.g,tint.b,roll ? .24f : .08f);
+                var tint=DrumPresentation.ColorFor(FallingOrder[lane]);bool roll=(nextLaneMask&(1<<(int)FallingOrder[lane]))!=0;
+                bool hit=Time.unscaledTime<fallingKeyHitUntil[lane];
+                fallingLanes[lane].color=Color.Lerp(new Color(.018f,.028f,.045f,.98f),new Color(tint.r,tint.g,tint.b,.98f),roll ? .22f : .055f);
+                fallingReceptors[lane].color=hit?Color.white:Color.Lerp(tint*.65f,tint,roll ? .8f : .2f);
+                fallingLaneLabels[lane].color=hit?Color.white:Color.Lerp(Color.white,tint,.25f);
             }
+            UpdateFallingBeatLines(horizon,battleInput);
             for(int i=0;i<fallingNotes.Length;i++)
             {
                 bool show=i<count&&fallingCues[i].Seconds<=horizon&&fallingCues[i].Seconds>=-.18;
@@ -151,14 +195,42 @@ namespace Rimshot
                 if(!show)continue;
                 var cue=fallingCues[i];float progress=(float)(cue.Seconds/horizon);
                 fallingNotes[i].anchoredPosition=new Vector2(FallingX(cue.Instrument),FallingStrikeY+Mathf.Clamp(progress,-.06f,1)*300);
-                fallingFaces[i].color=Color.Lerp(DrumPresentation.ColorFor(cue.Instrument),Color.white,battleInput ? .25f : .08f);
+                float width=FallingChipWidth(cue.Instrument);
+                fallingNotes[i].sizeDelta=new Vector2(width,26);
+                fallingChipBorders[i].rectTransform.sizeDelta=new Vector2(width-4,20);
+                fallingChipGlints[i].rectTransform.sizeDelta=new Vector2(width-8,3);
+                fallingFaces[i].color=new Color32(2,7,14,255);
+                fallingChipBorders[i].color=Color.Lerp(DrumPresentation.ColorFor(cue.Instrument),Color.white,battleInput ? .35f : .12f);
                 SetText(fallingNoteLabels[i],battleInput?"반격":"");
             }
             if(mask==0&&count>0)mask=1<<(int)fallingCues[0].Instrument;
             if(PlayerSettings.Get(PlayerSettings.Option.TileRing)<.5f)mask=0;
             ShowNoteRings(mask,count>0?1-Mathf.Clamp01((float)(fallingCues[0].Seconds/horizon)):.7f,false);
-            strikeLine.color=battleInput?WarningTint:count>0&&Math.Abs(fallingCues[0].Seconds)<.06?Color.white:CyanTint;
+            strikeLine.color=battleInput?WarningTint:new Color32(229,246,255,255);
             tileResult.enabled=Time.unscaledTime<tileResultUntil&&PlayerSettings.Get(PlayerSettings.Option.HudJudgment)>=.5f;
+        }
+
+        private void OnFallingKeyHit(DrumType type,RhythmGrade grade,float now)
+        {
+            int lane=Array.IndexOf(FallingOrder,type);
+            if(lane>=0&&grade!=RhythmGrade.Miss)fallingKeyHitUntil[lane]=now+.14f;
+        }
+
+        private void UpdateFallingBeatLines(double horizon,bool battleInput)
+        {
+            double beatLength=music.BeatLength;
+            double visualTime=music.Position-(battleInput?0d:PlayerSettings.Get(PlayerSettings.Option.Timing)/1000d);
+            int first=(int)Math.Ceiling((visualTime-music.Song.FirstBeatOffset)/beatLength);
+            for(int i=0;i<fallingBeatLines.Length;i++) {
+                int beat=first+i;double remaining=music.Song.FirstBeatOffset+beat*beatLength-visualTime;
+                bool visible=remaining>=0&&remaining<=horizon;
+                fallingBeatLines[i].gameObject.SetActive(visible);
+                if(!visible)continue;
+                fallingBeatLines[i].anchoredPosition=new Vector2(0,FallingStrikeY+(float)(remaining/horizon)*300);
+                bool measure=beat%4==0;
+                fallingBeatImages[i].color=new Color(.64f,.76f,.86f,measure ? .29f : .10f);
+                fallingBeatLines[i].sizeDelta=new Vector2(602,measure?2:1);
+            }
         }
     }
 }

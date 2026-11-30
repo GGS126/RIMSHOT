@@ -171,6 +171,7 @@ namespace Rimshot
         private void OnTileResolved(DrumType instrument, RhythmGrade grade, double offset)
         {
             var now = Time.unscaledTime;
+            if (fallingNotes != null) OnFallingKeyHit(instrument, grade, now);
             if (now >= tileResultUntil) tileHitMask = 0;
             if (grade != RhythmGrade.Miss) tileHitMask |= 1 << (int)instrument;
             tileResultUntil = now + (HasLargeJudgment ? .55f : .26f);
