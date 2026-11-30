@@ -36,6 +36,13 @@ namespace Rimshot
         private bool connected;
 
         public SongData Song => song;
+        public bool RhythmOnly => song != null && song.RhythmOnly;
+        public void RestartPerformance()
+        {
+            // Legacy listeners still use this reset signal; no combat timer runs in rhythm mode.
+            if (battle != null) battle.Restart();
+            if (RhythmOnly) RestartSong();
+        }
         public MusicState State { get; private set; }
         public double Position => position;
         public double Duration { get; private set; }
@@ -79,15 +86,16 @@ namespace Rimshot
 
         private void Connect()
         {
-            if (battle == null || song == null || song.Clip == null || rhythm == null || flow == null)
+            if (song == null || song.Clip == null || rhythm == null || flow == null || battle == null)
                 return;
             focused = Application.isFocused;
             connected = true;
             rhythm.UsesPerformanceRules = song.TilePlaytest || song.PerformanceSections.Count > 0;
             battle.SetSongMode(true, song.CompletePerformance);
             if (song.BossSettings is { } settings) battle.ConfigureSong(settings);
-            battle.Restarted += RestartSong;
-            battle.Restart();
+            if (!RhythmOnly) battle.Restarted += RestartSong;
+            RestartPerformance();
+            if (RhythmOnly) flow.SetRhythmActive(false);
         }
 
         private void OnDisable()
@@ -218,7 +226,7 @@ namespace Rimshot
                 }
                 SetTransportGate(true);
             }
-            if (State != MusicState.Playing || FinishIfBattleEnded())
+            if (State != MusicState.Playing || (!RhythmOnly && FinishIfBattleEnded()))
                 return;
 
             var target = Math.Min(Duration, Math.Max(position, scheduledPosition + now - scheduledDspTime));
@@ -227,15 +235,17 @@ namespace Rimshot
                 var cue = timeline[nextEvent++];
                 if (cue.seconds >= Duration && cue.type != SongEventType.SongEnd)
                     break;
-                AdvanceBattle(cue.seconds, cue.type == SongEventType.SongEnd);
-                if (State != MusicState.Playing || FinishIfBattleEnded())
+                if (RhythmOnly) position = Math.Max(position, cue.seconds);
+                else AdvanceBattle(cue.seconds, cue.type == SongEventType.SongEnd);
+                if (State != MusicState.Playing || (!RhythmOnly && FinishIfBattleEnded()))
                     return;
                 Dispatch(cue.type, cue.qtePattern);
             }
-            if (State != MusicState.Playing || FinishIfBattleEnded())
+            if (State != MusicState.Playing || (!RhythmOnly && FinishIfBattleEnded()))
                 return;
-            AdvanceBattle(target, target >= Duration);
-            if (State == MusicState.Playing && !FinishIfBattleEnded() && position >= Duration)
+            if (RhythmOnly) position = Math.Max(position, target);
+            else AdvanceBattle(target, target >= Duration);
+            if (State == MusicState.Playing && (RhythmOnly || !FinishIfBattleEnded()) && position >= Duration)
                 Dispatch(SongEventType.SongEnd);
         }
 
@@ -258,6 +268,7 @@ namespace Rimshot
 
         private void Dispatch(SongEventType type, int qtePattern = 0)
         {
+            if (RhythmOnly && type != SongEventType.SongEnd) return;
             switch (type)
             {
                 case SongEventType.BossAttack:
@@ -279,7 +290,7 @@ namespace Rimshot
                     break;
 
                 case SongEventType.SongEnd:
-                    Finish(battle.BossHp == 0 ? SongEndReason.Victory :
+                    Finish(RhythmOnly ? SongEndReason.Completed : battle.BossHp == 0 ? SongEndReason.Victory :
                         battle.PlayerHp == 0 ? SongEndReason.Defeat : SongEndReason.Completed);
                     EventFired?.Invoke(type);
                     return;

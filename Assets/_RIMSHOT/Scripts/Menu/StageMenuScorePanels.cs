@@ -49,6 +49,8 @@ namespace Rimshot
             if (combatTest != null && combatTest.Clip != null && !catalog.Contains(combatTest))
                 catalog = catalog.Append(combatTest).ToArray();
 #endif
+            var rhythmSong = Resources.Load<SongData>("Music/Pocket Rhythm");
+            if (rhythmSong != null && !catalog.Contains(rhythmSong)) catalog = catalog.Append(rhythmSong).ToArray();
             var previousIndex = System.Array.FindIndex(catalog, song => song.RecordId == lastPlayedRecordId);
             if (previousIndex >= 0) songIndex = previousIndex;
             selectionPanel = NewPanel("Song Selection", 850, 535, new Vector3(0, 1.55f, 2.30f), 4);
@@ -124,7 +126,7 @@ namespace Rimshot
             resultPanel.localScale *= .87f;
             resultTitle = Label(resultPanel, "", 0, 246, 805, 88, 36);
             resultStats = Label(resultPanel, "", 0, 26, 800, 326, 31);
-            MakeButton(resultPanel, "다시 플레이", -269, -229, 246, battle.Restart);
+            MakeButton(resultPanel, "다시 플레이", -269, -229, 246, music.RestartPerformance);
             MakeButton(resultPanel, combatPractice ? "연습 메뉴" : "곡 선택", 0, -229, 246, () =>
             {
                 openTutorialMenuOnLoad = combatPractice;
@@ -243,8 +245,8 @@ namespace Rimshot
             var qteRate = score.QteAttempts == 0 ? "—" : ((float)score.QteSuccess / score.QteAttempts).ToString("P0");
             resultStats.text = $"{score.Score:N0}점    랭크 {score.Rank}    정확도 {accuracy}\n" +
                 $"PERFECT {score.Perfect}    GOOD {score.Good}    MISS {score.Miss}\n" +
-                $"최대 콤보 {score.MaxCombo}    최고 FLOW {score.PeakFlow:0}\n" +
-                $"QTE {score.QteSuccess}/{score.QteAttempts}    성공률 {qteRate}\n" +
+                (music.RhythmOnly ? $"최대 콤보 {score.MaxCombo}\n" :
+                $"최대 콤보 {score.MaxCombo}    최고 FLOW {score.PeakFlow:0}\nQTE {score.QteSuccess}/{score.QteAttempts}    성공률 {qteRate}\n") +
                 (score.UsesSections ? $"GROOVE +{score.GrooveBonus}    FILL +{score.FillBonus}\n" : "") +
                 (best ? "최고 기록 갱신" : " ");
             resultPanel.gameObject.SetActive(true);

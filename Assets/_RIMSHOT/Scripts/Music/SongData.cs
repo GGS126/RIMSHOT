@@ -100,6 +100,8 @@ namespace Rimshot
         [SerializeField] private PerformanceSection[] performanceSections;
         [SerializeField] private bool tilePlaytest;
         public bool TilePlaytest => tilePlaytest;
+        [SerializeField] private bool rhythmOnly;
+        public bool RhythmOnly => rhythmOnly;
         [SerializeField] private bool symbolNotes;
         public bool SymbolNotes => symbolNotes;
         [SerializeField] private TileVariant tileVariant;

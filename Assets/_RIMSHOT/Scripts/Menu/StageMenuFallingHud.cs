@@ -104,11 +104,18 @@ namespace Rimshot
             // Reuse the battle feedback audio; its text is rendered next to the lanes below.
             if(qteHud!=null){fallingQteCanvas=qteHud.GetComponent<Canvas>();fallingQteCanvas.enabled=false;}
             var core=GameObject.Find("PULSE CORE");
-            if(core!=null)
+            if(core!=null && music.RhythmOnly) core.SetActive(false);
+            if(core!=null && !music.RhythmOnly)
             {
                 var offset=new GameObject("Boss Visual Above Lanes").transform;
                 offset.SetParent(core.transform.parent,false);offset.localPosition=new Vector3(0,1.05f,.9f);
                 core.transform.SetParent(offset,false);
+            }
+            if (music.RhythmOnly)
+            {
+                fallingFlow.transform.parent.gameObject.SetActive(false);
+                fallingHp.transform.parent.gameObject.SetActive(false);
+                fallingBoss.transform.parent.gameObject.SetActive(false);
             }
             ResetTilePlaytestHud();
         }
@@ -140,7 +147,7 @@ namespace Rimshot
             fallingBoss.rectTransform.anchorMax=new Vector2((float)battle.BossHp/Mathf.Max(1,battle.BossMaxHp),1);
             if(Time.unscaledTime>=fallingTextRefresh) {
                 fallingTextRefresh=Time.unscaledTime+.1f;
-                SetText(fallingStats,$"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
+                SetText(fallingStats,music.RhythmOnly ? $"{score.Score:N0}점   ·   {score.Combo} COMBO   ·   {music.Position:0} / {music.Duration:0}초" : $"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
             }
             int count=0,mask=0;double horizon=FallingHorizon;
             var authored=qte!=null?qte.Authored:null;

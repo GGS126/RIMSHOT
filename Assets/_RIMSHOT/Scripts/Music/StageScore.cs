@@ -50,7 +50,7 @@ namespace Rimshot
         public int FillVariety { get; private set; }
         public float? FillEnergy => music.Song.PerformanceBalance is { } balance
             ? (FillBonus - sectionFillStartBonus) / (float)Mathf.Max(1, balance.FillSectionCap) : null;
-        public bool UsesSections => music.Song != null && music.Song.PerformanceSections.Count != 0;
+        public bool UsesSections => music.Song != null && !music.RhythmOnly && music.Song.PerformanceSections.Count != 0;
         public PerformanceMode Mode => qte.IsActive || battle.Phase == BattlePhase.Recovery
             ? PerformanceMode.BossQte : ModeAt(music.Position, out _);
 
@@ -279,12 +279,12 @@ namespace Rimshot
             Combo++;
             MaxCombo = Mathf.Max(MaxCombo, Combo);
             var multiplier = 1f + maxComboBonus * Mathf.Clamp01((Combo - 1f) / Mathf.Max(1, comboStep)) +
-                (music.FeverCueActive ? feverBonus : 0f);
+                (!music.RhythmOnly && music.FeverCueActive ? feverBonus : 0f);
             Score += Mathf.RoundToInt((perfect ? perfectPoints : goodPoints) * multiplier);
             var grade = perfect ? RhythmGrade.Perfect : RhythmGrade.Good;
             if (UsesSections || music.Song.TilePlaytest)
             {
-                flow.ApplyAdjustment(perfect ? 2f : 0.75f);
+                if (!music.RhythmOnly) flow.ApplyAdjustment(perfect ? 2f : 0.75f);
                 if (crowd != null)
                 {
                     crowd.ApplyGrade(grade);
@@ -489,7 +489,7 @@ namespace Rimshot
 
         private void OnQte(bool success)
         {
-            if (finished || music.State != MusicState.Playing) return;
+            if (finished || music.RhythmOnly || music.State != MusicState.Playing) return;
             QteAttempts++;
             if (!success) return;
             QteSuccess++;

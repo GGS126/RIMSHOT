@@ -62,7 +62,7 @@ namespace Rimshot
 
         public bool TryActivate()
         {
-            if (!isActiveAndEnabled || IsActive || music == null || battle == null ||
+            if (!isActiveAndEnabled || IsActive || music == null || music.RhythmOnly || battle == null ||
                 battle.IsFinished || music.State != MusicState.Playing || music.Position < nextActivation ||
                 (blockedAtPosition && music.Position == lastTimelineEnd))
                 return false;

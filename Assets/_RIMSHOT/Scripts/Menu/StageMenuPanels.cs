@@ -286,7 +286,7 @@ namespace Rimshot
             if (countdownRemaining <= 0f)
             {
                 countdownLabel.transform.parent.gameObject.SetActive(false);
-                if (restartAfterCountdown) battle.Restart();
+                if (restartAfterCountdown) music.RestartPerformance();
                 Resume();
                 return;
             }
