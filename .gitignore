@@ -46,3 +46,7 @@
 /Assets/Editor/_LocalAssetReview/
 /Assets/Editor/_LocalAssetReview.meta
 /Tools/AssetReview/AssetLab/
+
+# Locally owned Asset Store environment art; never redistribute the source resources
+/Assets/_RIMSHOT/Resources/LocalStageArt/
+/Assets/_RIMSHOT/Resources/LocalStageArt.meta

@@ -342,7 +342,7 @@ namespace Rimshot
             MakeButton(settingsPanel, "뒤로", -260, -258, 220, CloseSettings);
             MakeButton(settingsPanel, "타격 설정", 0, -258, 220, OpenStrikeSettings);
             MakeButton(settingsPanel, "HUD 설정", 260, -258, 220, OpenHudSettings);
-            Label(settingsPanel, "드럼 모델: Kroko.blend · CC BY 4.0 · RIMSHOT 수정", 0, -300, 790, 26, 18);
+            Label(settingsPanel, "드럼 Kroko.blend · 스피커 radioape · CC BY 4.0 (수정)", 0, -300, 790, 26, 18);
             settingsPanel.gameObject.SetActive(false);
         }
 

@@ -10,3 +10,18 @@ instrument, new materials, adapted to the existing seven-pad VR drum rig.
 Original stock-image textures were not used. Existing RIMSHOT stands, guidance
 rings, labels, input, sound and haptic systems are retained.
 No endorsement by the original creator is implied.
+
+Lowpoly Audio Speaker — radioape
+Source: https://sketchfab.com/3d-models/lowpoly-audio-speaker-06d97e02d50a41d397853d729a60bdbc
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Modified by RIMSHOT: baked mesh, resized/reoriented, new URP material, converted
+normal map and packed metallic/smoothness. No endorsement implied.
+
+Metal Plate — Rob Tuytel / Poly Haven
+Source: https://polyhaven.com/a/metal_plate
+License: CC0 — https://creativecommons.org/publicdomain/zero/1.0/
+1K maps adapted to a URP stage floor material.
+
+Abandoned Factory Buildings - Day/Night Scene — ScansFactory
+Locally licensed Unity Asset Store art. Selected LOD2 geometry and textures only.
+Raw and derived licensed factory resources are excluded from the public repository.
