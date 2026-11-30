@@ -44,12 +44,21 @@ namespace Rimshot
         private DrumHand[] rollHands = Array.Empty<DrumHand>();
         private int[] rollSteps = Array.Empty<int>();
 
+        public int LiftHits { get; private set; }
+        public int LiftPairs { get; private set; }
+        private LiftGesture liftGesture;
+        private int[] liftMasks = Array.Empty<int>();
+        private double[] liftFirstHit = Array.Empty<double>();
+        public string LiftHint { get; private set; } = "";
+
         private struct Target
         {
             public double Time;
             public DrumType Instrument;
             public NoteTechnique Technique;
             public int RollId, RollStep;
+            public int LiftId;
+            public DrumHand RequiredHand;
             public double NextRollTime;
             public bool Resolved;
             public bool Hit;
@@ -175,6 +184,8 @@ namespace Rimshot
             flow = meter;
             qte = sequence;
             crowd = FindFirstObjectByType<CrowdHype>();
+            liftGesture = GetComponent<LiftGesture>();
+            if (liftGesture == null) liftGesture = gameObject.AddComponent<LiftGesture>();
             rhythm.Judged += OnJudged;
             battle.Restarted += ResetScore;
             battle.Changed += TrackAuthoredBlock;
@@ -208,9 +219,12 @@ namespace Rimshot
                         ModeAt(n.Time + GoodWindow, out _) == PerformanceMode.Challenge)))
                 .GroupBy(n => (n.Time, n.Instrument)).Select(g => g.First())
                 .OrderBy(n => n.Time)
-                .Select(n => new Target { Time = n.Time, Instrument = n.Instrument, Technique = n.Technique, RollId = -1 })
+                .Select(n => new Target { Time = n.Time, Instrument = n.Instrument, Technique = n.Technique is NoteTechnique.Roll or NoteTechnique.Lift ? NoteTechnique.Normal : n.Technique, RollId = -1, LiftId = -1 })
                 .ToArray();
             BuildRollTargets(song, duration);
+            BuildLiftTargets(song, duration);
+            LiftHits = LiftPairs = 0; LiftHint = "";
+            liftGesture?.ResetGesture();
             Score = Combo = MaxCombo = Perfect = Good = Miss = QteSuccess = QteAttempts = first = 0;
             RollHits = RollAlternations = RollBonus = 0;
             TechniqueBonus = TechniqueSuccess = 0; LastTechnique = NoteTechnique.Normal; LastTechniqueSucceeded = false;
@@ -250,10 +264,46 @@ namespace Rimshot
                 generated.RemoveAll(t => t.Time >= start - GoodWindow && t.Time <= end + GoodWindow);
                 for (int i = 0; i < roll.Hits; i++)
                     generated.Add(new Target { Time = start + i * step, Instrument = roll.Instrument,
-                        Technique = NoteTechnique.Roll, RollId = id, RollStep = i,
+                        Technique = NoteTechnique.Roll, RollId = id, RollStep = i, LiftId = -1,
                         NextRollTime = i + 1 < roll.Hits ? start + (i + 1) * step : -1d });
             }
             targets = generated.OrderBy(t => t.Time).ToArray();
+        }
+
+        private void BuildLiftTargets(SongData song, double duration)
+        {
+            int count = song != null && song.RhythmOnly ? song.Lifts.Count : 0;
+            liftMasks = new int[count]; liftFirstHit = new double[count];
+            var list = new System.Collections.Generic.List<Target>(targets);
+            for (int id = 0; id < count; id++)
+            {
+                var lift = song.Lifts[id];
+                if (!float.IsFinite(lift.Beat) || !float.IsFinite(lift.LeadBeats) || lift.Beat < 0 || lift.LeadBeats < 1 || lift.LeadBeats > 16) continue;
+                double time = song.FirstBeatOffset + lift.Beat * music.BeatLength;
+                double start = time - lift.LeadBeats * music.BeatLength;
+                if (start < 0 || time + GoodWindow >= duration || list.Exists(t => (t.RollId >= 0 || t.LiftId >= 0) && t.Time >= start-GoodWindow && t.Time <= time+GoodWindow)) continue;
+                list.RemoveAll(t => t.Time >= start-GoodWindow && t.Time <= time+GoodWindow);
+                list.Add(new Target { Time=time, Instrument=DrumType.LeftCrash, Technique=NoteTechnique.Lift, RollId=-1, LiftId=id, RequiredHand=DrumHand.Left });
+                list.Add(new Target { Time=time, Instrument=DrumType.Crash, Technique=NoteTechnique.Lift, RollId=-1, LiftId=id, RequiredHand=DrumHand.Right });
+            }
+            targets = list.OrderBy(t => t.Time).ToArray();
+        }
+
+        private void UpdateLiftPreparation()
+        {
+            if (liftGesture == null) return;
+            int id=-1; double target=0;
+            if (music.RhythmOnly && !finished)
+                for (int i=first; i<targets.Length; i++)
+                {
+                    var t=targets[i]; if (t.LiftId<0 || t.Resolved) continue;
+                    var data=music.Song.Lifts[t.LiftId];
+                    if (music.Position >= t.Time-data.LeadBeats*music.BeatLength && music.Position <= t.Time+GoodWindow)
+                    {id=t.LiftId; target=t.Time; break;}
+                }
+            liftGesture.Tick(id,target,music.Position,music.State==MusicState.Playing,GoodWindow);
+            LiftHint=id<0 ? "" : liftGesture.Ready ? "준비 완료" : "양손을 정면으로 들어 준비";
+            if (liftGesture.Ready && id>=0) LiftHint="준비 완료 · 화살표가 판정선에 닿을 때 양쪽 크래시";
         }
 
         private double TimingOffset => PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
@@ -288,6 +338,7 @@ namespace Rimshot
 
         private void LateUpdate()
         {
+            UpdateLiftPreparation();
             if (music != null && music.State == MusicState.Playing)
             {
                 if (authoredBlockStart is { } start)
@@ -344,6 +395,17 @@ namespace Rimshot
             Score += Mathf.RoundToInt((perfect ? perfectPoints : goodPoints) * multiplier);
             LastTechnique = targets[best].Technique;
             LastTechniqueSucceeded = EvaluateTechnique(LastTechnique, judgment.Hit);
+            if (LastTechnique == NoteTechnique.Lift)
+            {
+                var target = targets[best]; int handBit = target.RequiredHand == DrumHand.Left ? 1 : 2;
+                LastTechniqueSucceeded = liftGesture.CanScore(target.LiftId, target.RequiredHand, judgment.Hit);
+                if (LastTechniqueSucceeded && (liftMasks[target.LiftId] & handBit) == 0)
+                {
+                    if (liftMasks[target.LiftId] == 0) liftFirstHit[target.LiftId] = hit;
+                    liftMasks[target.LiftId] |= handBit; LiftHits++;
+                    if (liftMasks[target.LiftId] == 3 && Math.Abs(hit-liftFirstHit[target.LiftId]) <= .12d) LiftPairs++;
+                }
+            }
             if (LastTechnique == NoteTechnique.Roll)
             {
                 var target = targets[best]; var hand = judgment.Hit.Hand; RollHits++;

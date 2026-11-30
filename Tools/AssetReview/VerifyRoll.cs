@@ -2,7 +2,7 @@ using System;using System.Linq;using System.Reflection;using UnityEngine;using R
 public static class VerifyRoll {public static object Run(){const BindingFlags F=BindingFlags.NonPublic|BindingFlags.Instance;int n=0;void Check(bool ok,string why){if(!ok)throw new Exception(why);n++;}object Call(object o,string name,params object[] a)=>o.GetType().GetMethod(name,F).Invoke(o,a);void Set(object o,string name,object v)=>o.GetType().GetField(name,F).SetValue(o,v);
 var m=UnityEngine.Object.FindFirstObjectByType<MusicManager>();var s=UnityEngine.Object.FindFirstObjectByType<StageScore>();var b=UnityEngine.Object.FindFirstObjectByType<BossBattle>();var menu=UnityEngine.Object.FindFirstObjectByType<StageMenuPanels>();
 string key="Rimshot.SongBest.v1."+m.Song.RecordId;bool had=PlayerPrefs.HasKey(key);string saved=PlayerPrefs.GetString(key);
-try{Check(m.Song.Rolls.Count==2,"Roll data");Check(m.Song.RecordId=="pocket2-rhythm-roll-v1","Record isolation");
+try{Check(m.Song.Rolls.Count==2,"Roll data");Check(m.Song.RecordId=="pocket2-rhythm-lift-v1","Record isolation");
 void Reset(){Call(m,"OnApplicationFocus",true);Call(b,"OnApplicationFocus",true);m.RestartPerformance();Set(m,"focused",true);Set(m,"scheduledDspTime",0d);Set(m,"scheduledPosition",0d);Set(m,"<State>k__BackingField",MusicState.Scheduled);}
 void Clock(double t){Call(m,"Tick",t);Call(s,"LateUpdate");Call(menu,"UpdateFallingHud");}
 Reset();var targets=(Array)s.GetType().GetField("targets",F).GetValue(s);int rollCount=0;foreach(var x in targets){var t=x.GetType();if((NoteTechnique)t.GetField("Technique").GetValue(x)==NoteTechnique.Roll)rollCount++;}Check(rollCount==16,"Generated ticks");int count=s.Count;Check(count<218&&count>202,"Ordinary overlap filtering");

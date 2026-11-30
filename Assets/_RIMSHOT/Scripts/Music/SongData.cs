@@ -47,7 +47,7 @@ namespace Rimshot
         public PerformanceMode Mode;
     }
 
-    public enum NoteTechnique { Normal, Soft, Power, Roll }
+    public enum NoteTechnique { Normal, Soft, Power, Roll, Lift }
 
     [Serializable]
     public struct SongNote
@@ -96,6 +96,13 @@ namespace Rimshot
         public DrumType Instrument;
     }
 
+    [Serializable]
+    public struct SongLift
+    {
+        [Min(0)] public float Beat;
+        [Min(1)] public float LeadBeats;
+    }
+
     [CreateAssetMenu(menuName = "RIMSHOT/Song Data")]
     public sealed class SongData : ScriptableObject
     {
@@ -107,6 +114,8 @@ namespace Rimshot
         [SerializeField] private string recordId;
         [SerializeField] private string difficulty = "NORMAL";
         [SerializeField] private SongNote[] notes;
+        [SerializeField] private SongLift[] lifts;
+        public System.Collections.Generic.IReadOnlyList<SongLift> Lifts => lifts ?? Array.Empty<SongLift>();
         [SerializeField] private SongRoll[] rolls;
         public System.Collections.Generic.IReadOnlyList<SongRoll> Rolls => rolls ?? Array.Empty<SongRoll>();
         [SerializeField] private bool overrideBoss;

@@ -188,6 +188,8 @@ namespace Rimshot
                 SetText(fallingBattle,battle.Phase==BattlePhase.Prepare?$"공격 예고":battle.Phase==BattlePhase.Recovery?"연주로 복귀":"판정선에 닿을 때 타격");
                 fallingBattle.color=battle.Phase==BattlePhase.Prepare?WarningTint:CyanTint;
             }
+            if (music.RhythmOnly && !string.IsNullOrEmpty(score.LiftHint))
+            { SetText(fallingBattle,score.LiftHint); fallingBattle.color=new Color32(210,174,255,255); }
             int nextLaneMask=mask!=0?mask:count>0?1<<(int)fallingCues[0].Instrument:0;
             for(int lane=0;lane<7;lane++)
             {
@@ -222,8 +224,10 @@ namespace Rimshot
                 fallingFaces[i].color=new Color32(2,7,14,255);
                 fallingChipBorders[i].color=Color.Lerp(DrumPresentation.ColorFor(cue.Instrument),Color.white,battleInput ? .35f : .12f);
                 if (power) fallingFaces[i].color = new Color32(255,196,75,255);
-                fallingNoteLabels[i].fontSize = power ? 22 : 12;
-                SetText(fallingNoteLabels[i],battleInput ? "반격" : power ? "∧" : soft ? "약" : cue.Technique == NoteTechnique.Roll ? "연타" : "");
+                if (cue.Technique == NoteTechnique.Lift) { fallingFaces[i].color=new Color32(188,140,236,255); fallingChipGlints[i].color=new Color32(229,204,255,255); }
+                else fallingChipGlints[i].color=new Color(1,1,1,.82f);
+                fallingNoteLabels[i].fontSize = power || cue.Technique == NoteTechnique.Lift ? 22 : 12;
+                SetText(fallingNoteLabels[i],battleInput ? "반격" : cue.Technique == NoteTechnique.Lift ? "↑↑" : power ? "∧" : soft ? "약" : cue.Technique == NoteTechnique.Roll ? "연타" : "");
             }
             if(mask==0&&count>0)mask=1<<(int)fallingCues[0].Instrument;
             if(PlayerSettings.Get(PlayerSettings.Option.TileRing)<.5f)mask=0;
