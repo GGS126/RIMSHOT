@@ -37,11 +37,20 @@ namespace Rimshot
                 !float.IsNaN(hit.SwingDistance) && hit.SwingDistance >= powerMinimumTravel && hit.SwingDistance <= 1f;
         }
 
+        [SerializeField, Min(0)] private int rollAlternatePoints = 10;
+        public int RollHits { get; private set; }
+        public int RollAlternations { get; private set; }
+        public int RollBonus { get; private set; }
+        private DrumHand[] rollHands = Array.Empty<DrumHand>();
+        private int[] rollSteps = Array.Empty<int>();
+
         private struct Target
         {
             public double Time;
             public DrumType Instrument;
             public NoteTechnique Technique;
+            public int RollId, RollStep;
+            public double NextRollTime;
             public bool Resolved;
             public bool Hit;
         }
@@ -133,7 +142,8 @@ namespace Rimshot
             public readonly DrumType Instrument;
             public readonly double Seconds;
             public readonly NoteTechnique Technique;
-            public TileCue(DrumType instrument, double seconds, NoteTechnique technique = NoteTechnique.Normal) { Instrument = instrument; Seconds = seconds; Technique = technique; }
+            public readonly double NextSeconds;
+            public TileCue(DrumType instrument, double seconds, NoteTechnique technique = NoteTechnique.Normal, double nextSeconds = 0d) { Instrument = instrument; Seconds = seconds; Technique = technique; NextSeconds = nextSeconds; }
         }
 
         internal int ReadTileCues(TileCue[] buffer, double horizon)
@@ -146,7 +156,7 @@ namespace Rimshot
                 ref var target = ref targets[i];
                 var seconds = target.Time - now;
                 if (seconds > horizon) break;
-                if (!target.Resolved) buffer[count++] = new TileCue(target.Instrument, seconds, target.Technique);
+                if (!target.Resolved) buffer[count++] = new TileCue(target.Instrument, seconds, target.Technique, target.NextRollTime - now);
             }
             return count;
         }
@@ -198,9 +208,11 @@ namespace Rimshot
                         ModeAt(n.Time + GoodWindow, out _) == PerformanceMode.Challenge)))
                 .GroupBy(n => (n.Time, n.Instrument)).Select(g => g.First())
                 .OrderBy(n => n.Time)
-                .Select(n => new Target { Time = n.Time, Instrument = n.Instrument, Technique = n.Technique })
+                .Select(n => new Target { Time = n.Time, Instrument = n.Instrument, Technique = n.Technique, RollId = -1 })
                 .ToArray();
+            BuildRollTargets(song, duration);
             Score = Combo = MaxCombo = Perfect = Good = Miss = QteSuccess = QteAttempts = first = 0;
+            RollHits = RollAlternations = RollBonus = 0;
             TechniqueBonus = TechniqueSuccess = 0; LastTechnique = NoteTechnique.Normal; LastTechniqueSucceeded = false;
             skippedTargets = 0;
             authoredBlockStart = null;
@@ -216,6 +228,32 @@ namespace Rimshot
             finished = false;
             RefreshTarget();
             Reset?.Invoke();
+        }
+
+        private void BuildRollTargets(SongData song, double duration)
+        {
+            var count = song != null && song.RhythmOnly ? song.Rolls.Count : 0;
+            rollHands = new DrumHand[count]; rollSteps = new int[count];
+            Array.Fill(rollSteps, -2);
+            var generated = new System.Collections.Generic.List<Target>(targets);
+            for (int id = 0; id < count; id++)
+            {
+                var roll = song.Rolls[id];
+                if (!float.IsFinite(roll.StartBeat) || !float.IsFinite(roll.StepBeats) || roll.StartBeat < 0 || roll.StepBeats < .125f ||
+                    roll.Hits < 2 || roll.Hits > 64 || roll.Instrument == DrumType.Unassigned || roll.Instrument == DrumType.Kick) continue;
+                double start = song.FirstBeatOffset + roll.StartBeat * music.BeatLength;
+                double step = roll.StepBeats * music.BeatLength;
+                double end = start + (roll.Hits - 1) * step;
+                if (start < 0 || end + GoodWindow >= duration || step < 2d * rhythm.PerfectWindowMs / 1000d ||
+                    generated.Exists(t => t.RollId >= 0 && t.Time >= start - GoodWindow && t.Time <= end + GoodWindow)) continue;
+                // A roll owns its input interval; ordinary notes there cannot compete for a hit.
+                generated.RemoveAll(t => t.Time >= start - GoodWindow && t.Time <= end + GoodWindow);
+                for (int i = 0; i < roll.Hits; i++)
+                    generated.Add(new Target { Time = start + i * step, Instrument = roll.Instrument,
+                        Technique = NoteTechnique.Roll, RollId = id, RollStep = i,
+                        NextRollTime = i + 1 < roll.Hits ? start + (i + 1) * step : -1d });
+            }
+            targets = generated.OrderBy(t => t.Time).ToArray();
         }
 
         private double TimingOffset => PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
@@ -306,7 +344,16 @@ namespace Rimshot
             Score += Mathf.RoundToInt((perfect ? perfectPoints : goodPoints) * multiplier);
             LastTechnique = targets[best].Technique;
             LastTechniqueSucceeded = EvaluateTechnique(LastTechnique, judgment.Hit);
-            if (LastTechniqueSucceeded) { TechniqueSuccess++; TechniqueBonus += techniquePoints; Score += techniquePoints; }
+            if (LastTechnique == NoteTechnique.Roll)
+            {
+                var target = targets[best]; var hand = judgment.Hit.Hand; RollHits++;
+                bool alternating = hand != DrumHand.None && rollHands[target.RollId] != DrumHand.None &&
+                    hand != rollHands[target.RollId] && rollSteps[target.RollId] == target.RollStep - 1;
+                if (alternating) { RollAlternations++; RollBonus += rollAlternatePoints; Score += rollAlternatePoints; }
+                rollHands[target.RollId] = hand; rollSteps[target.RollId] = target.RollStep;
+                LastTechniqueSucceeded = alternating;
+            }
+            if (LastTechniqueSucceeded && LastTechnique != NoteTechnique.Roll) { TechniqueSuccess++; TechniqueBonus += techniquePoints; Score += techniquePoints; }
             var grade = perfect ? RhythmGrade.Perfect : RhythmGrade.Good;
             if (UsesSections || music.Song.TilePlaytest)
             {
@@ -481,6 +528,7 @@ namespace Rimshot
                         if (crowd != null) crowd.ApplyGrade(RhythmGrade.Miss);
                     }
                     LastTechnique = targets[first].Technique; LastTechniqueSucceeded = false;
+                    if (targets[first].RollId >= 0) { rollHands[targets[first].RollId] = DrumHand.None; rollSteps[targets[first].RollId] = -2; }
                     Feedback(RhythmGrade.Miss);
                     if (!finished && music.Song.TilePlaytest) TileResolved?.Invoke(targets[first].Instrument, RhythmGrade.Miss, 0d);
                 }

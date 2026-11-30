@@ -24,6 +24,7 @@ namespace Rimshot
         private readonly Image[] fallingBeatImages = new Image[12];
         private readonly Image[] fallingChipGlints = new Image[32];
         private readonly Image[] fallingChipBorders = new Image[32];
+        private readonly Image[] fallingRollLinks = new Image[32];
         private float fallingTextRefresh;
         private readonly float[] fallingKeyHitUntil = new float[7];
 
@@ -80,6 +81,8 @@ namespace Rimshot
             fallingBoss=FallingMeter("보스",213,188,180,WarningTint);
             fallingRoll=FallingImage("Roll Progress",tilePanel,-300,-184,0,5,WarningTint);
             fallingRoll.rectTransform.pivot=new Vector2(0,.5f);
+            for (int i = 0; i < 32; i++)
+                fallingRollLinks[i] = FallingImage("Roll Link", tilePanel, 0, 0, 14, 0, new Color(.3f,.9f,.8f,.3f));
             fallingNotes=new RectTransform[32];
             for(int i=0;i<32;i++)
             {
@@ -199,9 +202,18 @@ namespace Rimshot
             {
                 bool show=i<count&&fallingCues[i].Seconds<=horizon&&fallingCues[i].Seconds>=-.18;
                 fallingNotes[i].gameObject.SetActive(show);
+                fallingRollLinks[i].gameObject.SetActive(false);
                 if(!show)continue;
                 var cue=fallingCues[i];float progress=(float)(cue.Seconds/horizon);
                 fallingNotes[i].anchoredPosition=new Vector2(FallingX(cue.Instrument),FallingStrikeY+Mathf.Clamp(progress,-.06f,1)*300);
+                if (cue.Technique == NoteTechnique.Roll && cue.NextSeconds > cue.Seconds)
+                {
+                    float from = Mathf.Clamp01((float)(cue.Seconds/horizon));
+                    float to = Mathf.Clamp01((float)(cue.NextSeconds/horizon));
+                    var link = fallingRollLinks[i]; link.gameObject.SetActive(to > from);
+                    link.rectTransform.anchoredPosition = new Vector2(FallingX(cue.Instrument), FallingStrikeY + (from + to)*150f);
+                    link.rectTransform.sizeDelta = new Vector2(14, (to-from)*300f);
+                }
                 float width=FallingChipWidth(cue.Instrument);
                 bool soft = cue.Technique == NoteTechnique.Soft; bool power = cue.Technique == NoteTechnique.Power;
                 fallingNotes[i].sizeDelta=new Vector2(width,power ? 32 : soft ? 15 : 26);
@@ -211,7 +223,7 @@ namespace Rimshot
                 fallingChipBorders[i].color=Color.Lerp(DrumPresentation.ColorFor(cue.Instrument),Color.white,battleInput ? .35f : .12f);
                 if (power) fallingFaces[i].color = new Color32(255,196,75,255);
                 fallingNoteLabels[i].fontSize = power ? 22 : 12;
-                SetText(fallingNoteLabels[i],battleInput ? "반격" : power ? "∧" : soft ? "약" : "");
+                SetText(fallingNoteLabels[i],battleInput ? "반격" : power ? "∧" : soft ? "약" : cue.Technique == NoteTechnique.Roll ? "연타" : "");
             }
             if(mask==0&&count>0)mask=1<<(int)fallingCues[0].Instrument;
             if(PlayerSettings.Get(PlayerSettings.Option.TileRing)<.5f)mask=0;

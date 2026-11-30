@@ -75,7 +75,7 @@ namespace Rimshot
                     {
                         DrumType.LeftCrash => DrumHand.Left,
                         DrumType.Crash => DrumHand.Right,
-                        _ => DrumHand.None
+                        _ => keyboard?.leftAltKey.isPressed == true ? DrumHand.Right : DrumHand.Left
                     };
                     pad.TryPlayHit(speed, null, AudioSettings.dspTime, buttonHand: hand);
                 }

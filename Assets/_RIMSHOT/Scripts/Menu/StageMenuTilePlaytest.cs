@@ -180,7 +180,7 @@ namespace Rimshot
             var feedback = grade == RhythmGrade.Good ? (HasLargeJudgment ? "GOOD" : offset < 0d ? "GOOD · 빠름" : "GOOD · 늦음") :
                 grade == RhythmGrade.Perfect ? "PERFECT" : "MISS";
             if (music.RhythmOnly && grade != RhythmGrade.Miss && score.LastTechnique != NoteTechnique.Normal)
-                feedback += score.LastTechniqueSucceeded ? (score.LastTechnique == NoteTechnique.Soft ? " · 약타 성공" : " · 강타 성공") : " · 기본 타격";
+                feedback += score.LastTechnique == NoteTechnique.Roll ? (score.LastTechniqueSucceeded ? " · 교대 연타" : " · 연타") : score.LastTechniqueSucceeded ? (score.LastTechnique == NoteTechnique.Soft ? " · 약타 성공" : " · 강타 성공") : " · 기본 타격";
             SetText(tileResult, feedback);
         }
 

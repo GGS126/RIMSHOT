@@ -53,7 +53,7 @@ MonoBehaviour:
     unit: 0
     position: 128
     qtePattern: 0
-  recordId: pocket2-rhythm-technique-v1
+  recordId: pocket2-rhythm-roll-v1
   difficulty: "\uBC1C\uD45C \xB7 NORMAL"
   notes:
   - beat: 3.74708
@@ -662,6 +662,15 @@ MonoBehaviour:
   - beat: 240.76208
     instrument: 7
     technique: 0
+  rolls:
+  - StartBeat: 64
+    StepBeats: 0.5
+    Hits: 8
+    Instrument: 2
+  - StartBeat: 128
+    StepBeats: 0.5
+    Hits: 8
+    Instrument: 3
   overrideBoss: 1
   bossSettings:
     BossHp: 60
