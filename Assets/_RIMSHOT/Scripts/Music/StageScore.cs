@@ -174,6 +174,7 @@ namespace Rimshot
 
         public event Action<SongEndReason, bool> Finished;
         public event Action Reset;
+        public event Action<DrumHit, NoteTechnique, bool> NotePerformed;
 
         public void Initialize(MusicManager transport, RhythmManager judge, BossBattle encounter,
             FlowManager meter, QteSequence sequence)
@@ -186,6 +187,8 @@ namespace Rimshot
             crowd = FindFirstObjectByType<CrowdHype>();
             liftGesture = GetComponent<LiftGesture>();
             if (liftGesture == null) liftGesture = gameObject.AddComponent<LiftGesture>();
+            if (music.RhythmOnly && GetComponent<SpatialResonance>() == null)
+                gameObject.AddComponent<SpatialResonance>().Initialize(this, music);
             rhythm.Judged += OnJudged;
             battle.Restarted += ResetScore;
             battle.Changed += TrackAuthoredBlock;
@@ -430,6 +433,7 @@ namespace Rimshot
             }
             Feedback(grade);
             if (music.Song.TilePlaytest) TileResolved?.Invoke(judgment.Hit.Instrument, grade, hit - targets[best].Time);
+            NotePerformed?.Invoke(judgment.Hit, LastTechnique, LastTechniqueSucceeded);
             AdvanceTarget();
             RefreshTarget();
         }

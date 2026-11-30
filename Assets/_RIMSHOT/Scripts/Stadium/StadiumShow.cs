@@ -110,6 +110,8 @@ namespace Rimshot
             success = won;
         }
 
+        public void AccentPerformance(float amount) => hitEnergy = Mathf.Max(hitEnergy, Mathf.Clamp01(amount));
+
         private void OnHit(DrumHit hit)
         {
             if (battle.IsFinished || StageMenuPanels.PerformancePaused) return;

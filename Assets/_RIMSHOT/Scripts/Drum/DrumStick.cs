@@ -12,6 +12,7 @@ namespace Rimshot
         [SerializeField, Min(0.01f)] private float maximumSampleGap = 0.1f;
         [SerializeField, Min(0.01f)] private float maximumSampleDistance = 0.5f;
 
+        public Vector3 TipPosition => tip != null ? tip.position : transform.position;
         public DrumHand Hand => controller == null ? DrumHand.None : controller.TrackingSource switch
         {
             TrackedPose.Source.LeftHand => DrumHand.Left,
