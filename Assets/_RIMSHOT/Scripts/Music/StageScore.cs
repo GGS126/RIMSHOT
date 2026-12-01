@@ -250,7 +250,6 @@ namespace Rimshot
             lastRewardHand = DrumHand.None;
             lastPerformanceAccent = double.NegativeInfinity;
             PeakFlow = flow.Current;
-            lastAssistedSuccess = double.NegativeInfinity;
             LastGrade = null;
             finished = false;
             RefreshTarget();
@@ -321,10 +320,7 @@ namespace Rimshot
 
         private double VisualOffset => PlayerSettings.Get(PlayerSettings.Option.VisualTiming) / 1000d;
         private double TimingOffset => PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
-        private bool Assisted => music.Song != null && music.Song.PresentationAssist;
-        private double lastAssistedSuccess = double.NegativeInfinity;
-        private double PerfectWindow => Assisted ? .11d : rhythm.PerfectWindowMs / 1000d;
-        private double GoodWindow => (Assisted ? .22d : rhythm.GoodWindowMs / 1000d) + 1e-9;
+        private double GoodWindow => rhythm.GoodWindowMs / 1000d + 1e-9;
 
         private void TrackAuthoredBlock()
         {
@@ -401,7 +397,7 @@ namespace Rimshot
             }
             // The nearest note owns the input even after it was scored.
             if (best < 0 || targets[best].Resolved) return;
-            var perfect = distance <= PerfectWindow + 1e-9;
+            var perfect = distance <= rhythm.PerfectWindowMs / 1000d + 1e-9;
             targets[best].Resolved = targets[best].Hit = true;
             if (perfect) Perfect++;
             else Good++;
@@ -410,7 +406,6 @@ namespace Rimshot
             if (timingError < -.001d) EarlyHits++;
             else if (timingError > .001d) LateHits++;
             else CenterHits++;
-            lastAssistedSuccess = hit;
             Combo++;
             MaxCombo = Mathf.Max(MaxCombo, Combo);
             var multiplier = 1f + maxComboBonus * Mathf.Clamp01((Combo - 1f) / Mathf.Max(1, comboStep)) +
@@ -607,7 +602,7 @@ namespace Rimshot
                 {
                     targets[first].Resolved = true;
                     Miss++;
-                    if (!Assisted || targets[first].Time - lastAssistedSuccess > 2d) Combo = 0;
+                    Combo = 0;
                     if (UsesSections && !finished)
                     {
                         flow.ApplyAdjustment(-2f);

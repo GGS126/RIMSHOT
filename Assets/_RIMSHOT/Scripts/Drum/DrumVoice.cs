@@ -109,7 +109,7 @@ namespace Rimshot
             var dynamics = PlayerSettings.Get(PlayerSettings.Option.StrikeDynamics);
             var levelScale = Mathf.Lerp(.64f, Mathf.Lerp(.23f, .96f, Mathf.Pow(strength, .72f)), dynamics);
             var cymbalTrim = cymbal ? Mathf.Lerp(0.78f, 0.9f, strength) : 1f;
-            voice.volume = gain * PlayerSettings.Get(PlayerSettings.Option.Drums) * levelScale * cymbalTrim
+            voice.volume = .85f * gain * PlayerSettings.Get(PlayerSettings.Option.Drums) * levelScale * cymbalTrim
                 / Mathf.Sqrt(1f + active * 0.72f);
             voice.Play();
             return true;

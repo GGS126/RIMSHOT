@@ -1,0 +1,17 @@
+{
+  "apk": "C:/Users/GSS/Documents/Codex/2026-11-08/new-chat/outputs/RIMSHOT-NeonLive-HiHatMix-Final.apk",
+  "sha256": "4E6FE669C054E66AD087BEBE9852C76F3BDEEF59C0A918E463B4A3FB9E5BE298",
+  "notes": 679,
+  "removedOnlyHiHat": 52,
+  "baseline": "909f826",
+  "assistRemoved": true,
+  "introHidingRemoved": true,
+  "restRemovalUndone": true,
+  "noteTimesShifted": false,
+  "musicGainDb": 2,
+  "hitSoundScale": 0.85,
+  "checks": 85,
+  "errors": 0,
+  "warnings": 5,
+  "questPlayVerified": false
+}

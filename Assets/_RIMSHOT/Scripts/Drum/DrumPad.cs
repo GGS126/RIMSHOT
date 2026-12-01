@@ -103,7 +103,7 @@ namespace Rimshot
             var queued = drumVoice != null && drumVoice.Play(strength);
             if (!queued && strikeSound != null)
             {
-                audioSource.PlayOneShot(strikeSound, Mathf.Lerp(0.45f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Drums));
+                audioSource.PlayOneShot(strikeSound, 0.85f * Mathf.Lerp(0.45f, 1f, strength) * PlayerSettings.Get(PlayerSettings.Option.Drums));
                 queued = true;
             }
 #if UNITY_EDITOR
