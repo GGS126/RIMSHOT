@@ -1,4 +1,6 @@
-![RIMSHOT — VR Drum Rhythm Game](docs/images/RIMSHOT-cover.png)
+<p align="center">
+  <img src="docs/images/RIMSHOT-cover.png" alt="RIMSHOT — VR Drum Rhythm Game" width="520">
+</p>
 
 # 🥁 RIMSHOT (림샷)
 
