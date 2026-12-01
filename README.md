@@ -18,7 +18,7 @@ RIMSHOT은 Meta Quest 2에서 두 컨트롤러를 드럼 스틱처럼 사용하�
 4. 기기의 알 수 없는 출처 앱에서 RIMSHOT을 실행하거나 `adb shell am start -n com.rimshot.drumprototype/com.unity3d.player.UnityPlayerGameActivity`를 사용합니다.
 5. CHART B와 NEON LIVE를 선택합니다. 기본값은 **자동 시연**입니다. 실제 입력으로 연주하려면 설정 → 리듬 설정 → 자동 시연 끄기 후 곡을 새로 시작합니다.
 
-APK에는 게임 실행에 필요한 빌드 리소스가 포함돼 Unity 설치가 필요 없습니다. APK 다운로드에는 이 비공개 저장소 접근 권한이 필요합니다. 실제 기기 호환성과 플레이 체감은 설치 환경에서 확인해야 합니다.
+APK에는 게임 실행에 필요한 빌드 리소스가 포함돼 Unity 설치가 필요 없습니다. 저장소와 Releases는 공개되어 로그인 없이 다운로드할 수 있습니다. 실제 기기 호환성과 플레이 체감은 설치 환경에서 확인해야 합니다.
 
 **소스 받기:** Code → Download ZIP 또는 `git clone https://github.com/GGS126/RIMSHOT.git`. Unity 프로젝트이므로 압축을 풀고 Unity Hub에서 엽니다. 라이선스로 제외한 Asset Store 원본·파생 자산은 포함되지 않아 Git 소스만으로 최종 외형 전체를 똑같이 복원할 수는 없습니다. 게임 실행만 필요하면 위 APK를 사용하세요. [최종 인계](docs/최종-프로젝트-인계.md).
 
