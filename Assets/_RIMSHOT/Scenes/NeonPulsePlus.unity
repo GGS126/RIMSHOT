@@ -12053,15 +12053,15 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1617086720}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -3787886401595792468, guid: d4488021ab127fa4b9230c8c9cc03fbf, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 13de4dd4ad0c0af4685a4a1e70cb6ba7, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -13291,11 +13291,6 @@ MonoBehaviour:
   hype: {fileID: 1773975347}
   ambience: {fileID: 1617086721}
   reaction: {fileID: 1515070}
-  clap: {fileID: 8300000, guid: b95216cb67ef7e048a35bb7fe45bfca0, type: 3}
-  cheer: {fileID: 8300000, guid: 066e09783f2085047b25a538605fb0cd, type: 3}
-  chant: {fileID: 8300000, guid: baad72ba04215a1499c256e15cb64e8f, type: 3}
-  fever: {fileID: 8300000, guid: 9dd5ec5ca99c5274b84d682bc96fa856, type: 3}
-  victory: {fileID: 8300000, guid: 9530261f955e2bc4bb3a3e7a0c10753e, type: 3}
   volume: 0.65
 --- !u!114 &1773975346
 MonoBehaviour:

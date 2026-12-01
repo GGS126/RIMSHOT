@@ -104,6 +104,7 @@ namespace Rimshot
                 MakeButton((RectTransform)home.transform, "설정", 255, -169, 224, OpenSettings);
                 var hint = home.transform.Find("Input Hint") as RectTransform;
                 if (hint != null) hint.anchoredPosition = new Vector2(0, -220);
+                PolishHome();
             }
             else if (calibration)
             {
@@ -381,6 +382,7 @@ namespace Rimshot
             var background = panel.gameObject.AddComponent<UnityEngine.UI.Image>();
             background.color = new Color32(12, 27, 43, 255);
             background.raycastTarget = false;
+            if (order >= 3) SkinPanel(panel, width, height);
             return panel;
         }
 
@@ -396,6 +398,7 @@ namespace Rimshot
             button.onClick.AddListener(() => select());
             var caption = Label(rect, name, 0, 0, width - 8, height, 28);
             caption.color = new Color32(8, 18, 29, 255);
+            SkinButton(button, name is "이 곡으로 시작" or "다시 플레이" or "계속하기");
             navigator.Register(button);
             return button;
         }
@@ -403,7 +406,8 @@ namespace Rimshot
         private static UnityEngine.UI.Text Label(RectTransform parent, string text, float x, float y, float width, float height, int size)
         {
             var label = Rect("Label", parent, x, y, width, height).gameObject.AddComponent<UnityEngine.UI.Text>();
-            label.font = MenuFont;
+            label.font = size >= 30 && HeadingFont != null ? HeadingFont : MenuFont;
+            label.lineSpacing = 1.1f;
             label.fontSize = size;
             label.alignment = TextAnchor.MiddleCenter;
             label.text = text;

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -136,7 +136,7 @@ namespace Rimshot
             }
 #endif
             foreach (var candidate in buttons)
-                candidate.targetGraphic.color = candidate == hover ? hoverColor : idleColor;
+                candidate.targetGraphic.color = candidate == hover ? candidate.colors.highlightedColor : candidate.colors.normalColor;
             if (selected != null)
             {
                 if (clickAudio != null) clickAudio.PlayOneShot(clickAudio.clip, 0.45f * PlayerSettings.Get(PlayerSettings.Option.Sfx));

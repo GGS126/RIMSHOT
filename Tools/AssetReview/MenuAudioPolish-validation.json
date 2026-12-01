@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "tests": [
+    {
+      "passed": 26,
+      "name": "VerifyRhythmSettings"
+    },
+    {
+      "passed": 19,
+      "name": "VerifyPractice"
+    },
+    {
+      "passed": 14,
+      "name": "VerifyJudgmentFeedback"
+    },
+    {
+      "passed": 23,
+      "name": "VerifyTechniqueUi"
+    },
+    {
+      "passed": 26,
+      "name": "VerifyCrowdReaction"
+    },
+    {
+      "passed": 35,
+      "name": "VerifyChartImport"
+    },
+    {
+      "passed": 25,
+      "name": "VerifyTrack01A"
+    },
+    {
+      "passed": 31,
+      "name": "VerifyTrack01B"
+    },
+    {
+      "passed": 35,
+      "name": "VerifyDepthApproach"
+    },
+    {
+      "passed": 24,
+      "name": "VerifyMenuAudioPolish"
+    },
+    {
+      "passed": 20,
+      "name": "VerifyMenuNavigationPolish"
+    }
+  ],
+  "total": 278,
+  "questVerified": false,
+  "notes": "Observed Unity Pipeline script-run results. Exact-time synthetic inputs, not human/Quest play."
+}

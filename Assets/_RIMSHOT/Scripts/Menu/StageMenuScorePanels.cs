@@ -57,7 +57,7 @@ namespace Rimshot
             songIndex = previousIndex >= 0 ? previousIndex : Mathf.Max(0, System.Array.FindIndex(catalog, s => s.RhythmOnly));
             selectionPanel = NewPanel("Song Selection", 850, 595, new Vector3(0, 1.55f, 2.30f), 4);
             Label(selectionPanel, "곡 선택", 0, 212, 750, 58, 43);
-            selectionTitle = Label(selectionPanel, "", 0, 122, 720, 70, 42);
+            selectionTitle = Label(selectionPanel, "", 0, 122, 555, 78, 34);
             selectionDetails = Label(selectionPanel, "", 0, 51, 750, 50, 28);
             selectionRecord = Label(selectionPanel, "", 0, -18, 740, 74, 27);
             if (catalog.Length > 1)
@@ -126,19 +126,7 @@ namespace Rimshot
             CreateNoteRings();
             if (music.Song.TilePlaytest) CreateTilePlaytestHud();
 
-            resultPanel = NewPanel("Stage Results", 850, 620, new Vector3(0, 1.62f, 1.95f), 5);
-            resultPanel.localScale *= .87f;
-            resultTitle = Label(resultPanel, "", 0, 246, 805, 88, 36);
-            resultStats = Label(resultPanel, "", 0, 26, 800, 326, 28);
-            MakeButton(resultPanel, "다시 플레이", -269, -229, 246, music.RestartPerformance);
-            MakeButton(resultPanel, combatPractice ? "연습 메뉴" : "곡 선택", 0, -229, 246, () =>
-            {
-                openTutorialMenuOnLoad = combatPractice;
-                openSelectorOnLoad = !combatPractice;
-                navigator.OpenMainMenu();
-            });
-            MakeButton(resultPanel, "메인 메뉴", 269, -229, 246, navigator.OpenMainMenu);
-            resultPanel.gameObject.SetActive(false);
+            CreateResultLayout();
             score.Finished += ShowResult;
             score.Reset += HideResult;
             ResetRhythmHud();
@@ -246,17 +234,15 @@ namespace Rimshot
             var title = reason == SongEndReason.Victory ? "보스 격파" :
                 reason == SongEndReason.Defeat ? "플레이어 패배" : "곡 완료";
             resultTitle.text = $"{title}\n{(combatPractice ? "보스전 연습" : music.Song.Title)}";
-            var accuracy = score.Accuracy is { } value ? value.ToString("P1") : "—";
             var qteRate = score.QteAttempts == 0 ? "—" : ((float)score.QteSuccess / score.QteAttempts).ToString("P0");
-            resultStats.text = $"{score.Score:N0}점    랭크 {score.Rank}    정확도 {accuracy}\n" +
-                $"PERFECT {score.Perfect}    GOOD {score.Good}    MISS {score.Miss}\n" +
-                (music.RhythmOnly ? $"최대 콤보 {score.MaxCombo}\n동작 성공 {score.TechniqueSuccess}    동작 보너스 +{score.TechniqueBonus}\n연타 {score.RollHits} · 교대 {score.RollAlternations} · 보너스 +{score.RollBonus}\nLIFT 성공 {score.LiftHits} · 양손 마무리 {score.LiftPairs}\n" :
-                $"최대 콤보 {score.MaxCombo}    최고 FLOW {score.PeakFlow:0}\nQTE {score.QteSuccess}/{score.QteAttempts}    성공률 {qteRate}\n") +
-                (score.UsesSections ? $"GROOVE +{score.GrooveBonus}    FILL +{score.FillBonus}\n" : "") +
+            RefreshResultHeadline(best);
+            resultStats.text = (music.RhythmOnly
+                ? $"동작 성공 {score.TechniqueSuccess}  ·  연타 {score.RollHits} / 교대 {score.RollAlternations}  ·  LIFT {score.LiftPairs}쌍\n동작 보너스 +{score.TechniqueBonus}  ·  연타 보너스 +{score.RollBonus}\n"
+                : $"최고 FLOW {score.PeakFlow:0}  ·  QTE {score.QteSuccess}/{score.QteAttempts}  ·  성공률 {qteRate}\n") +
+                (score.UsesSections ? $"GROOVE +{score.GrooveBonus}  ·  FILL +{score.FillBonus}\n" : "") +
                 (score.AverageTimingMs is { } timing
-                    ? $"빠름 {score.EarlyHits}    늦음 {score.LateHits}    ±1ms {score.CenterHits}\n평균 오차 {timing:+0.0;-0.0;0.0} ms\n"
-                    : "타이밍 통계 없음\n") +
-                (best ? "최고 기록 갱신" : " ");
+                    ? $"빠름 {score.EarlyHits}  ·  늦음 {score.LateHits}  ·  ±1ms {score.CenterHits}\n평균 오차 {timing:+0.0;-0.0;0.0} ms"
+                    : "타이밍 통계 없음");
             resultPanel.gameObject.SetActive(true);
             foreach (var graphic in resultPanel.GetComponentsInChildren<UnityEngine.UI.Graphic>())
             {
