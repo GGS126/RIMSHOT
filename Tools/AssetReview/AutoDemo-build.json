@@ -1,0 +1,17 @@
+{
+  "apk": "C:/Users/GSS/Documents/Codex/2026-11-08/new-chat/outputs/RIMSHOT-NeonLive-AutoDemo.apk",
+  "sha256": "5EFCFF8714B528F2B082C22D8B897688C0DD87035C91DD7776A12C94457ACCB3",
+  "checks": 90,
+  "autoDemoChecks": 31,
+  "normalRegressionChecks": 59,
+  "notes": 679,
+  "automaticDemoLabel": true,
+  "randomMissesPerFullSong": 3,
+  "missResetsCombo": true,
+  "standardRecordSaved": false,
+  "musicAndChartUnchanged": true,
+  "errors": 0,
+  "warnings": 5,
+  "questInstalled": true,
+  "questPlayVerified": false
+}

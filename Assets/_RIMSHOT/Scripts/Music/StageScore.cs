@@ -112,6 +112,44 @@ namespace Rimshot
 
         // Latched at restart so changing settings cannot mix normal and assisted records.
         public bool DemoAssist { get; private set; }
+        private bool[] demoMisses = Array.Empty<bool>();
+        private readonly System.Random demoRandom = new System.Random();
+        private void PrepareAutoDemo()
+        {
+            demoMisses = new bool[targets.Length];
+            if (!DemoAssist) return;
+            int count = Math.Min(3, targets.Length);
+            for (int j = 0; j < count; j++)
+            {
+                int lo = j * targets.Length / count, hi = (j + 1) * targets.Length / count;
+                int margin = (hi - lo) / 6;
+                demoMisses[demoRandom.Next(lo + margin, hi - margin)] = true;
+            }
+        }
+        private void RunAutoDemo(double time)
+        {
+            while (first < targets.Length && targets[first].Time <= time)
+            {
+                ref var target = ref targets[first];
+                if (target.Resolved) { AdvanceTarget(); continue; }
+                bool miss = demoMisses[first];
+                target.Resolved = true; target.Hit = !miss;
+                RhythmGrade grade;
+                if (miss) { Miss++; Combo = 0; grade = RhythmGrade.Miss; }
+                else
+                {
+                    bool perfect = demoRandom.Next(4) != 0;
+                    grade = perfect ? RhythmGrade.Perfect : RhythmGrade.Good;
+                    if (perfect) Perfect++; else Good++;
+                    Combo++; MaxCombo = Mathf.Max(MaxCombo, Combo);
+                    float multiplier = 1f + maxComboBonus * Mathf.Clamp01((Combo - 1f) / Mathf.Max(1, comboStep));
+                    Score += Mathf.RoundToInt((perfect ? perfectPoints : goodPoints) * multiplier);
+                }
+                Feedback(grade);
+                if (music.Song.TilePlaytest) TileResolved?.Invoke(target.Instrument, grade, 0d);
+                AdvanceTarget();
+            }
+        }
         private double PerfectWindow => DemoAssist ? .180000001d : rhythm.PerfectWindowMs / 1000d + 1e-9;
         public int Score { get; private set; }
         public int Combo { get; private set; }
@@ -256,6 +294,7 @@ namespace Rimshot
             PeakFlow = flow.Current;
             LastGrade = null;
             finished = false;
+            PrepareAutoDemo();
             RefreshTarget();
             Reset?.Invoke();
         }
@@ -360,7 +399,8 @@ namespace Rimshot
             {
                 if (authoredBlockStart is { } start)
                     SkipObstructedTargets(start, music.Position);
-                Expire(music.Position - TimingOffset);
+                if (DemoAssist) RunAutoDemo(music.Position);
+                else Expire(music.Position - TimingOffset);
                 if (ModeAt(music.Position, out var section) == PerformanceMode.Fill && activeFillStart != section.StartBeat)
                 {
                     BeginFill(section);
@@ -370,7 +410,7 @@ namespace Rimshot
 
         private void OnJudged(RhythmJudgment judgment)
         {
-            if (finished || music.State != MusicState.Playing || qte.IsActive) return;
+            if (finished || DemoAssist || music.State != MusicState.Playing || qte.IsActive) return;
             var hit = music.SongTimeAt(judgment.Hit.DspTime) - TimingOffset;
             Expire(hit);
             if (UsesSections)
@@ -661,6 +701,7 @@ namespace Rimshot
             if (finished) return;
             CloseAuthoredBlock();
             finished = true;
+            if (DemoAssist) RunAutoDemo(double.PositiveInfinity);
             Expire(double.PositiveInfinity);
             Finished?.Invoke(reason, SongRecords.SaveBest(music.Song, this));
         }

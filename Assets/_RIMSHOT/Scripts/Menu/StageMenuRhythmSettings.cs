@@ -51,9 +51,9 @@ namespace Rimshot
                 PlayerSettings.Set(PlayerSettings.Option.DemoAssist, PlayerSettings.Get(PlayerSettings.Option.DemoAssist) >= .5f ? 0f : 1f);
                 foreach (var refresh in rhythmSettingsRefresh) refresh();
             }, 44).GetComponentInChildren<UnityEngine.UI.Text>();
-            void RefreshAssist() => assist.text = "시연 보조 모드: " + (PlayerSettings.Get(PlayerSettings.Option.DemoAssist) >= .5f ? "켜짐" : "꺼짐");
+            void RefreshAssist() => assist.text = "자동 시연 모드: " + (PlayerSettings.Get(PlayerSettings.Option.DemoAssist) >= .5f ? "켜짐" : "꺼짐");
             rhythmSettingsRefresh.Add(RefreshAssist);
-            Label(rhythmSettingsPanel, "보조: 판정 여유 확대, MISS에도 콤보 유지, 기록 미저장", 0, -114, 770, 30, 21);
+            Label(rhythmSettingsPanel, "자동 판정 · 무작위 3 MISS 시 콤보 초기화 · 기록 미저장", 0, -114, 770, 30, 21);
             Label(rhythmSettingsPanel, "다음 곡 시작부터 적용 · 음악과 노트 시점 유지", 0, -148, 740, 30, 21);
             MakeButton(rhythmSettingsPanel, "뒤로", -160, -198, 260, CloseRhythmSettings);
             MakeButton(rhythmSettingsPanel, "기본값", 160, -198, 260, () =>

@@ -43,7 +43,7 @@ namespace Rimshot
             resultRank.color=score.Rank switch{"S"=>new Color32(255,217,125,255),"A"=>MenuAccent,"B"=>new Color32(124,192,244,255),_=>new Color32(191,195,219,255)};
             resultScore.text=score.Score.ToString("N0");resultAccuracy.text=score.Accuracy is {} a?(a*100).ToString("0.0")+"%":"—";
             resultCombo.text=score.MaxCombo.ToString("N0");resultPerfect.text=score.Perfect.ToString("N0");resultGood.text=score.Good.ToString("N0");resultMiss.text=score.Miss.ToString("N0");
-            resultRecord.text=score.DemoAssist?"보조 플레이 · 기록 미저장":best?"최고 기록 갱신":"플레이 결과";resultRecord.color=best?MenuAccent:MenuMuted;
+            resultRecord.text=score.DemoAssist?"자동 시연 · 기록 미저장":best?"최고 기록 갱신":"플레이 결과";resultRecord.color=best?MenuAccent:MenuMuted;
         }
     }
 }
