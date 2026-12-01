@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,8 +8,11 @@ namespace Rimshot
     public sealed partial class StageMenuPanels : MonoBehaviour
     {
         internal static bool TutorialRequested;
-        public static bool UseArcadeVenue { get; private set; }
-        private void ToggleVenue() { UseArcadeVenue=!UseArcadeVenue; RefreshSongSelection(); }
+        public static int VenueIndex { get; private set; }
+        public static bool UseArcadeVenue => VenueIndex == 1;
+        public static string VenueName => VenueIndex == 1 ? "ARCADE LIVE" : VenueIndex == 2 ? "NEON PULSE" : "기존 아레나";
+        public static string VenueScene => VenueIndex == 1 ? "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" : VenueIndex == 2 ? "Assets/_RIMSHOT/Scenes/NeonPulse.unity" : "Assets/_RIMSHOT/Scenes/DrumPrototype.unity";
+        private void ToggleVenue() { VenueIndex=(VenueIndex+1)%3; RefreshSongSelection(); }
         public static bool PerformancePaused { get; private set; }
         [SerializeField] private UnityEngine.UI.Button playButton;
         [SerializeField] private BossBattle battle;
@@ -44,7 +47,7 @@ namespace Rimshot
         private static void ResetRoute()
         {
             TutorialRequested = false;
-            UseArcadeVenue = false;
+            VenueIndex = 0;
             combatPracticeRequested = false;
             openTutorialMenuOnLoad = false;
             CalibrationRequested = false;

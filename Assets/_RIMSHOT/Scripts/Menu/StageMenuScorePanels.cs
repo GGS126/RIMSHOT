@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using UnityEngine;
 
 namespace Rimshot
@@ -88,7 +88,7 @@ namespace Rimshot
                 selectionTitle.text = "등록된 곡이 없습니다";
                 return;
             }
-            if(venueCaption!=null)venueCaption.text=UseArcadeVenue ? "공연장 · ARCADE LIVE  ◀ 전환 ▶" : "공연장 · 기존 아레나  ◀ 전환 ▶";
+            if(venueCaption!=null)venueCaption.text="공연장 · " + VenueName + "  ◀ 전환 ▶";
             var song = catalog[songIndex];
             var seconds = Mathf.RoundToInt((float)song.Duration);
             var record = SongRecords.Read(song);

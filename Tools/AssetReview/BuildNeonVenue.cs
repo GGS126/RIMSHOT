@@ -1,0 +1,125 @@
+﻿using System;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEditor.Build.Profile;
+using Rimshot;
+public static class BuildNeonVenue
+{
+ const string Dir="Assets/_RIMSHOT/Art/NeonPulse/";
+ const string Scene="Assets/_RIMSHOT/Scenes/NeonPulse.unity";
+ static Transform root;static readonly Dictionary<string,List<CombineInstance>> batches=new();
+ static readonly Dictionary<string,Material> materials=new();static readonly List<Mesh> scratch=new();
+ static T Save<T>(T value,string name) where T:UnityEngine.Object
+ {
+  string path=Dir+name;var old=AssetDatabase.LoadAssetAtPath<T>(path);
+  if(old!=null){EditorUtility.CopySerialized(value,old);UnityEngine.Object.DestroyImmediate(value);return old;}
+  AssetDatabase.CreateAsset(value,path);return value;
+ }
+ static Material Mat(string name,Color color,float metallic=0,Texture texture=null)
+ {
+  var m=new Material(Shader.Find("Universal Render Pipeline/Simple Lit"));m.name=name;
+  m.SetColor("_BaseColor",color);m.SetFloat("_Smoothness",metallic>0?.38f:.16f);m.SetFloat("_Metallic",metallic);
+  if(texture!=null)m.SetTexture("_BaseMap",texture);m.enableInstancing=true;
+  return Save(m,name+".mat");
+ }
+ static void Part(string key,PrimitiveType type,Vector3 position,Vector3 scale,Quaternion rotation,Color? tint=null)
+ {
+  var temp=GameObject.CreatePrimitive(type);var mesh=temp.GetComponent<MeshFilter>().sharedMesh;
+  // Vertex colors allow the existing music-reactive stage shader to retain each accent's palette.
+  var clone=UnityEngine.Object.Instantiate(mesh);clone.colors=Enumerable.Repeat(tint??Color.white,clone.vertexCount).ToArray();scratch.Add(clone);
+  Add(key,clone,Matrix4x4.TRS(position,rotation,scale));UnityEngine.Object.DestroyImmediate(temp);
+ }
+ static void Box(string key,Vector3 p,Vector3 s,Color? tint=null)=>Part(key,PrimitiveType.Cube,p,s,Quaternion.identity,tint);
+ static void Add(string key,Mesh mesh,Matrix4x4 matrix){if(!batches.TryGetValue(key,out var list))batches[key]=list=new();list.Add(new CombineInstance{mesh=mesh,transform=matrix});}
+ static void Rod(Vector3 a,Vector3 b,float radius,string key="Metal",Color? tint=null)
+ {var d=b-a;Part(key,PrimitiveType.Cylinder,(a+b)*.5f,new Vector3(radius,d.magnitude*.5f,radius),Quaternion.FromToRotation(Vector3.up,d),tint);}
+ static MeshRenderer Finish(string key)
+ {
+  var mesh=new Mesh{name="Neon "+key,indexFormat=IndexFormat.UInt32};mesh.CombineMeshes(batches[key].ToArray(),true,true);mesh.RecalculateBounds();mesh=Save(mesh,key+".asset");
+  var go=new GameObject("Neon "+key);go.transform.SetParent(root,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=materials[key];renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;return renderer;
+ }
+ static void Label(string text,Vector3 pos,float size,Color color)
+ {var go=new GameObject("Sign "+text);go.transform.SetParent(root,false);go.transform.position=pos;go.transform.rotation=Quaternion.identity;var label=go.AddComponent<TextMesh>();label.text=text;label.font=StageMenuPanels.MenuFont;label.fontSize=64;label.characterSize=size;label.anchor=TextAnchor.MiddleCenter;label.color=color;go.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;}
+ public static object Run()
+ {
+  if(EditorApplication.isPlaying)throw new Exception("Stop Play Mode first");
+  System.IO.Directory.CreateDirectory(Dir);AssetDatabase.Refresh();
+  if(!System.IO.File.Exists(Scene))AssetDatabase.CopyAsset("Assets/_RIMSHOT/Scenes/ArcadeLive.unity",Scene);
+  EditorSceneManager.OpenScene(Scene);
+  var previous=GameObject.Find("ARCADE LIVE Venue");if(previous)UnityEngine.Object.DestroyImmediate(previous);
+  previous=GameObject.Find("NEON PULSE Venue");if(previous)UnityEngine.Object.DestroyImmediate(previous);
+  root=new GameObject("NEON PULSE Venue").transform;batches.Clear();materials.Clear();scratch.Clear();
+  var show=UnityEngine.Object.FindFirstObjectByType<StadiumShow>();
+  var originalCrowd=GameObject.Find("Audience Blocks").GetComponent<Renderer>().sharedMaterial;
+  materials["Structure"]=Mat("Structure",new Color(.022f,.035f,.06f),.2f);
+  materials["Deck"]=Mat("Deck",new Color(.045f,.065f,.10f),.1f);
+  materials["Neon"]=Save(new Material(AssetDatabase.LoadAssetAtPath<Shader>(Dir+"Neon Core.shader")){name="Neon Core"},"Neon Core.mat");
+  materials["Halo"]=Save(new Material(AssetDatabase.LoadAssetAtPath<Shader>(Dir+"Neon Halo.shader")){name="Neon Halo"},"Neon Halo.mat");
+  materials["Dim"]=Save(new Material(AssetDatabase.LoadAssetAtPath<Shader>(Dir+"Neon Core.shader")){name="Dim Grid"},"Dim Grid.mat");
+  materials["Audience"]=Save(new Material(originalCrowd){name="Invisible Audience Compatibility"},"Audience.mat");
+  Color cyan=new Color(.12f,.85f,1f),pink=new Color(1,.12f,.54f),violet=new Color(.43f,.25f,1);
+  void Tube(Vector3 a,Vector3 b,float w,Color c,bool halo=true){Rod(a,b,w,"Neon",c);if(halo)Rod(a,b,w*2.8f,"Halo",c*.5f);}
+  // Fixed stable platform, no moving floor or forced camera motion.
+  Box("Structure",new Vector3(0,-.14f,.2f),new Vector3(4.9f,.28f,4.5f));
+  Box("Deck",new Vector3(0,.007f,.2f),new Vector3(4.72f,.014f,4.32f));
+  foreach(int side in new[]{-1,1}){
+   var c=side<0?cyan:pink;
+   Tube(new Vector3(side*2.43f,.025f,-2.03f),new Vector3(side*2.43f,.025f,2.44f),.025f,c);
+   Tube(new Vector3(side*.12f,.025f,2.44f),new Vector3(side*2.43f,.025f,2.44f),.025f,c);
+   Tube(new Vector3(side*.12f,.025f,-2.03f),new Vector3(side*2.43f,.025f,-2.03f),.025f,c);
+  }
+  // Dark suspended runway and a subtle grid below the eye line, opening into a black virtual void.
+  Box("Structure",new Vector3(0,-.37f,17),new Vector3(7,.15f,29));
+  for(int i=0;i<18;i++)Box("Dim",new Vector3(0,-.286f,3+i*1.7f),new Vector3(6.9f,.008f,.018f),new Color(.025f,.085f,.13f));
+  for(int i=-3;i<=3;i++)Box("Dim",new Vector3(i,-.283f,17),new Vector3(.016f,.008f,29),new Color(.025f,.085f,.13f));
+  // Perspective portal rhythm. All bright rails remain outside the central reading area.
+  for(int k=0;k<7;k++){
+   float z=6+k*k*1.25f+k*2f;float w=4.2f+k*.12f;float y=5.3f+k*.06f;
+   var points=new[]{new Vector3(-w,-.2f,z),new Vector3(-w,3.7f,z),new Vector3(-2.3f,y,z),new Vector3(2.3f,y,z),new Vector3(w,3.7f,z),new Vector3(w,-.2f,z)};
+   for(int j=0;j<points.Length-1;j++){
+    var c=j<2?cyan:j>2?pink:violet;c*=Mathf.Lerp(1,.32f,k/6f);
+    Tube(points[j],points[j+1],k==0?.04f:.033f,c);
+    var a=points[j]+Vector3.forward*.15f;var b=points[j+1]+Vector3.forward*.15f;
+    Rod(a,b,.11f,"Structure");
+   }
+  }
+  // Side pylons and ascending equalizer steps give nearby parallax without blocking the kit.
+  foreach(int side in new[]{-1,1})for(int k=0;k<8;k++){
+   float z=3.2f+k*3f;float x=side*(5.3f+(k%2)*.7f);float h=1.4f+(k%4)*.52f;var c=side<0?cyan:pink;
+   Box("Structure",new Vector3(x,h*.5f-.2f,z),new Vector3(.5f,h,.65f));
+   Tube(new Vector3(x,.1f,z-.34f),new Vector3(x,h-.3f,z-.34f),.022f,c*.6f);
+   for(int j=0;j<4;j++)Box("Neon",new Vector3(x,h-.2f-j*.22f,z-.345f),new Vector3(.34f,.07f,.018f),c*.6f);
+   Tube(new Vector3(side*4.6f,4.8f,z),new Vector3(side*7.3f,7.2f,z+4),.018f,c*.45f);
+  }
+  // Abstract distant suspended shards, deterministic and static (no particle spawning).
+  var random=new System.Random(29);
+  for(int i=0;i<90;i++){
+   float x=(float)(random.NextDouble()*36-18),y=(float)(random.NextDouble()*16-4),z=12+(float)random.NextDouble()*65;
+   if(Mathf.Abs(x)<4&&y<5&&y>0)x+=x>=0?5:-5;
+   float size=.015f+(float)random.NextDouble()*.025f;
+   Part("Dim",PrimitiveType.Cube,new Vector3(x,y,z),new Vector3(size,size,size),Quaternion.Euler(25,35,45),i%2==0?cyan*.24f:pink*.24f);
+  }
+  // Backdrop diamond, beyond the HUD and with no centre-crossing beam.
+  foreach(int side in new[]{-1,1}){
+   Tube(new Vector3(side*5,0,37),new Vector3(side*10,5,37),.045f,side<0?cyan*.35f:pink*.35f);
+   Tube(new Vector3(side*10,5,37),new Vector3(side*5,10,37),.045f,side<0?cyan*.35f:pink*.35f);
+  }
+  // A tiny non-visible reference preserves the existing stadium component's audience hook.
+  Box("Audience",new Vector3(0,-20,-20),Vector3.one*.01f);
+  var renders=new Dictionary<string,MeshRenderer>();foreach(var key in batches.Keys.ToArray())renders[key]=Finish(key);
+  renders["Audience"].enabled=false;
+  var so=new SerializedObject(show);so.FindProperty("audience").objectReferenceValue=renders["Audience"];so.FindProperty("stageTrim").objectReferenceValue=renders["Neon"];so.FindProperty("arenaTrim").objectReferenceValue=renders["Dim"];so.FindProperty("led").objectReferenceValue=renders["Halo"];so.ApplyModifiedPropertiesWithoutUndo();
+  var keyLight=new GameObject("Neon Kit Key");keyLight.transform.SetParent(root,false);keyLight.transform.rotation=Quaternion.Euler(48,-25,0);var light=keyLight.AddComponent<Light>();light.type=LightType.Directional;light.color=new Color(.7f,.8f,1);light.intensity=.85f;light.shadows=LightShadows.None;
+  RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.19f,.23f,.32f);RenderSettings.ambientEquatorColor=new Color(.11f,.14f,.21f);RenderSettings.ambientGroundColor=new Color(.04f,.05f,.09f);RenderSettings.fog=false;
+  var camera=UnityEngine.Object.FindFirstObjectByType<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.002f,.004f,.012f);camera.GetUniversalAdditionalCameraData().SetRenderer(1);
+  var music=UnityEngine.Object.FindFirstObjectByType<MusicManager>();var musicSo=new SerializedObject(music);musicSo.FindProperty("song").objectReferenceValue=AssetDatabase.LoadAssetAtPath<SongData>("Assets/_RIMSHOT/Resources/Music/Imported/rimshot-technique-practice-v1.asset");musicSo.ApplyModifiedPropertiesWithoutUndo();
+  var profile=BuildProfile.GetActiveBuildProfile();if(profile.overrideGlobalScenes){if(!profile.scenes.Any(s=>s.path==Scene))profile.scenes=profile.scenes.Concat(new[]{new EditorBuildSettingsScene(Scene,true)}).ToArray();}else if(!EditorBuildSettings.scenes.Any(s=>s.path==Scene))EditorBuildSettings.scenes=EditorBuildSettings.scenes.Concat(new[]{new EditorBuildSettingsScene(Scene,true)}).ToArray();EditorUtility.SetDirty(profile);
+  EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());AssetDatabase.SaveAssets();
+  foreach(var mesh in scratch)UnityEngine.Object.DestroyImmediate(mesh);scratch.Clear();return new{scene=Scene,batches=renders.Count,triangles=renders.Values.Sum(r=>r.GetComponent<MeshFilter>().sharedMesh.triangles.Length/3),lights=1};
+ }
+}

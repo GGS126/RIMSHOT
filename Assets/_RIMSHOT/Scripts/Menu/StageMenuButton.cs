@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -210,7 +210,7 @@ namespace Rimshot
         public void OpenTutorial() => LoadScene(StageScene, true);
         public void OpenDrumSetup() => LoadScene(StageScene, false, calibration: true);
         public void OpenMainMenu() => LoadScene(MenuScene, false);
-        public void OpenStage() => LoadScene(StageMenuPanels.UseArcadeVenue ? "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" : StageScene, false);
+        public void OpenStage() => LoadScene(StageMenuPanels.VenueScene, false);
 
         private void LoadScene(string path, bool tutorial, bool calibration = false)
         {
