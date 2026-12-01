@@ -70,6 +70,12 @@ namespace Rimshot
 
         public void ReactToPerformance(float gain) => Change(gain);
 
+        public void CelebrateCombo()
+        {
+            Change(3f);
+            Cue?.Invoke(CrowdCue.Cheer);
+        }
+
         public void CelebrateChallenge()
         {
             Change(4f);

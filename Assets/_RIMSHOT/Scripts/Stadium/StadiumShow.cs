@@ -42,6 +42,12 @@ namespace Rimshot
         private static readonly Color Failure = new(.44f, .36f, .67f);
 
         private MaterialPropertyBlock properties;
+        private StageScore score;
+        private int comboMilestone;
+        private double celebrateUntil = double.NegativeInfinity;
+        private double nextComboCheer;
+        private float celebration;
+        private static readonly int Celebration = Shader.PropertyToID("_Celebration");
         private ArenaLook look;
         private SongData activeSong;
         private double resultPosition;
@@ -56,6 +62,9 @@ namespace Rimshot
         private void OnEnable()
         {
             properties ??= new MaterialPropertyBlock();
+            score = FindFirstObjectByType<StageScore>();
+            if (score != null) score.NotePerformed += OnScoredNote;
+            hype.Cue += OnCrowdCue;
             qte.Result += OnResult;
             battle.Changed += OnBattleChanged;
             battle.Restarted += OnRestart;
@@ -67,6 +76,8 @@ namespace Rimshot
 
         private void OnDisable()
         {
+            if (score != null) score.NotePerformed -= OnScoredNote;
+            hype.Cue -= OnCrowdCue;
             qte.Result -= OnResult;
             battle.Changed -= OnBattleChanged;
             battle.Restarted -= OnRestart;
@@ -77,10 +88,32 @@ namespace Rimshot
 
         private void OnRestart()
         {
+            comboMilestone = 0; celebration = 0f; nextComboCheer = 0d;
+            celebrateUntil = double.NegativeInfinity;
             resultPosition = leftDsp = rightDsp = double.NegativeInfinity;
             hitEnergy = feverBlend = 0f;
             lastPhase = battle.Phase;
             SelectLook();
+        }
+
+        private void OnScoredNote(DrumHit hit, NoteTechnique technique, bool succeeded)
+        {
+            if (score == null || music.State != MusicState.Playing || StageMenuPanels.PerformancePaused) return;
+            var milestone = score.Combo / 16;
+            // A recovered combo may celebrate again, but never on every note or duplicate callback.
+            if (score.Combo < 16) comboMilestone = 0;
+            if (milestone <= comboMilestone) return;
+            comboMilestone = milestone;
+            if (music.Position < nextComboCheer) return;
+            nextComboCheer = music.Position + 8d;
+            hype.CelebrateCombo();
+        }
+
+        private void OnCrowdCue(CrowdCue cue)
+        {
+            if (music.State != MusicState.Playing || StageMenuPanels.PerformancePaused) return;
+            if (cue is CrowdCue.Cheer or CrowdCue.Fever or CrowdCue.Victory or CrowdCue.Finale)
+                celebrateUntil = music.Position + (cue == CrowdCue.Cheer ? 2.5d : 3.5d);
         }
 
         private void SelectLook()
@@ -170,6 +203,8 @@ namespace Rimshot
             {
                 feverBlend = Mathf.MoveTowards(feverBlend, fever.IsActive ? 1f : 0f, Time.deltaTime * 2.7f);
                 hitEnergy = Mathf.MoveTowards(hitEnergy, 0f, Time.deltaTime * 2.4f);
+                var target = playing ? Mathf.Max(feverBlend * .85f, Mathf.Clamp01((float)(celebrateUntil - position) / .65f)) : 0f;
+                celebration = Mathf.MoveTowards(celebration, target, Time.deltaTime * (target > celebration ? 2f : 1.2f));
             }
             var variety = Mathf.Clamp01((float)(hype.PerformanceAccentUntil - position) / .65f);
             var hitAccent = Mathf.Max(hitEnergy, .35f * variety) * (battle.IsFinished ? 1f - tail : 1f);
@@ -213,7 +248,9 @@ namespace Rimshot
 
             properties.SetColor(StageTint, Color.Lerp(new Color(.44f, .50f, .63f), tint * .60f, effects * .6f));
             properties.SetFloat(SongBeat, beat);
-            properties.SetFloat(Motion, Mathf.Lerp(.06f, motion, effects));
+            // Quiet spectators at rest; stronger arms/jumps only on earned or authored highlights.
+            properties.SetFloat(Motion, Mathf.Lerp(.03f, Mathf.Min(motion, .38f), effects));
+            properties.SetFloat(Celebration, celebration * Mathf.Clamp01(PlayerSettings.Get(PlayerSettings.Option.Stage)));
             audience.SetPropertyBlock(properties);
 
             if (led != null)

@@ -4,6 +4,7 @@ Shader "Rimshot/Stadium Surface"
     {
         _StageTint ("Stage tint", Color) = (1, 1, 1, 1)
         _SongBeat ("Song beat", Float) = 0
+        _Celebration ("Celebration", Range(0, 1)) = 0
         _Motion ("Audience motion", Range(0, 1)) = 0
     }
 
@@ -22,6 +23,7 @@ Shader "Rimshot/Stadium Surface"
                 half4 _StageTint;
                 float _SongBeat;
                 float _Motion;
+                float _Celebration;
             CBUFFER_END
 
             struct Attributes
@@ -54,10 +56,12 @@ Shader "Rimshot/Stadium Surface"
                     crowdShade = lerp(1, .43, far);
                     float phase = _SongBeat * input.motion.y * 3.141593 + input.motion.x;
                     float wave = sin(phase);
-                    if (abs(input.motion.z) > 0 && distanceSq < 70)
+                    float group = .72 + .28 * sin(input.motion.x * 2.13);
+                    float excite = smoothstep(group - .45, group, _Celebration);
+                    if (abs(input.motion.z) > 0)
                     {
                         float clap = smoothstep(0.22, 0.48, _Motion);
-                        float cheer = smoothstep(0.53, 0.9, _Motion);
+                        float cheer = excite;
                         float angle = lerp(0.09, -0.25 + 0.30 * wave, clap);
                         angle = input.motion.z * lerp(angle, 2.28 + 0.29 * wave, cheer);
                         float s, c;
@@ -66,7 +70,8 @@ Shader "Rimshot/Stadium Surface"
                         positionOS.xy = input.shoulder.xy + float2(c * arm.x - s * arm.y, s * arm.x + c * arm.y);
                         positionOS.z -= (0.08 + 0.04 * wave) * clap;
                     }
-                    positionOS.y += (0.012 + 0.095 * _Motion) * (0.5 + 0.5 * wave) * (1 - .75 * far);
+                    positionOS.y += .17 * excite * pow(max(0, wave), 2);
+                    positionOS.y += (0.004 + 0.025 * _Motion) * (0.5 + 0.5 * wave) * (1 - .75 * far);
                     positionOS.x += 0.04 * _Motion * sin(phase * 0.64) * (1 - far);
                 }
                 output.position = TransformObjectToHClip(positionOS);

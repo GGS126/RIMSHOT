@@ -15,16 +15,36 @@ namespace Rimshot
         [SerializeField] private AudioClip victory;
         [SerializeField, Range(0, 1)] private float volume = 0.65f;
 
+        private BossBattle battle;
+        private AudioClip recordedCheer;
+        private double nextRecordedCheer;
+        private float reactionGain;
+        private float reactionAge;
+        private bool recordedReaction;
         private MusicState lastState;
         private int lastBeat = -1;
         private int priority;
         private bool suspended;
 
-        private void OnEnable() => hype.Cue += OnCue;
+        private void OnEnable()
+        {
+            recordedCheer = Resources.Load<AudioClip>("Crowd/voicebosch-crowd-cheering-198411");
+            battle = FindFirstObjectByType<BossBattle>();
+            if (battle != null) battle.Restarted += ResetPlayback;
+            ResetPlayback();
+            hype.Cue += OnCue;
+        }
 
         private void OnDisable()
         {
             hype.Cue -= OnCue;
+            if (battle != null) battle.Restarted -= ResetPlayback;
+            ResetPlayback();
+        }
+
+        private void ResetPlayback()
+        {
+            nextRecordedCheer = 0d; recordedReaction = false; reactionAge = 0f; priority = 0;
             ambience.Stop();
             reaction.Stop();
             lastState = MusicState.Idle;
@@ -35,6 +55,8 @@ namespace Rimshot
         private void Update()
         {
             var state = music.State;
+            if (state == MusicState.Scheduled && lastState is MusicState.Ended or MusicState.Idle)
+                nextRecordedCheer = 0d;
             if (state == MusicState.Paused || (state == MusicState.Scheduled && suspended))
             {
                 if (!suspended)
@@ -81,6 +103,13 @@ namespace Rimshot
                 reaction.Stop();
                 lastBeat = -1;
             }
+            if (recordedReaction && reaction.isPlaying && state is MusicState.Playing or MusicState.Ended)
+            {
+                var age = reactionAge += Time.unscaledDeltaTime;
+                reaction.volume = reactionGain * PlayerSettings.Get(PlayerSettings.Option.Crowd) *
+                    Mathf.Clamp01(age / .12f) * Mathf.Clamp01((3.2f - age) / .6f);
+                if (age >= 3.2f) { reaction.Stop(); recordedReaction = false; }
+            }
             lastState = state;
         }
 
@@ -102,9 +131,15 @@ namespace Rimshot
         {
             if (clip == null || (reaction.isPlaying && priority >= rank))
                 return;
+            bool useRecording = rank >= 3 && recordedCheer != null;
+            if (useRecording && music.Position < nextRecordedCheer) return;
+            if (useRecording) nextRecordedCheer = music.Position + 8d;
             reaction.Stop();
-            reaction.clip = clip;
-            reaction.volume = 0.72f * volume * gain * PlayerSettings.Get(PlayerSettings.Option.Crowd);
+            recordedReaction = useRecording;
+            reactionAge = 0f;
+            reactionGain = .72f * volume * (useRecording ? Mathf.Min(gain, .36f) : gain);
+            reaction.clip = useRecording ? recordedCheer : clip;
+            reaction.volume = (useRecording ? 0f : reactionGain) * PlayerSettings.Get(PlayerSettings.Option.Crowd);
             reaction.Play();
             priority = rank;
         }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
@@ -45,6 +45,32 @@ public static class BuildNeonLive
  }
  static void Label(string text,Vector3 pos,float size,Color color)
  {var go=new GameObject("Sign "+text);go.transform.SetParent(root,false);go.transform.position=pos;go.transform.rotation=Quaternion.identity;var label=go.AddComponent<TextMesh>();label.text=text;label.font=StageMenuPanels.MenuFont;label.fontSize=64;label.characterSize=size;label.anchor=TextAnchor.MiddleCenter;label.color=color;go.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;}
+    public static void ConfigureCrowdMesh(Mesh mesh)
+    {
+        if (mesh.vertexCount != 126 * 150) throw new Exception("Unexpected live crowd topology");
+        var motion = new List<Vector4>(mesh.vertexCount);
+        var shoulders = new List<Vector3>(mesh.vertexCount);
+        var positions = new List<Vector3>();
+        foreach (int side in new[] {-1, 1}) for (int row=0;row<3;row++) for(int j=0;j<12;j++)
+            positions.Add(new Vector3(side*(5.4f+row*.95f),.12f+row*.8f,5.7f+j*.97f));
+        for(int row=0;row<3;row++) for(int j=0;j<12;j++) positions.Add(new Vector3(-5.25f+j*.95f,.12f+row*.8f,20+row*1.25f));
+        for(int j=0;j<18;j++) positions.Add(new Vector3(-5.8f+j*.68f,2.27f,-5.6f));
+        for(int person=0;person<126;person++)
+        {
+            float h=.94f+(person%5)*.035f;
+            for(int vertex=0;vertex<150;vertex++)
+            {
+                // Body24, head6, legs48, arms48, visor24. Shared phase keeps the avatar rigid.
+                int hand = vertex >= 78 && vertex < 102 ? -1 : vertex >= 102 && vertex < 126 ? 1 : 0;
+                motion.Add(new Vector4(Mathf.Repeat(person*2.399963f,6.283185f), .92f+(person%7)*.025f, hand, 1));
+                shoulders.Add(positions[person]+new Vector3(hand*.20f,h*1.015f,0));
+            }
+        }
+        mesh.SetUVs(0,motion);mesh.SetUVs(1,shoulders);
+        mesh.RecalculateBounds();var bounds=mesh.bounds;bounds.Expand(new Vector3(.7f,1.4f,.4f));mesh.bounds=bounds;
+        EditorUtility.SetDirty(mesh);
+    }
+
  public static object Run()
  {
   if(EditorApplication.isPlaying)throw new Exception("Stop Play Mode first");
@@ -227,7 +253,7 @@ public static class BuildNeonLive
 
   var renders=new Dictionary<string,MeshRenderer>();foreach(var key in batches.Keys.ToArray())renders[key]=Finish(key);
   var crowdMesh=renders["Audience"].GetComponent<MeshFilter>().sharedMesh;var motion=new List<Vector4>();
-  foreach(var v in crowdMesh.vertices)motion.Add(new Vector4(Mathf.Repeat(v.x*1.7f+v.z*.4f,6.28f),.9f,0,1));crowdMesh.SetUVs(0,motion);EditorUtility.SetDirty(crowdMesh);
+  ConfigureCrowdMesh(crowdMesh);
   var so=new SerializedObject(show);so.FindProperty("audience").objectReferenceValue=renders["Audience"];so.FindProperty("stageTrim").objectReferenceValue=renders["Neon"];so.FindProperty("arenaTrim").objectReferenceValue=renders["Dim"];so.FindProperty("led").objectReferenceValue=renders["LedWall"];so.ApplyModifiedPropertiesWithoutUndo();
   var keyLight=new GameObject("Neon Kit Key");keyLight.transform.SetParent(root,false);keyLight.transform.rotation=Quaternion.Euler(48,-25,0);var light=keyLight.AddComponent<Light>();light.type=LightType.Directional;light.color=new Color(.7f,.8f,1);light.intensity=1.0f;light.shadows=LightShadows.None;
   RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.28f,.32f,.43f);RenderSettings.ambientEquatorColor=new Color(.17f,.20f,.29f);RenderSettings.ambientGroundColor=new Color(.04f,.05f,.09f);RenderSettings.fog=false;
