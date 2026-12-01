@@ -49,8 +49,9 @@ namespace Rimshot
             if (combatTest != null && combatTest.Clip != null && !catalog.Contains(combatTest))
                 catalog = catalog.Append(combatTest).ToArray();
 #endif
-            var rhythmSong = Resources.Load<SongData>("Music/Pocket Rhythm");
-            if (rhythmSong != null && !catalog.Contains(rhythmSong)) catalog = catalog.Append(rhythmSong).ToArray();
+            foreach (var rhythmSong in Resources.LoadAll<SongData>("Music").OrderBy(s => s.Title))
+                if (rhythmSong != null && rhythmSong.Clip != null && rhythmSong.Duration > 0 && !catalog.Contains(rhythmSong))
+                    catalog = catalog.Append(rhythmSong).ToArray();
             var previousIndex = System.Array.FindIndex(catalog, song => song.RecordId == lastPlayedRecordId);
             if (previousIndex >= 0) songIndex = previousIndex;
             selectionPanel = NewPanel("Song Selection", 850, 535, new Vector3(0, 1.55f, 2.30f), 4);
