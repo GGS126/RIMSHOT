@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "song": "TRACK 01 - CHART B",
+  "originalNotes": 731,
+  "notes": 596,
+  "removedIntro": 14,
+  "removedRest": 34,
+  "removedDenseHiHat": 87,
+  "hideTilesBeforeSeconds": 3,
+  "firstHitSeconds": 5.590839,
+  "rests": [
+    [
+      24,
+      25.6
+    ],
+    [
+      49.6,
+      51.2
+    ],
+    [
+      75.2,
+      76.8
+    ]
+  ],
+  "perfectMs": 110,
+  "goodMs": 220,
+  "comboProtectionSeconds": 2,
+  "scoreOnlyActualHits": true,
+  "missStatsPreserved": true,
+  "recordSuffix": ".assist.v1",
+  "checks": 52,
+  "questPlayVerified": false,
+  "apk": "C:/Users/GSS/Documents/Codex/2026-11-08/new-chat/outputs/RIMSHOT-Showcase-Assist.apk",
+  "sha256": "2AD8AF366689981F13A19104ED9550C5997FD4DB9BEDDEB293F011E193B361FF",
+  "bytes": 108667224,
+  "errors": 0,
+  "warnings": 5,
+  "installedWithDataPreserved": true,
+  "launchStatus": "ok"
+}

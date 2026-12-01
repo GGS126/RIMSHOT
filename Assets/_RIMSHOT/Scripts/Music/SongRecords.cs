@@ -15,7 +15,7 @@ namespace Rimshot
             public int Combo;
         }
 
-        private static string Key(SongData song) => "Rimshot.SongBest.v1." + song.RecordId;
+        private static string Key(SongData song) => "Rimshot.SongBest.v1." + song.RecordId + (song.PresentationAssist ? ".assist.v1" : "");
 
         public static Record Read(SongData song)
         {

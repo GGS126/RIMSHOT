@@ -155,7 +155,7 @@ namespace Rimshot
         {
             if(fallingQteCanvas!=null)fallingQteCanvas.enabled=false;
             if(fallingLegacyBattleCanvas!=null)fallingLegacyBattleCanvas.enabled=false;
-            bool visible=!paused&&(music.State==MusicState.Playing||music.IsStarting);
+            bool visible=!paused&&(music.State==MusicState.Playing||music.IsStarting) && (!music.Song.PresentationAssist || (!music.IsStarting && music.Position>=3d));
             tileCanvas.enabled=visible;
             if(!visible){ShowNoteRings(0,0,false);return;}
             fallingFlow.rectTransform.anchorMax=new Vector2(flow.Normalized,1);
@@ -163,7 +163,7 @@ namespace Rimshot
             fallingBoss.rectTransform.anchorMax=new Vector2((float)battle.BossHp/Mathf.Max(1,battle.BossMaxHp),1);
             if(Time.unscaledTime>=fallingTextRefresh) {
                 fallingTextRefresh=Time.unscaledTime+.1f;
-                SetText(fallingStats,music.RhythmOnly ? $"{score.Score:N0}점{(depthRoot == null && PlayerSettings.Get(PlayerSettings.Option.HudCombo) >= .5f ? $"   ·   {score.Combo} COMBO" : "")}   ·   {music.Position:0} / {music.Duration:0}초" : $"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
+                SetText(fallingStats,music.RhythmOnly ? $"{(music.Song.PresentationAssist ? "시연 보조 · " : "")}{score.Score:N0}점{(depthRoot == null && PlayerSettings.Get(PlayerSettings.Option.HudCombo) >= .5f ? $"   ·   {score.Combo} COMBO" : "")}   ·   {music.Position:0} / {music.Duration:0}초" : $"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
             }
             int count=0,mask=0;double horizon=FallingHorizon;
             var authored=qte!=null?qte.Authored:null;

@@ -125,6 +125,8 @@ namespace Rimshot
         [SerializeField] private bool tilePlaytest;
         public bool TilePlaytest => tilePlaytest;
         [SerializeField] private bool rhythmOnly;
+        [SerializeField] private bool presentationAssist;
+        public bool PresentationAssist => presentationAssist;
         public bool RhythmOnly => rhythmOnly;
         [SerializeField] private bool symbolNotes;
         public bool SymbolNotes => symbolNotes;

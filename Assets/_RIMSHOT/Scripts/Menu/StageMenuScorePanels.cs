@@ -234,7 +234,7 @@ namespace Rimshot
             playButton.gameObject.SetActive(false);
             var title = reason == SongEndReason.Victory ? "보스 격파" :
                 reason == SongEndReason.Defeat ? "플레이어 패배" : "곡 완료";
-            resultTitle.text = $"{title}\n{(combatPractice ? "보스전 연습" : music.Song.Title)}";
+            resultTitle.text = $"{title}{(music.Song.PresentationAssist ? " · 시연 보조" : "")}\n{(combatPractice ? "보스전 연습" : music.Song.Title)}";
             var qteRate = score.QteAttempts == 0 ? "—" : ((float)score.QteSuccess / score.QteAttempts).ToString("P0");
             RefreshResultHeadline(best);
             resultStats.text = (music.RhythmOnly
