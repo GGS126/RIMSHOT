@@ -53,7 +53,7 @@ namespace Rimshot
                 if (rhythmSong != null && rhythmSong.Clip != null && rhythmSong.Duration > 0 && !catalog.Contains(rhythmSong))
                     catalog = catalog.Append(rhythmSong).ToArray();
             var previousIndex = System.Array.FindIndex(catalog, song => song.RecordId == lastPlayedRecordId);
-            if (previousIndex >= 0) songIndex = previousIndex;
+            songIndex = previousIndex >= 0 ? previousIndex : Mathf.Max(0, System.Array.FindIndex(catalog, s => s.RhythmOnly));
             selectionPanel = NewPanel("Song Selection", 850, 535, new Vector3(0, 1.55f, 2.30f), 4);
             Label(selectionPanel, "곡 선택", 0, 212, 750, 58, 43);
             selectionTitle = Label(selectionPanel, "", 0, 122, 720, 70, 42);
@@ -90,7 +90,7 @@ namespace Rimshot
             var seconds = Mathf.RoundToInt((float)song.Duration);
             var record = SongRecords.Read(song);
             selectionTitle.text = song.Title;
-            selectionDetails.text = $"{song.Bpm:0.#} BPM    ·    {seconds / 60}:{seconds % 60:00}    ·    {song.Difficulty}";
+            selectionDetails.text = $"{(song.RhythmOnly ? "연주 모드" : "기존 스테이지")}    ·    {song.Bpm:0.#} BPM    ·    {seconds / 60}:{seconds % 60:00}    ·    {song.Difficulty}";
             selectionRecord.text = record.Played
                 ? $"최고 점수  {record.Score:N0}     최고 랭크  {record.Rank}"
                 : "처음 플레이하는 곡";

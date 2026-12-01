@@ -9,7 +9,7 @@ var keyboard=InputSystem.AddDevice<Keyboard>();InputState.Change(keyboard,new Ke
 string key="Rimshot.SongBest.v1."+m.Song.RecordId;bool had=PlayerPrefs.HasKey(key);string saved=PlayerPrefs.GetString(key);
 try{
 void Reset(){Call(m,"OnApplicationFocus",true);Call(b,"OnApplicationFocus",true);m.RestartPerformance();Set(m,"focused",true);Set(m,"scheduledDspTime",0d);Set(m,"scheduledPosition",0d);Set(m,"<State>k__BackingField",MusicState.Scheduled);}
-void Clock(double t){Call(m,"Tick",t);Call(s,"LateUpdate");Call(menu,"UpdateFallingHud");}
+void Clock(double t){keyboard.MakeCurrent();InputState.Change(keyboard,new KeyboardState(Key.V));Call(m,"Tick",t);Call(s,"LateUpdate");Call(menu,"UpdateFallingHud");}
 foreach(var mode in new[]{"ready","unprepared","wronghand","missing"}){
 Reset();double t=m.Song.FirstBeatOffset+m.Song.Lifts[0].Beat*m.BeatLength;Clock(t-2);if(mode!="unprepared")for(int i=0;i<7;i++)g.Sample(0,t,t-.4+i*.05,true,true,true,true);
 Clock(t-.01);Check(!string.IsNullOrEmpty(s.LiftHint),"Lift hint");int before=s.Perfect;

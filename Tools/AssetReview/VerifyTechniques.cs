@@ -13,6 +13,6 @@ var pad=UnityEngine.Object.FindObjectsByType<DrumPad>(FindObjectsSortMode.None).
 float speed=kind==NoteTechnique.Soft?(success?1f:4f):4f;float distance=success?.24f:.01f;
 var hit=new DrumHit(pad,null,speed,t,swingDistance:distance,motionValid:true);var j=new RhythmJudgment(hit,0,0,RhythmGrade.Perfect);Call(s,"OnJudged",j);
 Check(s.Perfect==1&&s.Combo==1,"Timing preserved");Check(s.TechniqueSuccess==(success?1:0)&&s.TechniqueBonus==(success?25:0),"Bonus");Check(s.Score==(success?125:100),"Score total");Call(s,"OnJudged",j);Check(s.Score==(success?125:100),"Duplicate bonus");
-var menu=UnityEngine.Object.FindFirstObjectByType<StageMenuPanels>();var label=(UnityEngine.UI.Text)menu.GetType().GetField("tileResult",F).GetValue(menu);Check(label.text.Contains(success?"성공":"기본 타격"),"Technique feedback");
+var menu=UnityEngine.Object.FindFirstObjectByType<StageMenuPanels>();var label=(UnityEngine.UI.Text)menu.GetType().GetField("tileResult",F).GetValue(menu);var motion=(UnityEngine.UI.Text)menu.GetType().GetField("fallingTechniqueFeedback",F).GetValue(menu);Check(label.text=="PERFECT"&&motion.text.Contains(success?"성공":"기본 판정 인정"),"Separate technique feedback");
 }
 m.RestartPerformance();Check(s.TechniqueSuccess==0&&s.TechniqueBonus==0,"Restart technique state");return new{passed=n,soft=11,power=9,physicalQuestVerified=false};}}

@@ -10,12 +10,15 @@ namespace Rimshot
             DrumType.Snare, DrumType.Tom1, DrumType.Kick, DrumType.Tom2, DrumType.Crash };
         private const double FallingHorizon = 2.5d;
         private const float FallingStrikeY = -132f;
+        private float FallingTravel => music.RhythmOnly ? 280f : 300f;
         private RectTransform[] fallingNotes;
         private readonly StageScore.TileCue[] fallingCues = new StageScore.TileCue[32];
         private readonly Image[] fallingFaces = new Image[32];
         private readonly Image[] fallingLanes = new Image[7];
         private readonly Text[] fallingNoteLabels = new Text[32];
         private Text fallingBattle, fallingStats;
+        private Text fallingTechniqueFeedback;
+        private float fallingTechniqueUntil;
         private Canvas fallingQteCanvas, fallingLegacyBattleCanvas;
         private Image fallingFlow, fallingBoss, fallingHp, fallingRoll;
         private readonly Text[] fallingLaneLabels = new Text[7];
@@ -119,6 +122,12 @@ namespace Rimshot
                 fallingFlow.transform.parent.gameObject.SetActive(false);
                 fallingHp.transform.parent.gameObject.SetActive(false);
                 fallingBoss.transform.parent.gameObject.SetActive(false);
+                BuildTechniqueLegend();
+                fallingBattle.rectTransform.anchoredPosition = new Vector2(0,-254);
+                fallingBattle.fontSize=18;
+                fallingBattle.rectTransform.sizeDelta=new Vector2(630,20);
+                tileResult.rectTransform.anchoredPosition=new Vector2(0,-195);
+                fallingTechniqueFeedback=Label(tilePanel,"",0,-229,620,24,20);
             }
             ResetTilePlaytestHud();
         }
@@ -150,7 +159,7 @@ namespace Rimshot
             fallingBoss.rectTransform.anchorMax=new Vector2((float)battle.BossHp/Mathf.Max(1,battle.BossMaxHp),1);
             if(Time.unscaledTime>=fallingTextRefresh) {
                 fallingTextRefresh=Time.unscaledTime+.1f;
-                SetText(fallingStats,music.RhythmOnly ? $"{score.Score:N0}점   ·   {score.Combo} COMBO   ·   {music.Position:0} / {music.Duration:0}초" : $"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
+                SetText(fallingStats,music.RhythmOnly ? $"{score.Score:N0}점{(PlayerSettings.Get(PlayerSettings.Option.HudCombo) >= .5f ? $"   ·   {score.Combo} COMBO" : "")}   ·   {music.Position:0} / {music.Duration:0}초" : $"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
             }
             int count=0,mask=0;double horizon=FallingHorizon;
             var authored=qte!=null?qte.Authored:null;
@@ -187,6 +196,7 @@ namespace Rimshot
                 count=free&&battle.Phase!=BattlePhase.Recovery?score.ReadTileCues(fallingCues,horizon):0;
                 SetText(fallingBattle,battle.Phase==BattlePhase.Prepare?$"공격 예고":battle.Phase==BattlePhase.Recovery?"연주로 복귀":"판정선에 닿을 때 타격");
                 fallingBattle.color=battle.Phase==BattlePhase.Prepare?WarningTint:CyanTint;
+                if (music.RhythmOnly) SetText(fallingBattle,"판정선에서 타격 · 자유 타격은 감점 없음");
             }
             if (music.RhythmOnly && !string.IsNullOrEmpty(score.LiftHint))
             { SetText(fallingBattle,score.LiftHint); fallingBattle.color=new Color32(210,174,255,255); }
@@ -207,14 +217,14 @@ namespace Rimshot
                 fallingRollLinks[i].gameObject.SetActive(false);
                 if(!show)continue;
                 var cue=fallingCues[i];float progress=(float)(cue.Seconds/horizon);
-                fallingNotes[i].anchoredPosition=new Vector2(FallingX(cue.Instrument),FallingStrikeY+Mathf.Clamp(progress,-.06f,1)*300);
+                fallingNotes[i].anchoredPosition=new Vector2(FallingX(cue.Instrument),FallingStrikeY+Mathf.Clamp(progress,-.06f,1)*FallingTravel);
                 if (cue.Technique == NoteTechnique.Roll && cue.NextSeconds > cue.Seconds)
                 {
                     float from = Mathf.Clamp01((float)(cue.Seconds/horizon));
                     float to = Mathf.Clamp01((float)(cue.NextSeconds/horizon));
                     var link = fallingRollLinks[i]; link.gameObject.SetActive(to > from);
-                    link.rectTransform.anchoredPosition = new Vector2(FallingX(cue.Instrument), FallingStrikeY + (from + to)*150f);
-                    link.rectTransform.sizeDelta = new Vector2(14, (to-from)*300f);
+                    link.rectTransform.anchoredPosition = new Vector2(FallingX(cue.Instrument), FallingStrikeY + (from + to)*FallingTravel*.5f);
+                    link.rectTransform.sizeDelta = new Vector2(14, (to-from)*FallingTravel);
                 }
                 float width=FallingChipWidth(cue.Instrument);
                 bool soft = cue.Technique == NoteTechnique.Soft; bool power = cue.Technique == NoteTechnique.Power;
@@ -234,6 +244,7 @@ namespace Rimshot
             ShowNoteRings(mask,count>0?1-Mathf.Clamp01((float)(fallingCues[0].Seconds/horizon)):.7f,false);
             strikeLine.color=battleInput?WarningTint:new Color32(229,246,255,255);
             tileResult.enabled=Time.unscaledTime<tileResultUntil&&PlayerSettings.Get(PlayerSettings.Option.HudJudgment)>=.5f;
+            if(fallingTechniqueFeedback!=null) fallingTechniqueFeedback.enabled=Time.unscaledTime<fallingTechniqueUntil&&PlayerSettings.Get(PlayerSettings.Option.HudJudgment)>=.5f;
         }
 
         private void OnFallingKeyHit(DrumType type,RhythmGrade grade,float now)
@@ -252,7 +263,7 @@ namespace Rimshot
                 bool visible=remaining>=0&&remaining<=horizon;
                 fallingBeatLines[i].gameObject.SetActive(visible);
                 if(!visible)continue;
-                fallingBeatLines[i].anchoredPosition=new Vector2(0,FallingStrikeY+(float)(remaining/horizon)*300);
+                fallingBeatLines[i].anchoredPosition=new Vector2(0,FallingStrikeY+(float)(remaining/horizon)*FallingTravel);
                 bool measure=beat%4==0;
                 fallingBeatImages[i].color=new Color(.64f,.76f,.86f,measure ? .29f : .10f);
                 fallingBeatLines[i].sizeDelta=new Vector2(602,measure?2:1);

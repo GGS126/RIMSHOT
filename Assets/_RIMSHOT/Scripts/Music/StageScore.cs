@@ -22,6 +22,8 @@ namespace Rimshot
         [SerializeField, Min(.01f)] private float powerMinimumTravel = .16f;
         [SerializeField, Min(0)] private int techniquePoints = 25;
         public int TechniqueBonus { get; private set; }
+        public int TechniqueAward => techniquePoints;
+        public int RollAlternationAward => rollAlternatePoints;
         public int TechniqueSuccess { get; private set; }
         public NoteTechnique LastTechnique { get; private set; }
         public bool LastTechniqueSucceeded { get; private set; }

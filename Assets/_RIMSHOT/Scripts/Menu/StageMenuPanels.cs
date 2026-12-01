@@ -126,8 +126,9 @@ namespace Rimshot
                 MakeButton(pausePanel, "설정", 0, -53, 390, OpenSettings);
                 MakeButton(pausePanel, "홈으로", 0, -121, 390, navigator.OpenMainMenu);
                 if (music.Song.TilePlaytest) AddTileComparisonButtons();
+                if (music.RhythmOnly) MakeButton(pausePanel, "타일 연주 안내", 0, 123, 350, OpenTechniqueGuide, 28);
 #if UNITY_EDITOR
-                AddBattleAudioComparison();
+                if (!music.RhythmOnly) AddBattleAudioComparison();
 #endif
                 pausePanel.gameObject.SetActive(false);
                 pause = new InputAction(type: InputActionType.Button, binding: "<XRController>{LeftHand}/secondaryButton");
@@ -207,6 +208,7 @@ namespace Rimshot
         {
             pause?.Dispose();
             if (score != null) score.TileResolved -= OnTileResolved;
+            if (techniqueGuide != null) Destroy(techniqueGuide.gameObject);
             if (qte != null) qte.Result -= OnFallingBattleResult;
             DisposeRhythmHud();
             if (paused) PerformancePaused = false;
@@ -237,6 +239,8 @@ namespace Rimshot
                 return;
             }
             if (!pressed) return;
+            if (techniqueGuide != null && techniqueGuide.gameObject.activeSelf)
+            { CloseTechniqueGuide(); return; }
             if (strikeSettingsPanel != null && strikeSettingsPanel.gameObject.activeSelf)
             {
                 CloseStrikeSettings();
