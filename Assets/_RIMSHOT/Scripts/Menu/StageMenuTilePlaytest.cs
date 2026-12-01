@@ -177,8 +177,8 @@ namespace Rimshot
             tileResultUntil = now + (HasLargeJudgment ? .55f : .26f);
             tileResult.color = grade == RhythmGrade.Miss ? WarningTint : CyanTint;
             if (HasLargeJudgment && grade == RhythmGrade.Good) tileResult.color = new Color32(255, 222, 137, 255);
-            var feedback = grade == RhythmGrade.Good ? (HasLargeJudgment ? "GOOD" : offset < 0d ? "GOOD · 빠름" : "GOOD · 늦음") :
-                grade == RhythmGrade.Perfect ? "PERFECT" : "MISS";
+            var feedback = grade == RhythmGrade.Good ? (offset < 0d ? "GOOD · 빠름" : "GOOD · 늦음") :
+                grade == RhythmGrade.Perfect ? "PERFECT" : "MISS · " + FallingKeyName(instrument);
             if (fallingTechniqueFeedback != null) ShowTechniqueFeedback(grade, now);
             if (fallingTechniqueFeedback == null && music.RhythmOnly && grade != RhythmGrade.Miss && score.LastTechnique != NoteTechnique.Normal)
                 feedback += score.LastTechnique == NoteTechnique.Lift ? (score.LastTechniqueSucceeded ? " · LIFT 성공" : " · 기본 타격") : score.LastTechnique == NoteTechnique.Roll ? (score.LastTechniqueSucceeded ? " · 교대 연타" : " · 연타") : score.LastTechniqueSucceeded ? (score.LastTechnique == NoteTechnique.Soft ? " · 약타 성공" : " · 강타 성공") : " · 기본 타격";
@@ -196,6 +196,9 @@ namespace Rimshot
                 damageUntil[i] = 0f;
             }
             tileResultUntil = 0f;
+            System.Array.Clear(fallingKeyHitUntil, 0, fallingKeyHitUntil.Length);
+            System.Array.Clear(fallingKeyMissUntil, 0, fallingKeyMissUntil.Length);
+            foreach (var ghost in fallingMissGhosts) if (ghost != null) ghost.gameObject.SetActive(false);
             fallingTechniqueUntil = 0f;
             if(fallingTechniqueFeedback!=null) SetText(fallingTechniqueFeedback, "");
             SetText(tileResult, "");

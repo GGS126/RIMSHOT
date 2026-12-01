@@ -30,6 +30,8 @@ namespace Rimshot
         private readonly Image[] fallingRollLinks = new Image[32];
         private float fallingTextRefresh;
         private readonly float[] fallingKeyHitUntil = new float[7];
+        private readonly float[] fallingKeyMissUntil = new float[7];
+        private readonly Image[] fallingMissGhosts = new Image[7];
 
         private static float FallingChipWidth(DrumType type) => type == DrumType.Kick ? 82f :
             type is DrumType.Crash or DrumType.LeftCrash ? 78f : type == DrumType.HiHat ? 65f : 72f;
@@ -65,6 +67,8 @@ namespace Rimshot
                 FallingImage("Instrument Key",tilePanel,x,-161,80,37,new Color32(15,26,42,255));
                 FallingImage("Key Color",tilePanel,x,-179,80,3,tint);
                 fallingReceptors[lane]=FallingImage("Strike Receptor",tilePanel,x,FallingStrikeY,80,9,tint*.8f);
+                fallingMissGhosts[lane]=FallingImage("Missed Note Ghost",tilePanel,x,FallingStrikeY+17,74,24,new Color(1,.38f,.26f,.25f));
+                fallingMissGhosts[lane].gameObject.SetActive(false);
                 fallingLaneLabels[lane]=Label(tilePanel,FallingKeyName(FallingOrder[lane]),x,-160,78,30,20);
                 fallingLaneLabels[lane].resizeTextForBestFit=true;
                 fallingLaneLabels[lane].resizeTextMinSize=16;fallingLaneLabels[lane].resizeTextMaxSize=20;
@@ -206,8 +210,11 @@ namespace Rimshot
                 var tint=DrumPresentation.ColorFor(FallingOrder[lane]);bool roll=(nextLaneMask&(1<<(int)FallingOrder[lane]))!=0;
                 bool hit=Time.unscaledTime<fallingKeyHitUntil[lane];
                 fallingLanes[lane].color=Color.Lerp(new Color(.018f,.028f,.045f,.98f),new Color(tint.r,tint.g,tint.b,.98f),roll ? .22f : .055f);
-                fallingReceptors[lane].color=hit?Color.white:Color.Lerp(tint*.65f,tint,roll ? .8f : .2f);
-                fallingLaneLabels[lane].color=hit?Color.white:Color.Lerp(Color.white,tint,.25f);
+                bool miss=Time.unscaledTime<fallingKeyMissUntil[lane]&&PlayerSettings.Get(PlayerSettings.Option.HudJudgment)>=.5f;
+                fallingMissGhosts[lane].gameObject.SetActive(miss);
+                if(miss) fallingMissGhosts[lane].color=new Color(1,.38f,.26f,.25f*Mathf.Clamp01((fallingKeyMissUntil[lane]-Time.unscaledTime)/.4f));
+                fallingReceptors[lane].color=miss?WarningTint:hit?Color.white:Color.Lerp(tint*.65f,tint,roll ? .8f : .2f);
+                fallingLaneLabels[lane].color=miss?WarningTint:hit?Color.white:Color.Lerp(Color.white,tint,.25f);
             }
             UpdateFallingBeatLines(horizon,battleInput);
             for(int i=0;i<fallingNotes.Length;i++)
@@ -250,7 +257,9 @@ namespace Rimshot
         private void OnFallingKeyHit(DrumType type,RhythmGrade grade,float now)
         {
             int lane=Array.IndexOf(FallingOrder,type);
-            if(lane>=0&&grade!=RhythmGrade.Miss)fallingKeyHitUntil[lane]=now+.14f;
+            if(lane<0)return;
+            if(grade==RhythmGrade.Miss){fallingKeyMissUntil[lane]=now+.4f;fallingKeyHitUntil[lane]=0f;}
+            else {fallingKeyHitUntil[lane]=now+.14f;fallingKeyMissUntil[lane]=0f;}
         }
 
         private void UpdateFallingBeatLines(double horizon,bool battleInput)
