@@ -8,7 +8,7 @@ namespace Rimshot
     {
         private static readonly DrumType[] FallingOrder = { DrumType.LeftCrash, DrumType.HiHat,
             DrumType.Snare, DrumType.Tom1, DrumType.Kick, DrumType.Tom2, DrumType.Crash };
-        private const double FallingHorizon = 2.5d;
+        private double FallingHorizon => 2.5d / Math.Max(.5d, PlayerSettings.Get(PlayerSettings.Option.NoteSpeed));
         private const float FallingStrikeY = -132f;
         private float FallingTravel => music.RhythmOnly ? 280f : 300f;
         private RectTransform[] fallingNotes;
@@ -265,7 +265,7 @@ namespace Rimshot
         private void UpdateFallingBeatLines(double horizon,bool battleInput)
         {
             double beatLength=music.BeatLength;
-            double visualTime=music.Position-(battleInput?0d:PlayerSettings.Get(PlayerSettings.Option.Timing)/1000d);
+            double visualTime=music.Position-(battleInput?0d:PlayerSettings.Get(PlayerSettings.Option.VisualTiming)/1000d);
             int first=(int)Math.Ceiling((visualTime-music.Song.FirstBeatOffset)/beatLength);
             for(int i=0;i<fallingBeatLines.Length;i++) {
                 int beat=first+i;double remaining=music.Song.FirstBeatOffset+beat*beatLength-visualTime;

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using UnityEngine;
 
 namespace Rimshot
@@ -129,7 +129,7 @@ namespace Rimshot
             resultPanel = NewPanel("Stage Results", 850, 620, new Vector3(0, 1.62f, 1.95f), 5);
             resultPanel.localScale *= .87f;
             resultTitle = Label(resultPanel, "", 0, 246, 805, 88, 36);
-            resultStats = Label(resultPanel, "", 0, 26, 800, 326, 31);
+            resultStats = Label(resultPanel, "", 0, 26, 800, 326, 28);
             MakeButton(resultPanel, "다시 플레이", -269, -229, 246, music.RestartPerformance);
             MakeButton(resultPanel, combatPractice ? "연습 메뉴" : "곡 선택", 0, -229, 246, () =>
             {
@@ -252,6 +252,9 @@ namespace Rimshot
                 (music.RhythmOnly ? $"최대 콤보 {score.MaxCombo}\n동작 성공 {score.TechniqueSuccess}    동작 보너스 +{score.TechniqueBonus}\n연타 {score.RollHits} · 교대 {score.RollAlternations} · 보너스 +{score.RollBonus}\nLIFT 성공 {score.LiftHits} · 양손 마무리 {score.LiftPairs}\n" :
                 $"최대 콤보 {score.MaxCombo}    최고 FLOW {score.PeakFlow:0}\nQTE {score.QteSuccess}/{score.QteAttempts}    성공률 {qteRate}\n") +
                 (score.UsesSections ? $"GROOVE +{score.GrooveBonus}    FILL +{score.FillBonus}\n" : "") +
+                (score.AverageTimingMs is { } timing
+                    ? $"빠름 {score.EarlyHits}    늦음 {score.LateHits}    ±1ms {score.CenterHits}\n평균 오차 {timing:+0.0;-0.0;0.0} ms\n"
+                    : "타이밍 통계 없음\n") +
                 (best ? "최고 기록 갱신" : " ");
             resultPanel.gameObject.SetActive(true);
             foreach (var graphic in resultPanel.GetComponentsInChildren<UnityEngine.UI.Graphic>())

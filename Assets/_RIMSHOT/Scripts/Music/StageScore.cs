@@ -116,6 +116,12 @@ namespace Rimshot
         public int Perfect { get; private set; }
         public int Good { get; private set; }
         public int Miss { get; private set; }
+        public int EarlyHits { get; private set; }
+        public int LateHits { get; private set; }
+        public int CenterHits { get; private set; }
+        private double timingOffsetSum;
+        public int TimingHitCount => EarlyHits + LateHits + CenterHits;
+        public double? AverageTimingMs => TimingHitCount == 0 ? null : timingOffsetSum * 1000d / TimingHitCount;
         public int QteSuccess { get; private set; }
         public int QteAttempts { get; private set; }
         public float PeakFlow { get; private set; }
@@ -139,7 +145,7 @@ namespace Rimshot
                     ModeAt(next, out var upcoming) != PerformanceMode.Challenge || current.StartBeat != upcoming.StartBeat)
                     return false;
             }
-            seconds = next - (music.Position - TimingOffset);
+            seconds = next - (music.Position - VisualOffset);
             for (var i = first; i < targets.Length && targets[i].Time == next; i++)
                 if (!targets[i].Resolved) instruments |= 1 << (int)targets[i].Instrument;
             return true;
@@ -160,7 +166,7 @@ namespace Rimshot
         internal int ReadTileCues(TileCue[] buffer, double horizon)
         {
             if (!music.Song.TilePlaytest || music.State != MusicState.Playing || finished) return 0;
-            var now = music.Position - TimingOffset;
+            var now = music.Position - VisualOffset;
             var count = 0;
             for (var i = first; i < targets.Length && count < buffer.Length; i++)
             {
@@ -231,6 +237,7 @@ namespace Rimshot
             LiftHits = LiftPairs = 0; LiftHint = "";
             liftGesture?.ResetGesture();
             Score = Combo = MaxCombo = Perfect = Good = Miss = QteSuccess = QteAttempts = first = 0;
+            EarlyHits = LateHits = CenterHits = 0; timingOffsetSum = 0d;
             RollHits = RollAlternations = RollBonus = 0;
             TechniqueBonus = TechniqueSuccess = 0; LastTechnique = NoteTechnique.Normal; LastTechniqueSucceeded = false;
             skippedTargets = 0;
@@ -311,6 +318,7 @@ namespace Rimshot
             if (liftGesture.Ready && id>=0) LiftHint="준비 완료 · 화살표가 판정선에 닿을 때 양쪽 크래시";
         }
 
+        private double VisualOffset => PlayerSettings.Get(PlayerSettings.Option.VisualTiming) / 1000d;
         private double TimingOffset => PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
         private double GoodWindow => rhythm.GoodWindowMs / 1000d + 1e-9;
 
@@ -393,6 +401,11 @@ namespace Rimshot
             targets[best].Resolved = targets[best].Hit = true;
             if (perfect) Perfect++;
             else Good++;
+            var timingError = hit - targets[best].Time;
+            timingOffsetSum += timingError;
+            if (timingError < -.001d) EarlyHits++;
+            else if (timingError > .001d) LateHits++;
+            else CenterHits++;
             Combo++;
             MaxCombo = Mathf.Max(MaxCombo, Combo);
             var multiplier = 1f + maxComboBonus * Mathf.Clamp01((Combo - 1f) / Mathf.Max(1, comboStep)) +

@@ -247,6 +247,11 @@ namespace Rimshot
             if (!pressed) return;
             if (techniqueGuide != null && techniqueGuide.gameObject.activeSelf)
             { CloseTechniqueGuide(); return; }
+            if (rhythmSettingsPanel != null && rhythmSettingsPanel.gameObject.activeSelf)
+            {
+                CloseRhythmSettings();
+                return;
+            }
             if (strikeSettingsPanel != null && strikeSettingsPanel.gameObject.activeSelf)
             {
                 CloseStrikeSettings();
@@ -313,10 +318,13 @@ namespace Rimshot
             music.SetPaused(false);
         }
 
+        private readonly System.Collections.Generic.List<Action> settingsRefresh = new();
+
         private void OpenSettings()
         {
             if (home != null) home.SetActive(false);
             else pausePanel.gameObject.SetActive(false);
+            foreach (var refresh in settingsRefresh) refresh();
             settingsPanel.gameObject.SetActive(true);
         }
 
@@ -331,7 +339,7 @@ namespace Rimshot
         {
             settingsPanel = NewPanel("Settings", 850, 630, new Vector3(0, 1.55f, 2.1f), 4);
             Label(settingsPanel, "설정", 0, 270, 760, 50, 42);
-            var names = new[] { "전체 음량", "배경음악", "드럼", "효과음", "관객 소리", "입력 타이밍", "타격 VFX", "진동", "무대 연출" };
+            var names = new[] { "전체 음량", "배경음악", "드럼", "효과음", "관객 소리", "입력 판정 보정", "타격 VFX", "진동", "무대 연출" };
             for (var i = 0; i < names.Length; i++)
             {
                 var option = (PlayerSettings.Option)i;
@@ -349,11 +357,13 @@ namespace Rimshot
                 }
                 MakeButton(settingsPanel, "-", 57, y, 62, () => Step(-1), 42);
                 MakeButton(settingsPanel, "+", 277, y, 62, () => Step(1), 42);
+                settingsRefresh.Add(Refresh);
                 Refresh();
             }
-            MakeButton(settingsPanel, "뒤로", -260, -258, 220, CloseSettings);
-            MakeButton(settingsPanel, "타격 설정", 0, -258, 220, OpenStrikeSettings);
-            MakeButton(settingsPanel, "HUD 설정", 260, -258, 220, OpenHudSettings);
+            MakeButton(settingsPanel, "뒤로", -300, -258, 175, CloseSettings);
+            MakeButton(settingsPanel, "타격 설정", -100, -258, 175, OpenStrikeSettings);
+            MakeButton(settingsPanel, "HUD 설정", 100, -258, 175, OpenHudSettings);
+            MakeButton(settingsPanel, "리듬 설정", 300, -258, 175, OpenRhythmSettings);
             Label(settingsPanel, "드럼 Kroko.blend · 스피커 radioape · CC BY 4.0 (수정)", 0, -300, 790, 26, 18);
             settingsPanel.gameObject.SetActive(false);
         }

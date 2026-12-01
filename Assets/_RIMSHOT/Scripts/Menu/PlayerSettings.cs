@@ -4,17 +4,24 @@ namespace Rimshot
 {
     public static class PlayerSettings
     {
-        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo, StrikeSensitivity, StrikeThreshold, StrikeDynamics, TileRing, TileMix, TileStatusHud }
+        public enum Option { Master, Music, Drums, Sfx, Crowd, Timing, Impact, Haptics, Stage, HudScale, HudBrightness, HudJudgment, HudCombo, StrikeSensitivity, StrikeThreshold, StrikeDynamics, TileRing, TileMix, TileStatusHud, VisualTiming, NoteSpeed }
         private const string Prefix = "Rimshot.Settings.";
-        private static readonly float[] Values = new float[(int)Option.TileStatusHud + 1];
+        private static readonly float[] Values = new float[(int)Option.NoteSpeed + 1];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Reload()
         {
+            bool migrateVisual = !PlayerPrefs.HasKey(Prefix + Option.VisualTiming);
             for (var i = 0; i < Values.Length; i++)
             {
                 var option = (Option)i;
-                Values[i] = Validated(option, PlayerPrefs.GetFloat(Prefix + option, Default(option)));
+                var fallback = option == Option.VisualTiming ? Values[(int)Option.Timing] : Default(option);
+                Values[i] = Validated(option, PlayerPrefs.GetFloat(Prefix + option, fallback));
+            }
+            if (migrateVisual)
+            {
+                PlayerPrefs.SetFloat(Prefix + Option.VisualTiming, Get(Option.VisualTiming));
+                PlayerPrefs.Save();
             }
             AudioListener.volume = Get(Option.Master);
         }
@@ -31,7 +38,7 @@ namespace Rimshot
                 AudioListener.volume = value;
         }
 
-        private static float Default(Option option) => option is Option.Timing or Option.TileMix ? 0f : 1f;
+        private static float Default(Option option) => option is Option.Timing or Option.VisualTiming or Option.TileMix ? 0f : 1f;
 
         private static float Validated(Option option, float value)
         {
@@ -39,7 +46,8 @@ namespace Rimshot
                 return Default(option);
             return option switch
             {
-                Option.Timing => Mathf.Clamp(value, -150f, 150f),
+                Option.Timing or Option.VisualTiming => Mathf.Clamp(value, -150f, 150f),
+                Option.NoteSpeed => Mathf.Clamp(value, .5f, 2f),
                 Option.HudScale => Mathf.Clamp(value, .8f, 1.2f),
                 Option.StrikeSensitivity or Option.StrikeThreshold => Mathf.Clamp(value, .65f, 1.45f),
                 Option.HudBrightness => Mathf.Clamp(value, .55f, 1f),
