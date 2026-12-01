@@ -46,6 +46,8 @@ namespace Rimshot
         private int comboMilestone;
         private double celebrateUntil = double.NegativeInfinity;
         private double nextComboCheer;
+        private double nextScheduledCheer;
+        [SerializeField, Min(8f)] private float audienceCheerInterval = 12f;
         private float celebration;
         private static readonly int Celebration = Shader.PropertyToID("_Celebration");
         private ArenaLook look;
@@ -88,7 +90,7 @@ namespace Rimshot
 
         private void OnRestart()
         {
-            comboMilestone = 0; celebration = 0f; nextComboCheer = 0d;
+            comboMilestone = 0; celebration = 0f; nextComboCheer = 0d;nextScheduledCheer=8d;
             celebrateUntil = double.NegativeInfinity;
             resultPosition = leftDsp = rightDsp = double.NegativeInfinity;
             hitEnergy = feverBlend = 0f;
@@ -170,6 +172,10 @@ namespace Rimshot
             if (activeSong != music.Song) SelectLook();
             var playing = music.State == MusicState.Playing;
             var position = music.Position;
+            if(playing && !StageMenuPanels.PerformancePaused && position >= nextScheduledCheer){
+                nextScheduledCheer=position+Mathf.Max(8f,audienceCheerInterval);
+                hype.CheerOnSchedule();
+            }
             var beat = activeSong == null || music.State == MusicState.Idle ? 0f :
                 (float)((position - activeSong.FirstBeatOffset) / music.BeatLength);
             var pulse = .5f + .5f * Mathf.Cos(beat * Mathf.PI * 2f);

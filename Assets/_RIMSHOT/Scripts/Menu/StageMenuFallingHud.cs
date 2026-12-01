@@ -163,7 +163,7 @@ namespace Rimshot
             fallingBoss.rectTransform.anchorMax=new Vector2((float)battle.BossHp/Mathf.Max(1,battle.BossMaxHp),1);
             if(Time.unscaledTime>=fallingTextRefresh) {
                 fallingTextRefresh=Time.unscaledTime+.1f;
-                SetText(fallingStats,music.RhythmOnly ? $"{score.Score:N0}점{(PlayerSettings.Get(PlayerSettings.Option.HudCombo) >= .5f ? $"   ·   {score.Combo} COMBO" : "")}   ·   {music.Position:0} / {music.Duration:0}초" : $"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
+                SetText(fallingStats,music.RhythmOnly ? $"{score.Score:N0}점{(depthRoot == null && PlayerSettings.Get(PlayerSettings.Option.HudCombo) >= .5f ? $"   ·   {score.Combo} COMBO" : "")}   ·   {music.Position:0} / {music.Duration:0}초" : $"{score.Score:N0}점   ·   {score.Combo} COMBO     FLOW {flow.Current:0}   HP {battle.PlayerHp} / 보스 {battle.BossHp}");
             }
             int count=0,mask=0;double horizon=FallingHorizon;
             var authored=qte!=null?qte.Authored:null;
@@ -198,9 +198,9 @@ namespace Rimshot
             {
                 bool free=qte==null||!qte.IsActive;
                 count=free&&battle.Phase!=BattlePhase.Recovery?score.ReadTileCues(fallingCues,horizon):0;
-                SetText(fallingBattle,battle.Phase==BattlePhase.Prepare?$"공격 예고":battle.Phase==BattlePhase.Recovery?"연주로 복귀":"판정선에 닿을 때 타격");
+                SetText(fallingBattle,battle.Phase==BattlePhase.Prepare?$"공격 예고":battle.Phase==BattlePhase.Recovery?"연주로 복귀":depthRoot!=null?fallingBattle.text:"판정선에 닿을 때 타격");
                 fallingBattle.color=battle.Phase==BattlePhase.Prepare?WarningTint:CyanTint;
-                if (music.RhythmOnly) SetText(fallingBattle,"판정선에서 타격 · 자유 타격은 감점 없음");
+                if (music.RhythmOnly && depthRoot == null) SetText(fallingBattle,"판정선에서 타격 · 자유 타격은 감점 없음");
             }
             if (music.RhythmOnly && !string.IsNullOrEmpty(score.LiftHint))
             { SetText(fallingBattle,score.LiftHint); fallingBattle.color=new Color32(210,174,255,255); }

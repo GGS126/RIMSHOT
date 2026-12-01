@@ -8,6 +8,7 @@ namespace Rimshot
         private RectTransform techniqueGuide;
         private void BuildTechniqueLegend()
         {
+            if(music.RhythmOnly)return;
             var names=new[]{"기본","약타","강타 ∧","연타","준비 ↑↑"};
             var colors=new[]{new Color32(153,187,215,255),new Color32(126,198,204,255),new Color32(255,200,91,255),new Color32(109,218,189,255),new Color32(201,169,242,255)};
             for(int i=0;i<5;i++)
@@ -40,14 +41,14 @@ namespace Rimshot
             {
                 techniqueGuide=NewPanel("Technique Guide",850,590,new Vector3(0,1.55f,2f),5);
                 Label(techniqueGuide,"타일 연주 안내",0,246,760,52,38);
-                var titles=new[]{"기본 — 박자에 맞춰 타격","약타 — 얇은 타일 · 부드럽게","강타 ∧ — 강조 테두리 · 자연스러운 스윙","연타 — 연결된 타일 · 박자마다 타격","준비 ↑↑ — 양손 준비 후 양쪽 크래시"};
-                var bodies=new[]{"악기 색과 레인을 보고 판정선에서 칩니다.","작은 동작으로 가볍게 칩니다.","속도와 이동 거리를 확인합니다. 과도한 힘은 필요 없습니다.","양손을 번갈아 맞히면 추가 보너스가 있습니다.","정면에서 양손을 들어 준비 완료 안내 후 내려칩니다."};
+                var titles=new[]{"모든 타일은 일반 타격","악기 색과 레인을 확인","판정선에서 타격","연속 성공하면 콤보","자유 타격도 가능"};
+                var bodies=new[]{"강타·약타·양손 준비 같은 별도 조건은 없습니다.","타일에 해당하는 실제 드럼을 편하게 칩니다.","3D 타일이 앞쪽 판정 지점에 도착할 때 칩니다.","PERFECT/GOOD은 콤보 증가, MISS는 초기화됩니다.","추가 타격으로 소리는 나지만 지정 노트만 채점합니다."};
                 for(int i=0;i<5;i++)
                 {
                     var title=Label(techniqueGuide,titles[i],0,172-i*70,780,34,25);title.fontStyle=FontStyle.Bold;
                     Label(techniqueGuide,bodies[i],0,142-i*70,780,28,20).color=new Color32(184,205,223,255);
                 }
-                Label(techniqueGuide,"동작 조건을 못 맞춰도 정확한 타격의 기본 점수는 유지됩니다.",0,-190,790,32,21);
+                Label(techniqueGuide,"과도하게 힘주지 말고 편안하게 연주하세요.",0,-190,790,32,21);
                 MakeButton(techniqueGuide,"일시정지로 돌아가기",0,-244,430,CloseTechniqueGuide);
             }
             pausePanel.gameObject.SetActive(false);techniqueGuide.gameObject.SetActive(true);

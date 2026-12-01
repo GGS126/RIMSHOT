@@ -20,13 +20,14 @@ namespace Rimshot
         [SerializeField, Min(0.01f)] private float minimumStrikeSpeed = 0.45f;
         [SerializeField, Min(0f)] private float rearmDistance;
         [SerializeField, Range(0f, 1f)] private float directionOverride;
-        public float MinimumStrikeSpeed => minimumStrikeSpeed * PlayerSettings.Get(PlayerSettings.Option.StrikeThreshold);
+        public float MinimumStrikeSpeed => minimumStrikeSpeed * (instrument == DrumType.HiHat ? .4f : .75f) * PlayerSettings.Get(PlayerSettings.Option.StrikeThreshold);
         internal float RearmDistance(float stickDefault) => rearmDistance > 0f ? rearmDistance :
             stickDefault * (instrument is DrumType.Crash or DrumType.LeftCrash or DrumType.HiHat ? .62f : .78f);
         internal float DirectionThreshold(float stickDefault) => directionOverride > 0f ? directionOverride :
-            stickDefault * (instrument is DrumType.Crash or DrumType.LeftCrash ? .88f : 1f);
-        internal float SurfaceRadius => radius;
-        public float HeightAboveSurface(Vector3 point) => Vector3.Dot(point - transform.position, transform.up);
+            stickDefault * (instrument == DrumType.HiHat ? .4f : .75f);
+        internal float SurfaceRadius => radius + (instrument == DrumType.HiHat ? .08f : .035f);
+        private float StrikePlaneLift => instrument == DrumType.HiHat ? .025f : .012f;
+        public float HeightAboveSurface(Vector3 point) => Vector3.Dot(point - transform.position, transform.up) - StrikePlaneLift;
 
         public float StrikeStrength(float speed, bool button = false) => instrument == DrumType.Kick && button ? .66f : DrumVoice.Strength( speed * PlayerSettings.Get(PlayerSettings.Option.StrikeSensitivity),
             softStrikeSpeed, Mathf.Max(softStrikeSpeed + 0.1f, hardStrikeSpeed));
@@ -66,14 +67,14 @@ namespace Rimshot
             if (normalSpeed < minimumNormalSpeed || normalSpeed * normalSpeed < velocity.sqrMagnitude * minimumDirection * minimumDirection)
                 return false;
 
-            var center = transform.position;
+            var center = transform.position + normal * StrikePlaneLift;
             var previousHeight = Vector3.Dot(from - center, normal);
             var currentHeight = Vector3.Dot(to - center, normal);
             if (previousHeight <= 0 || currentHeight > 0)
                 return false;
 
             fraction = previousHeight / (previousHeight - currentHeight);
-            return (Vector3.LerpUnclamped(from, to, fraction) - center).sqrMagnitude <= radius * radius;
+            return (Vector3.LerpUnclamped(from, to, fraction) - center).sqrMagnitude <= SurfaceRadius * SurfaceRadius;
         }
 
         public bool TryPlayHit(float speed, DrumStick stick, double hitDspTime,

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "tests": [
+    {
+      "passed": 59,
+      "name": "VerifySimpleDrums3D"
+    },
+    {
+      "passed": 14,
+      "name": "VerifyScheduledAudience"
+    },
+    {
+      "passed": 26,
+      "name": "VerifyRhythmSettings"
+    },
+    {
+      "passed": 14,
+      "name": "VerifyJudgmentFeedback"
+    },
+    {
+      "passed": 26,
+      "name": "VerifyCrowdReaction"
+    },
+    {
+      "passed": 24,
+      "name": "VerifyMenuAudioPolish"
+    },
+    {
+      "passed": 21,
+      "name": "VerifyMenuNavigationPolish"
+    }
+  ],
+  "total": 184,
+  "questVerified": false,
+  "audioProbe": {
+    "crowdIntroSeconds": "0..3.2",
+    "introMeanDb": -35.9,
+    "selectedStartSeconds": 8,
+    "selectedMeanDbApprox": -18.46,
+    "musicComparisonMeanDb": -20.4,
+    "sourceEdited": false
+  }
+}

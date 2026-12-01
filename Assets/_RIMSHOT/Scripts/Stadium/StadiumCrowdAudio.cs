@@ -23,6 +23,7 @@ namespace Rimshot
         private void OnEnable()
         {
             recordedCheer = Resources.Load<AudioClip>("Crowd/voicebosch-crowd-cheering-198411");
+            if(recordedCheer!=null)recordedCheer.LoadAudioData();
             battle = FindFirstObjectByType<BossBattle>();
             if (battle != null) battle.Restarted += ResetPlayback;
             ResetPlayback();
@@ -121,6 +122,8 @@ namespace Rimshot
             reaction.clip = recordedCheer;
             reaction.volume = 0f;
             reaction.Play();
+            // The recording opens quietly; use its clear cheering section without editing the file.
+            reaction.time=Mathf.Min(8f,Mathf.Max(0f,recordedCheer.length-3.2f));
             priority = rank;
         }
     }

@@ -1,0 +1,57 @@
+[
+  {
+    "path": "Assets/_RIMSHOT/Resources/Music/Imported/rimshot-technique-practice-v1.asset",
+    "RecordId": "rimshot-technique-practice-v1",
+    "before": 73,
+    "rolls": 2,
+    "lifts": 2,
+    "special": 23,
+    "normal": 93,
+    "duplicateTargets": 0,
+    "guide": "CentralFalling"
+  },
+  {
+    "path": "Assets/_RIMSHOT/Resources/Music/Imported/rimshot-track01-chart-a-autochart-v1.asset",
+    "RecordId": "rimshot-track01-chart-a-autochart-v1",
+    "before": 750,
+    "rolls": 0,
+    "lifts": 0,
+    "special": 42,
+    "normal": 750,
+    "duplicateTargets": 0,
+    "guide": "CentralFalling"
+  },
+  {
+    "path": "Assets/_RIMSHOT/Resources/Music/Imported/rimshot-track01-chart-a-depth-v1.asset",
+    "RecordId": "rimshot-track01-chart-a-depth-v1",
+    "before": 750,
+    "rolls": 0,
+    "lifts": 0,
+    "special": 42,
+    "normal": 750,
+    "duplicateTargets": 0,
+    "guide": "DepthApproach"
+  },
+  {
+    "path": "Assets/_RIMSHOT/Resources/Music/Imported/rimshot-track01-chart-b-showcase-v5.asset",
+    "RecordId": "rimshot-track01-chart-b-showcase-v5",
+    "before": 721,
+    "rolls": 1,
+    "lifts": 2,
+    "special": 34,
+    "normal": 731,
+    "duplicateTargets": 0,
+    "guide": "DepthApproach"
+  },
+  {
+    "path": "Assets/_RIMSHOT/Resources/Music/Pocket Rhythm.asset",
+    "RecordId": "pocket2-rhythm-lift-v1",
+    "before": 202,
+    "rolls": 2,
+    "lifts": 2,
+    "special": 20,
+    "normal": 222,
+    "duplicateTargets": 0,
+    "guide": "CentralFalling"
+  }
+]

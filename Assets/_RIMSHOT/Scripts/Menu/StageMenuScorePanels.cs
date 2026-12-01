@@ -54,7 +54,8 @@ namespace Rimshot
                 if (rhythmSong != null && rhythmSong.Clip != null && rhythmSong.Duration > 0 && !catalog.Contains(rhythmSong))
                     catalog = catalog.Append(rhythmSong).ToArray();
             var previousIndex = System.Array.FindIndex(catalog, song => song.RecordId == lastPlayedRecordId);
-            songIndex = previousIndex >= 0 ? previousIndex : Mathf.Max(0, System.Array.FindIndex(catalog, s => s.RhythmOnly));
+            var representative = System.Array.FindIndex(catalog, s => s.RecordId == "rimshot-track01-chart-b-showcase-v5");
+            songIndex = previousIndex >= 0 ? previousIndex : representative >= 0 ? representative : Mathf.Max(0, System.Array.FindIndex(catalog, s => s.RhythmOnly));
             selectionPanel = NewPanel("Song Selection", 850, 595, new Vector3(0, 1.55f, 2.30f), 4);
             Label(selectionPanel, "곡 선택", 0, 212, 750, 58, 43);
             selectionTitle = Label(selectionPanel, "", 0, 122, 555, 78, 34);
@@ -237,7 +238,7 @@ namespace Rimshot
             var qteRate = score.QteAttempts == 0 ? "—" : ((float)score.QteSuccess / score.QteAttempts).ToString("P0");
             RefreshResultHeadline(best);
             resultStats.text = (music.RhythmOnly
-                ? $"동작 성공 {score.TechniqueSuccess}  ·  연타 {score.RollHits} / 교대 {score.RollAlternations}  ·  LIFT {score.LiftPairs}쌍\n동작 보너스 +{score.TechniqueBonus}  ·  연타 보너스 +{score.RollBonus}\n"
+                ? ""
                 : $"최고 FLOW {score.PeakFlow:0}  ·  QTE {score.QteSuccess}/{score.QteAttempts}  ·  성공률 {qteRate}\n") +
                 (score.UsesSections ? $"GROOVE +{score.GrooveBonus}  ·  FILL +{score.FillBonus}\n" : "") +
                 (score.AverageTimingMs is { } timing

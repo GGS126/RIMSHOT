@@ -136,7 +136,7 @@ MonoBehaviour:
     technique: 0
   - beat: 50.43708
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 51.43375
     instrument: 6
     technique: 0
@@ -185,17 +185,41 @@ MonoBehaviour:
   - beat: 63.66208
     instrument: 2
     technique: 0
+  - beat: 64
+    instrument: 2
+    technique: 0
+  - beat: 64.5
+    instrument: 2
+    technique: 0
   - beat: 64.67792
+    instrument: 2
+    technique: 0
+  - beat: 65
+    instrument: 2
+    technique: 0
+  - beat: 65.5
     instrument: 2
     technique: 0
   - beat: 65.67458
     instrument: 1
     technique: 0
+  - beat: 66
+    instrument: 2
+    technique: 0
+  - beat: 66.5
+    instrument: 2
+    technique: 0
   - beat: 66.67125
+    instrument: 2
+    technique: 0
+  - beat: 67
     instrument: 2
     technique: 0
   - beat: 67.18875
     instrument: 1
+    technique: 0
+  - beat: 67.5
+    instrument: 2
     technique: 0
   - beat: 67.64875
     instrument: 1
@@ -211,10 +235,10 @@ MonoBehaviour:
     technique: 0
   - beat: 71.15625
     instrument: 1
-    technique: 2
+    technique: 0
   - beat: 71.65458
     instrument: 1
-    technique: 1
+    technique: 0
   - beat: 72.65125
     instrument: 2
     technique: 0
@@ -253,7 +277,7 @@ MonoBehaviour:
     technique: 0
   - beat: 82.40708
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 82.92458
     instrument: 1
     technique: 0
@@ -262,7 +286,7 @@ MonoBehaviour:
     technique: 0
   - beat: 84.40042
     instrument: 2
-    technique: 2
+    technique: 0
   - beat: 85.60792
     instrument: 6
     technique: 0
@@ -292,7 +316,7 @@ MonoBehaviour:
     technique: 0
   - beat: 92.37375
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 93.61958
     instrument: 4
     technique: 0
@@ -313,7 +337,7 @@ MonoBehaviour:
     technique: 0
   - beat: 99.59958
     instrument: 1
-    technique: 2
+    technique: 0
   - beat: 100.59625
     instrument: 2
     technique: 0
@@ -335,6 +359,12 @@ MonoBehaviour:
   - beat: 106.36542
     instrument: 2
     technique: 0
+  - beat: 116
+    instrument: 5
+    technique: 0
+  - beat: 116
+    instrument: 7
+    technique: 0
   - beat: 122.59958
     instrument: 2
     technique: 0
@@ -353,24 +383,48 @@ MonoBehaviour:
   - beat: 127.60208
     instrument: 2
     technique: 0
+  - beat: 128
+    instrument: 3
+    technique: 0
+  - beat: 128.5
+    instrument: 3
+    technique: 0
   - beat: 128.61792
     instrument: 2
+    technique: 0
+  - beat: 129
+    instrument: 3
     technique: 0
   - beat: 129.42291
     instrument: 6
     technique: 0
+  - beat: 129.5
+    instrument: 3
+    technique: 0
+  - beat: 130
+    instrument: 3
+    technique: 0
   - beat: 130.40042
     instrument: 2
     technique: 0
+  - beat: 130.5
+    instrument: 3
+    technique: 0
   - beat: 130.93707
     instrument: 1
-    technique: 2
+    technique: 0
+  - beat: 131
+    instrument: 3
+    technique: 0
   - beat: 131.41624
     instrument: 6
     technique: 0
+  - beat: 131.5
+    instrument: 3
+    technique: 0
   - beat: 132.39375
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 133.40958
     instrument: 6
     technique: 0
@@ -415,7 +469,7 @@ MonoBehaviour:
     technique: 0
   - beat: 142.37958
     instrument: 2
-    technique: 2
+    technique: 0
   - beat: 142.89708
     instrument: 1
     technique: 0
@@ -448,7 +502,7 @@ MonoBehaviour:
     technique: 0
   - beat: 149.89291
     instrument: 1
-    technique: 1
+    technique: 0
   - beat: 150.37209
     instrument: 2
     technique: 0
@@ -466,7 +520,7 @@ MonoBehaviour:
     technique: 0
   - beat: 154.10957
     instrument: 4
-    technique: 2
+    technique: 0
   - beat: 154.60793
     instrument: 3
     technique: 0
@@ -487,7 +541,7 @@ MonoBehaviour:
     technique: 0
   - beat: 159.61041
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 161.62292
     instrument: 1
     technique: 0
@@ -517,7 +571,7 @@ MonoBehaviour:
     technique: 0
   - beat: 192.76875
     instrument: 2
-    technique: 2
+    technique: 0
   - beat: 193.76543
     instrument: 2
     technique: 0
@@ -526,7 +580,7 @@ MonoBehaviour:
     technique: 0
   - beat: 195.77792
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 196.77458
     instrument: 2
     technique: 0
@@ -565,10 +619,10 @@ MonoBehaviour:
     technique: 0
   - beat: 206.79875
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 207.31625
     instrument: 1
-    technique: 2
+    technique: 0
   - beat: 207.79543
     instrument: 1
     technique: 0
@@ -604,7 +658,7 @@ MonoBehaviour:
     technique: 0
   - beat: 216.32458
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 216.80376
     instrument: 4
     technique: 0
@@ -619,7 +673,7 @@ MonoBehaviour:
     technique: 0
   - beat: 218.81625
     instrument: 4
-    technique: 2
+    technique: 0
   - beat: 219.33376
     instrument: 4
     technique: 0
@@ -643,7 +697,7 @@ MonoBehaviour:
     technique: 0
   - beat: 223.62708
     instrument: 3
-    technique: 1
+    technique: 0
   - beat: 224.12543
     instrument: 2
     technique: 0
@@ -659,23 +713,17 @@ MonoBehaviour:
   - beat: 227.03876
     instrument: 2
     technique: 0
+  - beat: 232
+    instrument: 5
+    technique: 0
+  - beat: 232
+    instrument: 7
+    technique: 0
   - beat: 240.76208
     instrument: 7
     technique: 0
-  lifts:
-  - Beat: 116
-    LeadBeats: 4
-  - Beat: 232
-    LeadBeats: 4
-  rolls:
-  - StartBeat: 64
-    StepBeats: 0.5
-    Hits: 8
-    Instrument: 2
-  - StartBeat: 128
-    StepBeats: 0.5
-    Hits: 8
-    Instrument: 3
+  lifts: []
+  rolls: []
   overrideBoss: 1
   bossSettings:
     BossHp: 60

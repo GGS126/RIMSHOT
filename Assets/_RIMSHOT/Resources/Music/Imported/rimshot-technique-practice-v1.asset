@@ -85,58 +85,106 @@ MonoBehaviour:
     technique: 0
   - beat: 28
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 30
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 32
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 34
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 36
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 38
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 40
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 42
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 44
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 48
     instrument: 2
-    technique: 2
+    technique: 0
   - beat: 50
     instrument: 7
-    technique: 2
+    technique: 0
   - beat: 52
     instrument: 2
-    technique: 2
+    technique: 0
   - beat: 54
     instrument: 5
-    technique: 2
+    technique: 0
   - beat: 56
     instrument: 2
-    technique: 2
+    technique: 0
   - beat: 58
     instrument: 7
-    technique: 2
+    technique: 0
   - beat: 60
     instrument: 2
-    technique: 2
+    technique: 0
   - beat: 62
     instrument: 5
-    technique: 2
+    technique: 0
   - beat: 64
     instrument: 2
-    technique: 2
+    technique: 0
+  - beat: 68
+    instrument: 2
+    technique: 0
+  - beat: 68.5
+    instrument: 2
+    technique: 0
+  - beat: 69
+    instrument: 2
+    technique: 0
+  - beat: 69.5
+    instrument: 2
+    technique: 0
+  - beat: 70
+    instrument: 2
+    technique: 0
+  - beat: 70.5
+    instrument: 2
+    technique: 0
+  - beat: 71
+    instrument: 2
+    technique: 0
+  - beat: 71.5
+    instrument: 2
+    technique: 0
+  - beat: 76
+    instrument: 3
+    technique: 0
+  - beat: 76.5
+    instrument: 3
+    technique: 0
+  - beat: 77
+    instrument: 3
+    technique: 0
+  - beat: 77.5
+    instrument: 3
+    technique: 0
+  - beat: 78
+    instrument: 3
+    technique: 0
+  - beat: 78.5
+    instrument: 3
+    technique: 0
+  - beat: 79
+    instrument: 3
+    technique: 0
+  - beat: 79.5
+    instrument: 3
+    technique: 0
   - beat: 82
     instrument: 2
     technique: 0
@@ -146,24 +194,36 @@ MonoBehaviour:
   - beat: 86
     instrument: 4
     technique: 0
+  - beat: 92
+    instrument: 5
+    technique: 0
+  - beat: 92
+    instrument: 7
+    technique: 0
   - beat: 96
     instrument: 2
     technique: 0
   - beat: 98
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 100
     instrument: 3
     technique: 0
   - beat: 102
     instrument: 5
-    technique: 2
+    technique: 0
   - beat: 104
     instrument: 2
-    technique: 1
+    technique: 0
   - beat: 106
     instrument: 2
-    technique: 2
+    technique: 0
+  - beat: 112
+    instrument: 5
+    technique: 0
+  - beat: 112
+    instrument: 7
+    technique: 0
   - beat: 116
     instrument: 1
     technique: 0
@@ -238,21 +298,9 @@ MonoBehaviour:
     technique: 0
   - beat: 140
     instrument: 5
-    technique: 2
-  lifts:
-  - Beat: 92
-    LeadBeats: 4
-  - Beat: 112
-    LeadBeats: 4
-  rolls:
-  - StartBeat: 68
-    StepBeats: 0.5
-    Hits: 8
-    Instrument: 2
-  - StartBeat: 76
-    StepBeats: 0.5
-    Hits: 8
-    Instrument: 3
+    technique: 0
+  lifts: []
+  rolls: []
   overrideBoss: 0
   bossSettings:
     BossHp: 0
