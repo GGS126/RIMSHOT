@@ -76,11 +76,11 @@ namespace Rimshot
             if(!visible)return;
             int combo=score.Combo;
             if(depthLastCombo!=combo){depthComboText=$"{combo:N0} COMBO";depthLastCombo=combo;}
-            SetText(fallingBattle,depthComboText);
+            SetText(fallingBattle,music.IsStarting?$"준비 {Mathf.Max(1,Mathf.CeilToInt((float)music.StartCountdown))}":depthComboText);
             var comboTint=combo<25?Color.Lerp(new Color32(225,237,250,255),new Color32(98,235,211,255),combo/25f):
                 combo<100?Color.Lerp(new Color32(98,235,211,255),new Color32(255,216,118,255),(combo-25)/75f):
                 Color.Lerp(new Color32(255,216,118,255),new Color32(244,150,234,255),Mathf.Clamp01((combo-100)/150f));
-            fallingBattle.color=comboTint;
+            fallingBattle.color=music.IsStarting?MenuAccent:comboTint;
             int count=score.ReadTileCues(depthCues,FallingHorizon);
             for(int i=0;i<depthChips.Length;i++)
             {

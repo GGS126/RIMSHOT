@@ -45,6 +45,9 @@ namespace Rimshot
         }
         public MusicState State { get; private set; }
         public double Position => position;
+        public bool IsStarting => RhythmOnly && State == MusicState.Scheduled && !hasStarted;
+        public double StartCountdown => IsStarting ? Math.Max(0d, scheduledDspTime - AudioSettings.dspTime) : 0d;
+        public double PreviewPosition => IsStarting ? Math.Min(0d, SongTimeAt(AudioSettings.dspTime)) : position;
         public double Duration { get; private set; }
         public double SongTimeAt(double dspTime) => scheduledPosition + (dspTime - scheduledDspTime);
 
@@ -186,6 +189,7 @@ namespace Rimshot
 
         private void Schedule(double now, float lead)
         {
+            if (RhythmOnly && !hasStarted) lead = Mathf.Max(3f, lead);
             var sample = Math.Clamp((int)Math.Round(position * song.Clip.frequency), 0, song.Clip.samples - 1);
             scheduledPosition = (double)sample / song.Clip.frequency;
             scheduledDspTime = now + lead;

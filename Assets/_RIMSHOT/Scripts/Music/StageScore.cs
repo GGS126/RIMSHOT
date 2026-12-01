@@ -165,8 +165,8 @@ namespace Rimshot
 
         internal int ReadTileCues(TileCue[] buffer, double horizon)
         {
-            if (!music.Song.TilePlaytest || music.State != MusicState.Playing || finished) return 0;
-            var now = music.Position - VisualOffset;
+            if (!music.Song.TilePlaytest || (music.State != MusicState.Playing && !music.IsStarting) || finished) return 0;
+            var now = music.PreviewPosition - VisualOffset;
             var count = 0;
             for (var i = first; i < targets.Length && count < buffer.Length; i++)
             {

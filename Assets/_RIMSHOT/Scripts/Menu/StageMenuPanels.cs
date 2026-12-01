@@ -8,7 +8,7 @@ namespace Rimshot
     public sealed partial class StageMenuPanels : MonoBehaviour
     {
         internal static bool TutorialRequested;
-        public static int VenueIndex { get; private set; }
+        public static int VenueIndex { get; private set; } = 4;
         public static bool UseArcadeVenue => VenueIndex == 1;
         public static string VenueName => VenueIndex == 1 ? "ARCADE LIVE" : VenueIndex == 2 ? "NEON PULSE" : VenueIndex == 3 ? "NEON PULSE+" : VenueIndex == 4 ? "NEON LIVE" : "기존 아레나";
         public static string VenueScene => VenueIndex == 1 ? "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" : VenueIndex == 2 ? "Assets/_RIMSHOT/Scenes/NeonPulse.unity" : VenueIndex == 3 ? "Assets/_RIMSHOT/Scenes/NeonPulsePlus.unity" : VenueIndex == 4 ? "Assets/_RIMSHOT/Scenes/NeonLive.unity" : "Assets/_RIMSHOT/Scenes/DrumPrototype.unity";
@@ -47,7 +47,7 @@ namespace Rimshot
         private static void ResetRoute()
         {
             TutorialRequested = false;
-            VenueIndex = 0;
+            VenueIndex = 4;
             combatPracticeRequested = false;
             openTutorialMenuOnLoad = false;
             CalibrationRequested = false;

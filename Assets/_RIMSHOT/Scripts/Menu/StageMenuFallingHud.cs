@@ -155,7 +155,7 @@ namespace Rimshot
         {
             if(fallingQteCanvas!=null)fallingQteCanvas.enabled=false;
             if(fallingLegacyBattleCanvas!=null)fallingLegacyBattleCanvas.enabled=false;
-            bool visible=!paused&&music.State==MusicState.Playing;
+            bool visible=!paused&&(music.State==MusicState.Playing||music.IsStarting);
             tileCanvas.enabled=visible;
             if(!visible){ShowNoteRings(0,0,false);return;}
             fallingFlow.rectTransform.anchorMax=new Vector2(flow.Normalized,1);

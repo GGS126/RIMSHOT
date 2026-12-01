@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01",
+  "apk": "C:/Users/GSS/Documents/Codex/2026-11-08/new-chat/outputs/RIMSHOT-NeonLive-Ready.apk",
+  "bytes": 89691764,
+  "sha256": "05EB6AF6B5F7444050450AB0E2078D1E9B1D9466E0050EE9DCED93A2455385CB",
+  "profile": "Quest 2 APK",
+  "errors": 0,
+  "warnings": 5,
+  "checks": 125,
+  "defaultSong": "TRACK 01 - CHART B",
+  "defaultVenue": "NEON LIVE",
+  "startPreviewSeconds": 3,
+  "installedWithDataPreserved": true,
+  "launchStatus": "ok",
+  "questPlayVerified": false
+}
