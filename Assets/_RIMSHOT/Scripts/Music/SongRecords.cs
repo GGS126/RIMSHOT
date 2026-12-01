@@ -28,7 +28,7 @@ namespace Rimshot
 
         public static bool SaveBest(SongData song, StageScore score)
         {
-            if (song == null || string.IsNullOrWhiteSpace(song.RecordId)) return false;
+            if (song == null || score.DemoAssist || string.IsNullOrWhiteSpace(song.RecordId)) return false;
             var record = Read(song);
             var accuracy = score.Accuracy ?? -1f;
             var improved = !record.Played || score.Score > record.Score || accuracy > record.Accuracy ||

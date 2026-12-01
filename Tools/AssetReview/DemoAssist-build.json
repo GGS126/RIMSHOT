@@ -1,0 +1,17 @@
+{
+  "apk": "C:/Users/GSS/Documents/Codex/2026-11-08/new-chat/outputs/RIMSHOT-NeonLive-DemoAssist.apk",
+  "sha256": "9CAE1C217B6B6D7E11DC680B69DEB45B4973FF3BAAE5D55F15C178D326273587",
+  "checks": 78,
+  "assistChecks": 19,
+  "normalRegressionChecks": 59,
+  "notes": 679,
+  "perfectAssistMs": 180,
+  "goodAssistMs": 300,
+  "autoHits": false,
+  "comboProtected": true,
+  "standardRecordsSaved": false,
+  "audioAndChartUnchanged": true,
+  "errors": 0,
+  "warnings": 5,
+  "questVerified": false
+}

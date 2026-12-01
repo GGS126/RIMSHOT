@@ -46,12 +46,19 @@ namespace Rimshot
                 MakeButton(rhythmSettingsPanel, "+", 255, y, 62, () => Step(1), 44);
                 rhythmSettingsRefresh.Add(Refresh);
             }
-            Label(rhythmSettingsPanel, "속도는 중앙의 일반 낙하 타일에 적용합니다", 0, -55, 740, 30, 22);
-            Label(rhythmSettingsPanel, "표시 +: 타일이 늦게 도착 / 입력 +: 늦은 타격 보정", 0, -92, 750, 32, 23);
-            Label(rhythmSettingsPanel, "음악 속도·BPM·판정 허용 범위는 유지됩니다", 0, -128, 740, 30, 23);
+            var assist = MakeButton(rhythmSettingsPanel, "", 0, -61, 610, () =>
+            {
+                PlayerSettings.Set(PlayerSettings.Option.DemoAssist, PlayerSettings.Get(PlayerSettings.Option.DemoAssist) >= .5f ? 0f : 1f);
+                foreach (var refresh in rhythmSettingsRefresh) refresh();
+            }, 44).GetComponentInChildren<UnityEngine.UI.Text>();
+            void RefreshAssist() => assist.text = "시연 보조 모드: " + (PlayerSettings.Get(PlayerSettings.Option.DemoAssist) >= .5f ? "켜짐" : "꺼짐");
+            rhythmSettingsRefresh.Add(RefreshAssist);
+            Label(rhythmSettingsPanel, "보조: 판정 여유 확대, MISS에도 콤보 유지, 기록 미저장", 0, -114, 770, 30, 21);
+            Label(rhythmSettingsPanel, "다음 곡 시작부터 적용 · 음악과 노트 시점 유지", 0, -148, 740, 30, 21);
             MakeButton(rhythmSettingsPanel, "뒤로", -160, -198, 260, CloseRhythmSettings);
             MakeButton(rhythmSettingsPanel, "기본값", 160, -198, 260, () =>
             {
+                PlayerSettings.Set(PlayerSettings.Option.DemoAssist, 0f);
                 PlayerSettings.Set(PlayerSettings.Option.NoteSpeed, 1f);
                 PlayerSettings.Set(PlayerSettings.Option.VisualTiming, 0f);
                 PlayerSettings.Set(PlayerSettings.Option.Timing, 0f);

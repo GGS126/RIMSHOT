@@ -110,6 +110,9 @@ namespace Rimshot
             }
         }
 
+        // Latched at restart so changing settings cannot mix normal and assisted records.
+        public bool DemoAssist { get; private set; }
+        private double PerfectWindow => DemoAssist ? .180000001d : rhythm.PerfectWindowMs / 1000d + 1e-9;
         public int Score { get; private set; }
         public int Combo { get; private set; }
         public int MaxCombo { get; private set; }
@@ -222,6 +225,7 @@ namespace Rimshot
         private void ResetScore()
         {
             var song = music.Song;
+            DemoAssist = music.RhythmOnly && PlayerSettings.Get(PlayerSettings.Option.DemoAssist) >= .5f;
             var duration = song == null ? 0d : song.Duration;
             targets = song == null ? Array.Empty<Target>() : song.Notes
                 .Select(n => (Time: song.FirstBeatOffset + n.Beat * 60d / song.Bpm, n.Instrument, n.Technique))
@@ -320,7 +324,7 @@ namespace Rimshot
 
         private double VisualOffset => PlayerSettings.Get(PlayerSettings.Option.VisualTiming) / 1000d;
         private double TimingOffset => PlayerSettings.Get(PlayerSettings.Option.Timing) / 1000d;
-        private double GoodWindow => rhythm.GoodWindowMs / 1000d + 1e-9;
+        private double GoodWindow => DemoAssist ? .300000001d : rhythm.GoodWindowMs / 1000d + 1e-9;
 
         private void TrackAuthoredBlock()
         {
@@ -397,7 +401,7 @@ namespace Rimshot
             }
             // The nearest note owns the input even after it was scored.
             if (best < 0 || targets[best].Resolved) return;
-            var perfect = distance <= rhythm.PerfectWindowMs / 1000d + 1e-9;
+            var perfect = distance <= PerfectWindow;
             targets[best].Resolved = targets[best].Hit = true;
             if (perfect) Perfect++;
             else Good++;
@@ -602,7 +606,7 @@ namespace Rimshot
                 {
                     targets[first].Resolved = true;
                     Miss++;
-                    Combo = 0;
+                    if (!DemoAssist) Combo = 0;
                     if (UsesSections && !finished)
                     {
                         flow.ApplyAdjustment(-2f);
