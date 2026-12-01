@@ -46,9 +46,9 @@ namespace Rimshot
                 depthMaterials[lane]=new Material(chipShader){name="Approach "+FallingOrder[lane],enableInstancing=true};
                 depthMaterials[lane].SetColor("_BaseColor",Color.Lerp(tint,Color.white,.2f));
                 var near=DepthPoint(lane,0);var far=DepthPoint(lane,1);
-                var rail=DepthBox("Lane "+FallingOrder[lane],(near+far)*.5f,new Vector3(.014f,.014f,Vector3.Distance(near,far)),depthRail);
+                var rail=DepthBox("Lane "+FallingOrder[lane],(near+far)*.5f+Vector3.down*.06f,new Vector3(.014f,.014f,Vector3.Distance(near,far)),depthRail);
                 rail.rotation=Quaternion.LookRotation(far-near);
-                depthKeys[lane]=DepthBox("Receptor "+FallingOrder[lane],near,new Vector3(.24f,.025f,.13f),depthMaterials[lane]);
+                depthKeys[lane]=DepthBox("Receptor "+FallingOrder[lane],near,new Vector3(.24f,.025f,.055f),depthMaterials[lane]);
                 depthKeys[lane].GetComponent<MeshFilter>().sharedMesh=depthChipMesh;
                 var labelGo=new GameObject("Key "+FallingOrder[lane]);labelGo.transform.SetParent(depthRoot,false);
                 labelGo.transform.position=near+new Vector3(0,-.065f,-.08f);
@@ -58,7 +58,7 @@ namespace Rimshot
             }
             for(int i=0;i<depthChips.Length;i++)
             {
-                depthChips[i]=DepthBox("3D Note "+i,Vector3.zero,new Vector3(.21f,.075f,.13f),depthMaterials[0]);
+                depthChips[i]=DepthBox("3D Note "+i,Vector3.zero,new Vector3(.23f,.085f,.035f),depthMaterials[0]);
                 depthChips[i].GetComponent<MeshFilter>().sharedMesh=depthChipMesh;
                 depthFaces[i]=depthChips[i].GetComponent<Renderer>();depthChips[i].gameObject.SetActive(false);
             }
@@ -90,11 +90,11 @@ namespace Rimshot
                 if(lane<0){depthChips[i].gameObject.SetActive(false);continue;}
                 depthChips[i].position=DepthPoint(lane,Mathf.Clamp01((float)(cue.Seconds/FallingHorizon)));
                 depthFaces[i].sharedMaterial=depthMaterials[lane];
-                float width=cue.Technique==NoteTechnique.Power?.25f:cue.Technique==NoteTechnique.Soft?.16f:.21f;
-                depthChips[i].localScale=new Vector3(width,cue.Technique==NoteTechnique.Power?.105f:.065f,.14f);
+                float width=.23f;
+                depthChips[i].localScale=new Vector3(width,.085f,.035f);
             }
             for(int lane=0;lane<7;lane++)
-                depthKeys[lane].localScale=new Vector3(.24f,Time.unscaledTime<fallingKeyHitUntil[lane]?.055f:.025f,.13f);
+                depthKeys[lane].localScale=new Vector3(.24f,Time.unscaledTime<fallingKeyHitUntil[lane]?.045f:.025f,.055f);
         }
         private void DestroyDepthTiles()
         {
