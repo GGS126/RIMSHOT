@@ -1,0 +1,2226 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: rimshot-track01-chart-b-showcase-v5
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: TRACK 01 - CHART B
+  clip: {fileID: 8300000, guid: b733ca76de464ba45964139f4dba9b4c, type: 3}
+  bpm: 150
+  firstBeatOffset: 0
+  timeline: []
+  recordId: rimshot-track01-chart-b-showcase-v5
+  difficulty: HARD
+  notes:
+  - beat: 0.0499675
+    instrument: 3
+    technique: 0
+  - beat: 0.3770225
+    instrument: 6
+    technique: 0
+  - beat: 0.72679
+    instrument: 1
+    technique: 0
+  - beat: 0.72679
+    instrument: 2
+    technique: 0
+  - beat: 0.976625
+    instrument: 6
+    technique: 0
+  - beat: 1.7261275
+    instrument: 6
+    technique: 0
+  - beat: 1.7261275
+    instrument: 1
+    technique: 0
+  - beat: 8.948612
+    instrument: 6
+    technique: 0
+  - beat: 9.198447
+    instrument: 2
+    technique: 0
+  - beat: 9.198447
+    instrument: 1
+    technique: 0
+  - beat: 9.448282
+    instrument: 6
+    technique: 0
+  - beat: 9.698115
+    instrument: 1
+    technique: 0
+  - beat: 9.698115
+    instrument: 6
+    technique: 0
+  - beat: 12.723383
+    instrument: 1
+    technique: 0
+  - beat: 13.9770975
+    instrument: 1
+    technique: 0
+  - beat: 13.9770975
+    instrument: 6
+    technique: 0
+  - beat: 14.976435
+    instrument: 6
+    technique: 0
+  - beat: 14.976435
+    instrument: 1
+    technique: 0
+  - beat: 15.975773
+    instrument: 1
+    technique: 0
+  - beat: 15.975773
+    instrument: 6
+    technique: 0
+  - beat: 16.225607
+    instrument: 1
+    technique: 0
+  - beat: 16.725275
+    instrument: 2
+    technique: 0
+  - beat: 16.97511
+    instrument: 6
+    technique: 0
+  - beat: 17.724613
+    instrument: 6
+    technique: 0
+  - beat: 32.72376
+    instrument: 2
+    technique: 0
+  - beat: 32.72376
+    instrument: 1
+    technique: 0
+  - beat: 32.973595
+    instrument: 6
+    technique: 0
+  - beat: 33.75035
+    instrument: 5
+    technique: 0
+  - beat: 33.75035
+    instrument: 6
+    technique: 0
+  - beat: 34.776943
+    instrument: 1
+    technique: 0
+  - beat: 34.776943
+    instrument: 6
+    technique: 0
+  - beat: 35.27661
+    instrument: 1
+    technique: 0
+  - beat: 35.776283
+    instrument: 6
+    technique: 0
+  - beat: 35.776283
+    instrument: 1
+    technique: 0
+  - beat: 36.27595
+    instrument: 1
+    technique: 0
+  - beat: 36.525784
+    instrument: 1
+    technique: 1
+  - beat: 36.77562
+    instrument: 6
+    technique: 0
+  - beat: 36.77562
+    instrument: 1
+    technique: 0
+  - beat: 37.275288
+    instrument: 1
+    technique: 0
+  - beat: 37.547836
+    instrument: 1
+    technique: 0
+  - beat: 37.774956
+    instrument: 1
+    technique: 0
+  - beat: 37.774956
+    instrument: 6
+    technique: 0
+  - beat: 38.274624
+    instrument: 1
+    technique: 0
+  - beat: 38.52446
+    instrument: 1
+    technique: 0
+  - beat: 38.774296
+    instrument: 1
+    technique: 0
+  - beat: 38.774296
+    instrument: 6
+    technique: 0
+  - beat: 39.273964
+    instrument: 1
+    technique: 0
+  - beat: 39.523796
+    instrument: 1
+    technique: 1
+  - beat: 39.773632
+    instrument: 6
+    technique: 0
+  - beat: 39.773632
+    instrument: 1
+    technique: 0
+  - beat: 40.2733
+    instrument: 1
+    technique: 0
+  - beat: 40.523136
+    instrument: 1
+    technique: 0
+  - beat: 40.77297
+    instrument: 6
+    technique: 0
+  - beat: 40.77297
+    instrument: 1
+    technique: 0
+  - beat: 41.27264
+    instrument: 1
+    technique: 0
+  - beat: 41.527016
+    instrument: 1
+    technique: 1
+  - beat: 41.77685
+    instrument: 6
+    technique: 0
+  - beat: 41.77685
+    instrument: 1
+    technique: 0
+  - beat: 42.276516
+    instrument: 1
+    technique: 0
+  - beat: 42.526352
+    instrument: 1
+    technique: 0
+  - beat: 42.776188
+    instrument: 6
+    technique: 0
+  - beat: 42.776188
+    instrument: 1
+    technique: 0
+  - beat: 43.275856
+    instrument: 1
+    technique: 0
+  - beat: 43.52569
+    instrument: 1
+    technique: 0
+  - beat: 43.775524
+    instrument: 6
+    technique: 0
+  - beat: 43.775524
+    instrument: 1
+    technique: 0
+  - beat: 44.275192
+    instrument: 1
+    technique: 0
+  - beat: 44.52503
+    instrument: 1
+    technique: 1
+  - beat: 44.774864
+    instrument: 1
+    technique: 0
+  - beat: 44.774864
+    instrument: 6
+    technique: 0
+  - beat: 45.27453
+    instrument: 1
+    technique: 0
+  - beat: 45.524364
+    instrument: 1
+    technique: 0
+  - beat: 45.7742
+    instrument: 1
+    technique: 0
+  - beat: 45.7742
+    instrument: 6
+    technique: 0
+  - beat: 46.27387
+    instrument: 3
+    technique: 0
+  - beat: 46.5237
+    instrument: 4
+    technique: 0
+  - beat: 46.773537
+    instrument: 1
+    technique: 0
+  - beat: 46.773537
+    instrument: 6
+    technique: 0
+  - beat: 47.273205
+    instrument: 3
+    technique: 0
+  - beat: 47.52304
+    instrument: 1
+    technique: 1
+  - beat: 47.772877
+    instrument: 1
+    technique: 0
+  - beat: 47.772877
+    instrument: 6
+    technique: 0
+  - beat: 48.277084
+    instrument: 1
+    technique: 0
+  - beat: 48.52692
+    instrument: 1
+    technique: 0
+  - beat: 48.776756
+    instrument: 1
+    technique: 0
+  - beat: 48.776756
+    instrument: 6
+    technique: 0
+  - beat: 49.27642
+    instrument: 1
+    technique: 0
+  - beat: 49.526257
+    instrument: 1
+    technique: 1
+  - beat: 49.776093
+    instrument: 6
+    technique: 0
+  - beat: 49.776093
+    instrument: 1
+    technique: 0
+  - beat: 50.27576
+    instrument: 1
+    technique: 0
+  - beat: 50.525597
+    instrument: 1
+    technique: 0
+  - beat: 50.77543
+    instrument: 1
+    technique: 0
+  - beat: 50.77543
+    instrument: 6
+    technique: 0
+  - beat: 51.275097
+    instrument: 1
+    technique: 0
+  - beat: 51.524933
+    instrument: 1
+    technique: 0
+  - beat: 51.77477
+    instrument: 1
+    technique: 0
+  - beat: 51.77477
+    instrument: 6
+    technique: 0
+  - beat: 52.274433
+    instrument: 1
+    technique: 0
+  - beat: 52.52427
+    instrument: 1
+    technique: 1
+  - beat: 52.774105
+    instrument: 6
+    technique: 0
+  - beat: 52.774105
+    instrument: 1
+    technique: 0
+  - beat: 53.273773
+    instrument: 1
+    technique: 0
+  - beat: 53.52361
+    instrument: 1
+    technique: 0
+  - beat: 53.77344
+    instrument: 6
+    technique: 0
+  - beat: 53.77344
+    instrument: 1
+    technique: 0
+  - beat: 54.27311
+    instrument: 1
+    technique: 0
+  - beat: 54.522945
+    instrument: 1
+    technique: 0
+  - beat: 54.77278
+    instrument: 6
+    technique: 0
+  - beat: 54.77278
+    instrument: 1
+    technique: 0
+  - beat: 55.27699
+    instrument: 1
+    technique: 0
+  - beat: 55.526825
+    instrument: 1
+    technique: 1
+  - beat: 55.77666
+    instrument: 6
+    technique: 0
+  - beat: 55.77666
+    instrument: 1
+    technique: 0
+  - beat: 56.27633
+    instrument: 1
+    technique: 0
+  - beat: 56.52616
+    instrument: 1
+    technique: 0
+  - beat: 56.775997
+    instrument: 6
+    technique: 0
+  - beat: 56.775997
+    instrument: 1
+    technique: 0
+  - beat: 57.275665
+    instrument: 1
+    technique: 0
+  - beat: 57.5255
+    instrument: 1
+    technique: 0
+  - beat: 57.775333
+    instrument: 2
+    technique: 0
+  - beat: 57.775333
+    instrument: 6
+    technique: 0
+  - beat: 58.047882
+    instrument: 2
+    technique: 0
+  - beat: 58.297714
+    instrument: 2
+    technique: 0
+  - beat: 58.552094
+    instrument: 2
+    technique: 0
+  - beat: 58.801926
+    instrument: 6
+    technique: 0
+  - beat: 58.801926
+    instrument: 2
+    technique: 0
+  - beat: 59.05176
+    instrument: 2
+    technique: 0
+  - beat: 59.301594
+    instrument: 2
+    technique: 0
+  - beat: 59.55143
+    instrument: 2
+    technique: 0
+  - beat: 59.801266
+    instrument: 2
+    technique: 0
+  - beat: 59.801266
+    instrument: 6
+    technique: 0
+  - beat: 60.0511
+    instrument: 2
+    technique: 0
+  - beat: 60.300934
+    instrument: 2
+    technique: 0
+  - beat: 60.550766
+    instrument: 2
+    technique: 0
+  - beat: 60.800602
+    instrument: 6
+    technique: 0
+  - beat: 60.800602
+    instrument: 2
+    technique: 0
+  - beat: 61.050438
+    instrument: 2
+    technique: 0
+  - beat: 61.30027
+    instrument: 2
+    technique: 0
+  - beat: 61.550106
+    instrument: 2
+    technique: 0
+  - beat: 61.79994
+    instrument: 6
+    technique: 0
+  - beat: 61.79994
+    instrument: 2
+    technique: 0
+  - beat: 62.049774
+    instrument: 2
+    technique: 0
+  - beat: 62.299606
+    instrument: 2
+    technique: 0
+  - beat: 62.549442
+    instrument: 2
+    technique: 0
+  - beat: 62.79928
+    instrument: 6
+    technique: 0
+  - beat: 63.049114
+    instrument: 2
+    technique: 0
+  - beat: 63.298946
+    instrument: 2
+    technique: 0
+  - beat: 63.54878
+    instrument: 2
+    technique: 0
+  - beat: 63.798615
+    instrument: 6
+    technique: 0
+  - beat: 64.04845
+    instrument: 2
+    technique: 0
+  - beat: 64.29828
+    instrument: 2
+    technique: 0
+  - beat: 64.54812
+    instrument: 6
+    technique: 0
+  - beat: 64.77524
+    instrument: 2
+    technique: 0
+  - beat: 65.02508
+    instrument: 6
+    technique: 0
+  - beat: 65.774574
+    instrument: 7
+    technique: 0
+  - beat: 65.774574
+    instrument: 6
+    technique: 0
+  - beat: 66.77392
+    instrument: 2
+    technique: 0
+  - beat: 66.77392
+    instrument: 1
+    technique: 0
+  - beat: 67.02375
+    instrument: 1
+    technique: 0
+  - beat: 67.300835
+    instrument: 1
+    technique: 0
+  - beat: 67.773254
+    instrument: 6
+    technique: 0
+  - beat: 67.773254
+    instrument: 1
+    technique: 0
+  - beat: 68.27292
+    instrument: 1
+    technique: 0
+  - beat: 68.55001
+    instrument: 1
+    technique: 1
+  - beat: 68.77259
+    instrument: 2
+    technique: 0
+  - beat: 69.02697
+    instrument: 1
+    technique: 0
+  - beat: 69.2768
+    instrument: 1
+    technique: 0
+  - beat: 69.54935
+    instrument: 1
+    technique: 0
+  - beat: 69.77647
+    instrument: 6
+    technique: 0
+  - beat: 69.77647
+    instrument: 1
+    technique: 0
+  - beat: 70.27614
+    instrument: 1
+    technique: 0
+  - beat: 70.52597
+    instrument: 1
+    technique: 0
+  - beat: 70.77581
+    instrument: 2
+    technique: 0
+  - beat: 70.79852
+    instrument: 1
+    technique: 0
+  - beat: 71.02564
+    instrument: 1
+    technique: 0
+  - beat: 71.275475
+    instrument: 1
+    technique: 0
+  - beat: 71.52531
+    instrument: 1
+    technique: 1
+  - beat: 71.77515
+    instrument: 6
+    technique: 0
+  - beat: 71.77515
+    instrument: 1
+    technique: 0
+  - beat: 72.02498
+    instrument: 1
+    technique: 0
+  - beat: 72.27481
+    instrument: 1
+    technique: 0
+  - beat: 72.52465
+    instrument: 1
+    technique: 0
+  - beat: 72.77448
+    instrument: 2
+    technique: 0
+  - beat: 73.024315
+    instrument: 1
+    technique: 0
+  - beat: 73.27415
+    instrument: 1
+    technique: 0
+  - beat: 73.52399
+    instrument: 1
+    technique: 0
+  - beat: 73.77382
+    instrument: 1
+    technique: 0
+  - beat: 73.77382
+    instrument: 6
+    technique: 0
+  - beat: 74.02366
+    instrument: 1
+    technique: 0
+  - beat: 74.27349
+    instrument: 1
+    technique: 0
+  - beat: 74.52332
+    instrument: 1
+    technique: 1
+  - beat: 74.800415
+    instrument: 1
+    technique: 0
+  - beat: 74.800415
+    instrument: 2
+    technique: 0
+  - beat: 75.27283
+    instrument: 1
+    technique: 0
+  - beat: 75.52266
+    instrument: 1
+    technique: 0
+  - beat: 75.77704
+    instrument: 6
+    technique: 0
+  - beat: 75.77704
+    instrument: 1
+    technique: 0
+  - beat: 76.2767
+    instrument: 1
+    technique: 0
+  - beat: 76.52654
+    instrument: 1
+    technique: 1
+  - beat: 76.776375
+    instrument: 2
+    technique: 0
+  - beat: 76.79909
+    instrument: 1
+    technique: 0
+  - beat: 77.02621
+    instrument: 1
+    technique: 0
+  - beat: 77.27604
+    instrument: 1
+    technique: 0
+  - beat: 77.52588
+    instrument: 1
+    technique: 0
+  - beat: 77.77571
+    instrument: 1
+    technique: 0
+  - beat: 77.77571
+    instrument: 6
+    technique: 0
+  - beat: 78.02555
+    instrument: 2
+    technique: 0
+  - beat: 78.27538
+    instrument: 3
+    technique: 0
+  - beat: 78.525215
+    instrument: 4
+    technique: 0
+  - beat: 78.79776
+    instrument: 2
+    technique: 0
+  - beat: 78.79776
+    instrument: 1
+    technique: 0
+  - beat: 79.0476
+    instrument: 3
+    technique: 0
+  - beat: 79.27472
+    instrument: 4
+    technique: 0
+  - beat: 79.52455
+    instrument: 3
+    technique: 0
+  - beat: 79.77439
+    instrument: 1
+    technique: 0
+  - beat: 79.77439
+    instrument: 6
+    technique: 0
+  - beat: 80.274055
+    instrument: 1
+    technique: 0
+  - beat: 80.52389
+    instrument: 1
+    technique: 0
+  - beat: 80.80098
+    instrument: 2
+    technique: 0
+  - beat: 80.80098
+    instrument: 1
+    technique: 0
+  - beat: 81.02356
+    instrument: 6
+    technique: 0
+  - beat: 81.05081
+    instrument: 1
+    technique: 0
+  - beat: 81.523224
+    instrument: 1
+    technique: 0
+  - beat: 81.77306
+    instrument: 5
+    technique: 0
+  - beat: 81.77306
+    instrument: 6
+    technique: 0
+  - beat: 82.27273
+    instrument: 1
+    technique: 0
+  - beat: 82.77694
+    instrument: 1
+    technique: 0
+  - beat: 82.77694
+    instrument: 2
+    technique: 0
+  - beat: 83.049484
+    instrument: 1
+    technique: 0
+  - beat: 83.27661
+    instrument: 1
+    technique: 0
+  - beat: 83.52644
+    instrument: 1
+    technique: 0
+  - beat: 83.77628
+    instrument: 1
+    technique: 0
+  - beat: 83.77628
+    instrument: 6
+    technique: 0
+  - beat: 84.27595
+    instrument: 1
+    technique: 0
+  - beat: 84.54849
+    instrument: 1
+    technique: 0
+  - beat: 84.79833
+    instrument: 1
+    technique: 0
+  - beat: 84.79833
+    instrument: 2
+    technique: 0
+  - beat: 85.048164
+    instrument: 1
+    technique: 0
+  - beat: 85.27528
+    instrument: 1
+    technique: 0
+  - beat: 85.52512
+    instrument: 1
+    technique: 0
+  - beat: 85.774956
+    instrument: 6
+    technique: 0
+  - beat: 85.774956
+    instrument: 1
+    technique: 0
+  - beat: 86.27462
+    instrument: 1
+    technique: 0
+  - beat: 86.52446
+    instrument: 1
+    technique: 0
+  - beat: 86.77429
+    instrument: 2
+    technique: 0
+  - beat: 87.024124
+    instrument: 1
+    technique: 0
+  - beat: 87.27396
+    instrument: 1
+    technique: 0
+  - beat: 87.523796
+    instrument: 1
+    technique: 0
+  - beat: 87.77363
+    instrument: 1
+    technique: 0
+  - beat: 87.77363
+    instrument: 6
+    technique: 0
+  - beat: 88.2733
+    instrument: 1
+    technique: 0
+  - beat: 88.52313
+    instrument: 1
+    technique: 0
+  - beat: 88.800224
+    instrument: 2
+    technique: 0
+  - beat: 89.022804
+    instrument: 1
+    technique: 0
+  - beat: 89.27264
+    instrument: 1
+    technique: 0
+  - beat: 89.527016
+    instrument: 1
+    technique: 0
+  - beat: 89.77685
+    instrument: 6
+    technique: 0
+  - beat: 89.77685
+    instrument: 1
+    technique: 0
+  - beat: 90.27651
+    instrument: 1
+    technique: 0
+  - beat: 90.52635
+    instrument: 1
+    technique: 0
+  - beat: 90.776184
+    instrument: 2
+    technique: 0
+  - beat: 90.7989
+    instrument: 1
+    technique: 0
+  - beat: 91.02602
+    instrument: 3
+    technique: 0
+  - beat: 91.275856
+    instrument: 3
+    technique: 0
+  - beat: 91.52569
+    instrument: 4
+    technique: 0
+  - beat: 91.77552
+    instrument: 6
+    technique: 0
+  - beat: 91.77552
+    instrument: 1
+    technique: 0
+  - beat: 92.27519
+    instrument: 4
+    technique: 0
+  - beat: 92.525024
+    instrument: 1
+    technique: 0
+  - beat: 92.79757
+    instrument: 1
+    technique: 0
+  - beat: 92.79757
+    instrument: 2
+    technique: 0
+  - beat: 93.0247
+    instrument: 1
+    technique: 0
+  - beat: 93.27453
+    instrument: 1
+    technique: 0
+  - beat: 93.55162
+    instrument: 1
+    technique: 0
+  - beat: 93.80145
+    instrument: 2
+    technique: 0
+  - beat: 94.051285
+    instrument: 2
+    technique: 0
+  - beat: 94.30112
+    instrument: 2
+    technique: 0
+  - beat: 94.55096
+    instrument: 2
+    technique: 0
+  - beat: 94.80079
+    instrument: 2
+    technique: 0
+  - beat: 95.05062
+    instrument: 2
+    technique: 0
+  - beat: 95.30046
+    instrument: 2
+    technique: 0
+  - beat: 95.55029
+    instrument: 2
+    technique: 0
+  - beat: 95.800125
+    instrument: 2
+    technique: 0
+  - beat: 96.04996
+    instrument: 2
+    technique: 0
+  - beat: 96.2998
+    instrument: 2
+    technique: 0
+  - beat: 96.54963
+    instrument: 2
+    technique: 0
+  - beat: 96.79946
+    instrument: 2
+    technique: 0
+  - beat: 97.02659
+    instrument: 6
+    technique: 0
+  - beat: 97.77609
+    instrument: 6
+    technique: 0
+  - beat: 97.77609
+    instrument: 7
+    technique: 2
+  - beat: 98.27576
+    instrument: 1
+    technique: 0
+  - beat: 98.77543
+    instrument: 2
+    technique: 0
+  - beat: 98.77543
+    instrument: 1
+    technique: 0
+  - beat: 99.27509
+    instrument: 1
+    technique: 0
+  - beat: 99.547646
+    instrument: 1
+    technique: 0
+  - beat: 99.774765
+    instrument: 6
+    technique: 0
+  - beat: 99.774765
+    instrument: 1
+    technique: 0
+  - beat: 100.27443
+    instrument: 1
+    technique: 0
+  - beat: 100.55152
+    instrument: 1
+    technique: 1
+  - beat: 100.7741
+    instrument: 2
+    technique: 0
+  - beat: 101.02394
+    instrument: 3
+    technique: 0
+  - beat: 101.27377
+    instrument: 3
+    technique: 0
+  - beat: 101.523605
+    instrument: 4
+    technique: 0
+  - beat: 101.77344
+    instrument: 6
+    technique: 0
+  - beat: 101.77344
+    instrument: 1
+    technique: 0
+  - beat: 102.27311
+    instrument: 4
+    technique: 0
+  - beat: 102.52294
+    instrument: 1
+    technique: 0
+  - beat: 102.77277
+    instrument: 2
+    technique: 2
+  - beat: 103.02261
+    instrument: 1
+    technique: 0
+  - beat: 103.276985
+    instrument: 1
+    technique: 0
+  - beat: 103.526825
+    instrument: 1
+    technique: 1
+  - beat: 103.77666
+    instrument: 1
+    technique: 0
+  - beat: 103.77666
+    instrument: 6
+    technique: 0
+  - beat: 104.27632
+    instrument: 1
+    technique: 0
+  - beat: 104.52616
+    instrument: 1
+    technique: 0
+  - beat: 104.77599
+    instrument: 2
+    technique: 0
+  - beat: 104.798706
+    instrument: 1
+    technique: 0
+  - beat: 105.02583
+    instrument: 6
+    technique: 0
+  - beat: 105.02583
+    instrument: 1
+    technique: 0
+  - beat: 105.275665
+    instrument: 1
+    technique: 0
+  - beat: 105.5255
+    instrument: 1
+    technique: 0
+  - beat: 105.77533
+    instrument: 1
+    technique: 0
+  - beat: 105.77533
+    instrument: 6
+    technique: 0
+  - beat: 106.275
+    instrument: 1
+    technique: 0
+  - beat: 106.52483
+    instrument: 1
+    technique: 0
+  - beat: 106.77467
+    instrument: 2
+    technique: 0
+  - beat: 107.024506
+    instrument: 3
+    technique: 0
+  - beat: 107.27434
+    instrument: 3
+    technique: 0
+  - beat: 107.52417
+    instrument: 4
+    technique: 0
+  - beat: 107.77401
+    instrument: 1
+    technique: 0
+  - beat: 107.77401
+    instrument: 6
+    technique: 0
+  - beat: 108.273674
+    instrument: 1
+    technique: 0
+  - beat: 108.52351
+    instrument: 1
+    technique: 0
+  - beat: 108.773346
+    instrument: 2
+    technique: 0
+  - beat: 109.02318
+    instrument: 3
+    technique: 0
+  - beat: 109.27301
+    instrument: 4
+    technique: 0
+  - beat: 109.52285
+    instrument: 4
+    technique: 0
+  - beat: 109.77268
+    instrument: 6
+    technique: 0
+  - beat: 109.77268
+    instrument: 1
+    technique: 0
+  - beat: 110.27689
+    instrument: 1
+    technique: 0
+  - beat: 110.526726
+    instrument: 3
+    technique: 0
+  - beat: 110.776566
+    instrument: 2
+    technique: 0
+  - beat: 111.0264
+    instrument: 4
+    technique: 0
+  - beat: 111.27623
+    instrument: 3
+    technique: 0
+  - beat: 111.52606
+    instrument: 1
+    technique: 1
+  - beat: 111.7759
+    instrument: 1
+    technique: 0
+  - beat: 111.7759
+    instrument: 6
+    technique: 0
+  - beat: 112.275566
+    instrument: 1
+    technique: 0
+  - beat: 112.525406
+    instrument: 1
+    technique: 0
+  - beat: 112.77524
+    instrument: 2
+    technique: 0
+  - beat: 112.79795
+    instrument: 1
+    technique: 0
+  - beat: 113.02507
+    instrument: 6
+    technique: 0
+  - beat: 113.02507
+    instrument: 1
+    technique: 0
+  - beat: 113.2749
+    instrument: 1
+    technique: 0
+  - beat: 113.52474
+    instrument: 1
+    technique: 0
+  - beat: 113.774574
+    instrument: 6
+    technique: 0
+  - beat: 113.774574
+    instrument: 5
+    technique: 2
+  - beat: 114.27425
+    instrument: 1
+    technique: 0
+  - beat: 114.77391
+    instrument: 1
+    technique: 0
+  - beat: 114.77391
+    instrument: 2
+    technique: 0
+  - beat: 115.02375
+    instrument: 3
+    technique: 0
+  - beat: 115.27358
+    instrument: 3
+    technique: 0
+  - beat: 115.523415
+    instrument: 4
+    technique: 0
+  - beat: 115.77325
+    instrument: 6
+    technique: 0
+  - beat: 115.77325
+    instrument: 1
+    technique: 0
+  - beat: 116.27292
+    instrument: 1
+    technique: 0
+  - beat: 116.52275
+    instrument: 1
+    technique: 0
+  - beat: 116.77259
+    instrument: 2
+    technique: 0
+  - beat: 117.02696
+    instrument: 1
+    technique: 0
+  - beat: 117.276794
+    instrument: 1
+    technique: 0
+  - beat: 117.526634
+    instrument: 1
+    technique: 0
+  - beat: 117.77647
+    instrument: 1
+    technique: 0
+  - beat: 117.77647
+    instrument: 6
+    technique: 0
+  - beat: 118.27614
+    instrument: 1
+    technique: 0
+  - beat: 118.52597
+    instrument: 1
+    technique: 1
+  - beat: 118.7758
+    instrument: 2
+    technique: 0
+  - beat: 119.025635
+    instrument: 3
+    technique: 0
+  - beat: 119.275475
+    instrument: 4
+    technique: 0
+  - beat: 119.52531
+    instrument: 4
+    technique: 0
+  - beat: 119.77514
+    instrument: 6
+    technique: 0
+  - beat: 119.77514
+    instrument: 1
+    technique: 0
+  - beat: 120.27481
+    instrument: 1
+    technique: 0
+  - beat: 120.52464
+    instrument: 1
+    technique: 0
+  - beat: 120.77448
+    instrument: 2
+    technique: 0
+  - beat: 121.024315
+    instrument: 1
+    technique: 0
+  - beat: 121.27415
+    instrument: 6
+    technique: 0
+  - beat: 121.27415
+    instrument: 7
+    technique: 2
+  - beat: 121.77382
+    instrument: 5
+    technique: 0
+  - beat: 121.77382
+    instrument: 6
+    technique: 0
+  - beat: 122.27348
+    instrument: 6
+    technique: 0
+  - beat: 122.80041
+    instrument: 2
+    technique: 0
+  - beat: 122.80041
+    instrument: 7
+    technique: 0
+  - beat: 123.27282
+    instrument: 6
+    technique: 0
+  - beat: 123.27282
+    instrument: 5
+    technique: 0
+  - beat: 123.77249
+    instrument: 7
+    technique: 0
+  - beat: 123.79975
+    instrument: 6
+    technique: 0
+  - beat: 124.2767
+    instrument: 6
+    technique: 0
+  - beat: 124.2767
+    instrument: 5
+    technique: 0
+  - beat: 124.776375
+    instrument: 2
+    technique: 0
+  - beat: 124.79909
+    instrument: 7
+    technique: 0
+  - beat: 125.27604
+    instrument: 6
+    technique: 0
+  - beat: 125.27604
+    instrument: 5
+    technique: 0
+  - beat: 125.77571
+    instrument: 6
+    technique: 0
+  - beat: 125.77571
+    instrument: 7
+    technique: 0
+  - beat: 126.275375
+    instrument: 6
+    technique: 0
+  - beat: 126.275375
+    instrument: 5
+    technique: 0
+  - beat: 126.77505
+    instrument: 6
+    technique: 0
+  - beat: 126.77505
+    instrument: 7
+    technique: 0
+  - beat: 127.27471
+    instrument: 6
+    technique: 0
+  - beat: 127.27471
+    instrument: 5
+    technique: 0
+  - beat: 127.77438
+    instrument: 7
+    technique: 0
+  - beat: 127.80164
+    instrument: 6
+    technique: 0
+  - beat: 128.27405
+    instrument: 5
+    technique: 0
+  - beat: 128.27405
+    instrument: 6
+    technique: 0
+  - beat: 128.80098
+    instrument: 2
+    technique: 2
+  - beat: 129.05081
+    instrument: 6
+    technique: 0
+  - beat: 129.77306
+    instrument: 7
+    technique: 0
+  - beat: 129.77306
+    instrument: 6
+    technique: 0
+  - beat: 130.77695
+    instrument: 2
+    technique: 0
+  - beat: 131.02678
+    instrument: 1
+    technique: 0
+  - beat: 131.27661
+    instrument: 1
+    technique: 0
+  - beat: 131.52644
+    instrument: 1
+    technique: 0
+  - beat: 131.77628
+    instrument: 6
+    technique: 0
+  - beat: 131.77628
+    instrument: 1
+    technique: 0
+  - beat: 132.27594
+    instrument: 1
+    technique: 0
+  - beat: 132.5485
+    instrument: 1
+    technique: 0
+  - beat: 132.77562
+    instrument: 2
+    technique: 2
+  - beat: 133.02545
+    instrument: 1
+    technique: 0
+  - beat: 133.27528
+    instrument: 1
+    technique: 0
+  - beat: 133.52512
+    instrument: 1
+    technique: 0
+  - beat: 133.77495
+    instrument: 6
+    technique: 0
+  - beat: 133.77495
+    instrument: 1
+    technique: 0
+  - beat: 134.27461
+    instrument: 1
+    technique: 0
+  - beat: 134.52446
+    instrument: 1
+    technique: 0
+  - beat: 134.77429
+    instrument: 2
+    technique: 0
+  - beat: 135.02412
+    instrument: 1
+    technique: 0
+  - beat: 135.27396
+    instrument: 1
+    technique: 0
+  - beat: 135.52379
+    instrument: 1
+    technique: 0
+  - beat: 135.77362
+    instrument: 6
+    technique: 0
+  - beat: 135.77362
+    instrument: 1
+    technique: 0
+  - beat: 136.02345
+    instrument: 1
+    technique: 0
+  - beat: 136.2733
+    instrument: 1
+    technique: 0
+  - beat: 136.52313
+    instrument: 1
+    technique: 0
+  - beat: 136.77296
+    instrument: 2
+    technique: 0
+  - beat: 137.0228
+    instrument: 1
+    technique: 0
+  - beat: 137.27263
+    instrument: 1
+    technique: 0
+  - beat: 137.52246
+    instrument: 1
+    technique: 0
+  - beat: 137.77684
+    instrument: 6
+    technique: 0
+  - beat: 137.77684
+    instrument: 1
+    technique: 0
+  - beat: 138.27652
+    instrument: 1
+    technique: 0
+  - beat: 138.52635
+    instrument: 1
+    technique: 0
+  - beat: 138.77618
+    instrument: 2
+    technique: 0
+  - beat: 139.02602
+    instrument: 1
+    technique: 0
+  - beat: 139.27585
+    instrument: 1
+    technique: 0
+  - beat: 139.52568
+    instrument: 1
+    technique: 0
+  - beat: 139.77551
+    instrument: 6
+    technique: 0
+  - beat: 139.77551
+    instrument: 1
+    technique: 0
+  - beat: 140.02536
+    instrument: 1
+    technique: 0
+  - beat: 140.27519
+    instrument: 1
+    technique: 0
+  - beat: 140.52502
+    instrument: 1
+    technique: 0
+  - beat: 140.77486
+    instrument: 2
+    technique: 0
+  - beat: 141.02469
+    instrument: 3
+    technique: 0
+  - beat: 141.27452
+    instrument: 3
+    technique: 0
+  - beat: 141.52435
+    instrument: 4
+    technique: 0
+  - beat: 141.7742
+    instrument: 6
+    technique: 0
+  - beat: 141.7742
+    instrument: 1
+    technique: 0
+  - beat: 142.27386
+    instrument: 4
+    technique: 0
+  - beat: 142.5237
+    instrument: 1
+    technique: 0
+  - beat: 142.77353
+    instrument: 2
+    technique: 0
+  - beat: 143.02336
+    instrument: 3
+    technique: 0
+  - beat: 143.2732
+    instrument: 4
+    technique: 0
+  - beat: 143.52304
+    instrument: 3
+    technique: 0
+  - beat: 143.77287
+    instrument: 6
+    technique: 0
+  - beat: 143.77287
+    instrument: 1
+    technique: 0
+  - beat: 144.0227
+    instrument: 1
+    technique: 0
+  - beat: 144.27254
+    instrument: 1
+    technique: 0
+  - beat: 144.52692
+    instrument: 1
+    technique: 0
+  - beat: 144.79947
+    instrument: 2
+    technique: 0
+  - beat: 145.0493
+    instrument: 2
+    technique: 0
+  - beat: 145.29913
+    instrument: 2
+    technique: 0
+  - beat: 145.54897
+    instrument: 2
+    technique: 0
+  - beat: 145.7988
+    instrument: 5
+    technique: 0
+  - beat: 145.7988
+    instrument: 6
+    technique: 0
+  - beat: 146.77542
+    instrument: 1
+    technique: 0
+  - beat: 146.77542
+    instrument: 6
+    technique: 0
+  - beat: 147.77477
+    instrument: 6
+    technique: 0
+  - beat: 148.7741
+    instrument: 1
+    technique: 0
+  - beat: 148.7741
+    instrument: 6
+    technique: 0
+  - beat: 149.77344
+    instrument: 6
+    technique: 0
+  - beat: 150.77278
+    instrument: 1
+    technique: 0
+  - beat: 150.77278
+    instrument: 6
+    technique: 0
+  - beat: 151.77666
+    instrument: 6
+    technique: 0
+  - beat: 152.77599
+    instrument: 6
+    technique: 0
+  - beat: 152.77599
+    instrument: 1
+    technique: 0
+  - beat: 153.77533
+    instrument: 1
+    technique: 0
+  - beat: 153.77533
+    instrument: 6
+    technique: 0
+  - beat: 154.275
+    instrument: 6
+    technique: 0
+  - beat: 154.77467
+    instrument: 6
+    technique: 0
+  - beat: 155.27434
+    instrument: 6
+    technique: 0
+  - beat: 155.774
+    instrument: 6
+    technique: 0
+  - beat: 156.27367
+    instrument: 6
+    technique: 0
+  - beat: 156.77335
+    instrument: 6
+    technique: 0
+  - beat: 157.27301
+    instrument: 6
+    technique: 0
+  - beat: 160.79794
+    instrument: 2
+    technique: 2
+  - beat: 161.04778
+    instrument: 6
+    technique: 0
+  - beat: 161.77457
+    instrument: 6
+    technique: 0
+  - beat: 161.77457
+    instrument: 7
+    technique: 0
+  - beat: 162.77391
+    instrument: 1
+    technique: 0
+  - beat: 162.77391
+    instrument: 2
+    technique: 0
+  - beat: 163.27357
+    instrument: 1
+    technique: 0
+  - beat: 163.77325
+    instrument: 6
+    technique: 0
+  - beat: 163.77325
+    instrument: 1
+    technique: 0
+  - beat: 164.27292
+    instrument: 1
+    technique: 0
+  - beat: 164.77258
+    instrument: 2
+    technique: 0
+  - beat: 164.77258
+    instrument: 1
+    technique: 0
+  - beat: 165.2768
+    instrument: 1
+    technique: 0
+  - beat: 165.77646
+    instrument: 6
+    technique: 0
+  - beat: 165.77646
+    instrument: 1
+    technique: 0
+  - beat: 166.27614
+    instrument: 1
+    technique: 0
+  - beat: 166.7758
+    instrument: 2
+    technique: 0
+  - beat: 166.7758
+    instrument: 1
+    technique: 0
+  - beat: 167.27547
+    instrument: 1
+    technique: 0
+  - beat: 167.77515
+    instrument: 1
+    technique: 0
+  - beat: 167.77515
+    instrument: 6
+    technique: 0
+  - beat: 168.27481
+    instrument: 1
+    technique: 0
+  - beat: 168.77448
+    instrument: 1
+    technique: 0
+  - beat: 168.77448
+    instrument: 2
+    technique: 0
+  - beat: 169.05156
+    instrument: 6
+    technique: 0
+  - beat: 169.27414
+    instrument: 1
+    technique: 0
+  - beat: 169.77382
+    instrument: 1
+    technique: 0
+  - beat: 169.77382
+    instrument: 6
+    technique: 0
+  - beat: 170.27348
+    instrument: 1
+    technique: 0
+  - beat: 170.77315
+    instrument: 2
+    technique: 0
+  - beat: 170.77315
+    instrument: 1
+    technique: 0
+  - beat: 171.27283
+    instrument: 3
+    technique: 0
+  - beat: 171.77249
+    instrument: 1
+    technique: 0
+  - beat: 171.77249
+    instrument: 6
+    technique: 0
+  - beat: 172.2767
+    instrument: 3
+    technique: 0
+  - beat: 172.77637
+    instrument: 1
+    technique: 0
+  - beat: 172.77637
+    instrument: 2
+    technique: 0
+  - beat: 173.27603
+    instrument: 1
+    technique: 1
+  - beat: 173.77571
+    instrument: 1
+    technique: 0
+  - beat: 173.77571
+    instrument: 6
+    technique: 0
+  - beat: 174.27538
+    instrument: 1
+    technique: 0
+  - beat: 174.77504
+    instrument: 2
+    technique: 0
+  - beat: 174.77504
+    instrument: 1
+    technique: 0
+  - beat: 175.27472
+    instrument: 1
+    technique: 1
+  - beat: 175.77438
+    instrument: 1
+    technique: 0
+  - beat: 175.77438
+    instrument: 6
+    technique: 0
+  - beat: 176.27405
+    instrument: 3
+    technique: 0
+  - beat: 176.77373
+    instrument: 1
+    technique: 0
+  - beat: 176.77373
+    instrument: 2
+    technique: 0
+  - beat: 177.05081
+    instrument: 6
+    technique: 0
+  - beat: 177.27339
+    instrument: 4
+    technique: 0
+  - beat: 177.77306
+    instrument: 6
+    technique: 0
+  - beat: 177.77306
+    instrument: 5
+    technique: 0
+  - beat: 178.27272
+    instrument: 1
+    technique: 0
+  - beat: 178.7724
+    instrument: 2
+    technique: 0
+  - beat: 178.7724
+    instrument: 1
+    technique: 0
+  - beat: 179.27661
+    instrument: 6
+    technique: 0
+  - beat: 179.27661
+    instrument: 1
+    technique: 0
+  - beat: 179.77628
+    instrument: 1
+    technique: 0
+  - beat: 180.27594
+    instrument: 6
+    technique: 0
+  - beat: 180.27594
+    instrument: 1
+    technique: 0
+  - beat: 180.77562
+    instrument: 2
+    technique: 0
+  - beat: 180.79832
+    instrument: 1
+    technique: 0
+  - beat: 181.27528
+    instrument: 1
+    technique: 0
+  - beat: 181.27528
+    instrument: 6
+    technique: 0
+  - beat: 181.77495
+    instrument: 1
+    technique: 1
+  - beat: 182.27461
+    instrument: 6
+    technique: 0
+  - beat: 182.27461
+    instrument: 1
+    technique: 0
+  - beat: 182.77429
+    instrument: 2
+    technique: 0
+  - beat: 182.77429
+    instrument: 1
+    technique: 0
+  - beat: 183.27396
+    instrument: 6
+    technique: 0
+  - beat: 183.27396
+    instrument: 1
+    technique: 0
+  - beat: 183.77362
+    instrument: 3
+    technique: 0
+  - beat: 184.27328
+    instrument: 6
+    technique: 0
+  - beat: 184.27328
+    instrument: 4
+    technique: 0
+  - beat: 184.80022
+    instrument: 2
+    technique: 0
+  - beat: 184.80022
+    instrument: 1
+    technique: 0
+  - beat: 185.0228
+    instrument: 6
+    technique: 0
+  - beat: 185.27263
+    instrument: 1
+    technique: 1
+  - beat: 185.7723
+    instrument: 6
+    technique: 0
+  - beat: 185.7723
+    instrument: 1
+    technique: 0
+  - beat: 193.77608
+    instrument: 6
+    technique: 0
+  - beat: 193.77608
+    instrument: 7
+    technique: 0
+  - beat: 194.27576
+    instrument: 1
+    technique: 0
+  - beat: 194.77542
+    instrument: 6
+    technique: 0
+  - beat: 194.77542
+    instrument: 1
+    technique: 0
+  - beat: 195.27509
+    instrument: 1
+    technique: 0
+  - beat: 195.77477
+    instrument: 6
+    technique: 0
+  - beat: 195.77477
+    instrument: 1
+    technique: 0
+  - beat: 196.27443
+    instrument: 1
+    technique: 0
+  - beat: 196.7741
+    instrument: 1
+    technique: 0
+  - beat: 196.7741
+    instrument: 6
+    technique: 0
+  - beat: 197.27376
+    instrument: 1
+    technique: 0
+  - beat: 197.77344
+    instrument: 6
+    technique: 0
+  - beat: 197.77344
+    instrument: 1
+    technique: 0
+  - beat: 198.2731
+    instrument: 6
+    technique: 0
+  - beat: 198.2731
+    instrument: 1
+    technique: 0
+  - beat: 198.77277
+    instrument: 1
+    technique: 0
+  - beat: 198.77277
+    instrument: 6
+    technique: 0
+  - beat: 199.27245
+    instrument: 1
+    technique: 0
+  - beat: 199.54953
+    instrument: 1
+    technique: 0
+  - beat: 199.77666
+    instrument: 6
+    technique: 0
+  - beat: 199.77666
+    instrument: 1
+    technique: 0
+  - beat: 200.27632
+    instrument: 1
+    technique: 0
+  - beat: 200.54887
+    instrument: 1
+    technique: 0
+  - beat: 200.77599
+    instrument: 1
+    technique: 0
+  - beat: 200.77599
+    instrument: 6
+    technique: 0
+  - beat: 201.27565
+    instrument: 3
+    technique: 0
+  - beat: 201.5482
+    instrument: 3
+    technique: 0
+  - beat: 201.77533
+    instrument: 6
+    technique: 0
+  - beat: 201.77533
+    instrument: 1
+    technique: 0
+  - beat: 202.275
+    instrument: 6
+    technique: 0
+  - beat: 202.275
+    instrument: 1
+    technique: 0
+  - beat: 202.52483
+    instrument: 1
+    technique: 0
+  - beat: 202.77466
+    instrument: 1
+    technique: 0
+  - beat: 202.77466
+    instrument: 6
+    technique: 0
+  - beat: 203.27434
+    instrument: 1
+    technique: 0
+  - beat: 203.774
+    instrument: 6
+    technique: 0
+  - beat: 203.774
+    instrument: 1
+    technique: 0
+  - beat: 204.27367
+    instrument: 1
+    technique: 0
+  - beat: 204.5235
+    instrument: 1
+    technique: 0
+  - beat: 204.77333
+    instrument: 6
+    technique: 0
+  - beat: 204.77333
+    instrument: 1
+    technique: 0
+  - beat: 205.27301
+    instrument: 1
+    technique: 0
+  - beat: 205.27301
+    instrument: 6
+    technique: 0
+  - beat: 205.52284
+    instrument: 6
+    technique: 0
+  - beat: 205.5501
+    instrument: 1
+    technique: 0
+  - beat: 205.79993
+    instrument: 2
+    technique: 2
+  - beat: 206.04976
+    instrument: 2
+    technique: 0
+  - beat: 206.2996
+    instrument: 2
+    technique: 0
+  - beat: 206.54944
+    instrument: 2
+    technique: 0
+  - beat: 206.79927
+    instrument: 2
+    technique: 0
+  - beat: 207.0491
+    instrument: 2
+    technique: 0
+  - beat: 207.29893
+    instrument: 2
+    technique: 0
+  - beat: 207.54877
+    instrument: 2
+    technique: 0
+  - beat: 207.7986
+    instrument: 2
+    technique: 0
+  - beat: 208.04845
+    instrument: 2
+    technique: 2
+  - beat: 208.29828
+    instrument: 3
+    technique: 0
+  - beat: 208.54811
+    instrument: 3
+    technique: 0
+  - beat: 208.79794
+    instrument: 4
+    technique: 0
+  - beat: 209.04778
+    instrument: 6
+    technique: 0
+  - beat: 209.77457
+    instrument: 6
+    technique: 0
+  - beat: 209.77457
+    instrument: 5
+    technique: 2
+  - beat: 210.27423
+    instrument: 1
+    technique: 0
+  - beat: 210.77391
+    instrument: 1
+    technique: 0
+  - beat: 210.77391
+    instrument: 2
+    technique: 0
+  - beat: 211.27357
+    instrument: 1
+    technique: 0
+  - beat: 211.55066
+    instrument: 1
+    technique: 0
+  - beat: 211.77324
+    instrument: 6
+    technique: 0
+  - beat: 212.27292
+    instrument: 1
+    technique: 0
+  - beat: 212.55
+    instrument: 1
+    technique: 0
+  - beat: 212.77258
+    instrument: 2
+    technique: 0
+  - beat: 212.79984
+    instrument: 1
+    technique: 0
+  - beat: 213.27225
+    instrument: 1
+    technique: 0
+  - beat: 213.52663
+    instrument: 1
+    technique: 0
+  - beat: 213.77646
+    instrument: 6
+    technique: 0
+  - beat: 213.77646
+    instrument: 1
+    technique: 0
+  - beat: 214.27612
+    instrument: 2
+    technique: 0
+  - beat: 214.54868
+    instrument: 3
+    technique: 0
+  - beat: 214.7758
+    instrument: 2
+    technique: 0
+  - beat: 214.79851
+    instrument: 1
+    technique: 0
+  - beat: 215.02563
+    instrument: 6
+    technique: 0
+  - beat: 215.27547
+    instrument: 4
+    technique: 0
+  - beat: 215.5253
+    instrument: 3
+    technique: 0
+  - beat: 215.77513
+    instrument: 1
+    technique: 0
+  - beat: 215.77513
+    instrument: 6
+    technique: 0
+  - beat: 216.27481
+    instrument: 1
+    technique: 0
+  - beat: 216.54735
+    instrument: 1
+    technique: 0
+  - beat: 216.80173
+    instrument: 2
+    technique: 0
+  - beat: 216.80173
+    instrument: 1
+    technique: 0
+  - beat: 217.05156
+    instrument: 6
+    technique: 0
+  - beat: 217.27414
+    instrument: 1
+    technique: 0
+  - beat: 217.52397
+    instrument: 1
+    technique: 0
+  - beat: 217.7738
+    instrument: 6
+    technique: 0
+  - beat: 217.7738
+    instrument: 7
+    technique: 2
+  - beat: 218.27348
+    instrument: 1
+    technique: 0
+  - beat: 218.77315
+    instrument: 1
+    technique: 0
+  - beat: 218.77315
+    instrument: 2
+    technique: 0
+  - beat: 219.02298
+    instrument: 6
+    technique: 0
+  - beat: 219.27281
+    instrument: 3
+    technique: 0
+  - beat: 219.54991
+    instrument: 3
+    technique: 0
+  - beat: 219.77249
+    instrument: 6
+    technique: 0
+  - beat: 220.2767
+    instrument: 1
+    technique: 0
+  - beat: 220.54924
+    instrument: 1
+    technique: 0
+  - beat: 220.77637
+    instrument: 2
+    technique: 0
+  - beat: 220.79907
+    instrument: 1
+    technique: 0
+  - beat: 221.0262
+    instrument: 6
+    technique: 0
+  - beat: 221.27603
+    instrument: 1
+    technique: 0
+  - beat: 221.52586
+    instrument: 1
+    technique: 0
+  - beat: 221.7757
+    instrument: 6
+    technique: 0
+  - beat: 221.7757
+    instrument: 1
+    technique: 0
+  - beat: 222.27538
+    instrument: 3
+    technique: 0
+  - beat: 222.5252
+    instrument: 4
+    technique: 0
+  - beat: 222.77504
+    instrument: 2
+    technique: 0
+  - beat: 222.79776
+    instrument: 1
+    technique: 0
+  - beat: 223.2747
+    instrument: 1
+    technique: 0
+  - beat: 223.2747
+    instrument: 6
+    technique: 0
+  - beat: 223.54726
+    instrument: 3
+    technique: 0
+  - beat: 223.77438
+    instrument: 2
+    technique: 0
+  - beat: 223.80164
+    instrument: 1
+    technique: 0
+  - beat: 224.27405
+    instrument: 6
+    technique: 0
+  - beat: 224.27405
+    instrument: 1
+    technique: 0
+  - beat: 224.55113
+    instrument: 1
+    technique: 0
+  - beat: 224.77371
+    instrument: 2
+    technique: 0
+  - beat: 224.80096
+    instrument: 1
+    technique: 0
+  - beat: 225.05081
+    instrument: 6
+    technique: 0
+  - beat: 225.27339
+    instrument: 1
+    technique: 0
+  - beat: 225.77306
+    instrument: 5
+    technique: 2
+  - beat: 225.77306
+    instrument: 6
+    technique: 0
+  - beat: 232.77296
+    instrument: 2
+    technique: 2
+  - beat: 233.05005
+    instrument: 6
+    technique: 0
+  - beat: 233.7723
+    instrument: 7
+    technique: 2
+  - beat: 233.7723
+    instrument: 6
+    technique: 0
+  - beat: 235.77551
+    instrument: 4
+    technique: 0
+  - beat: 235.92542
+    instrument: 3
+    technique: 0
+  - beat: 236.09802
+    instrument: 4
+    technique: 0
+  - beat: 236.27518
+    instrument: 6
+    technique: 0
+  lifts:
+  - Beat: 25.75111
+    LeadBeats: 5
+  - Beat: 192.77675
+    LeadBeats: 4
+  rolls:
+  - StartBeat: 157.77267
+    StepBeats: 0.5
+    Hits: 6
+    Instrument: 2
+  overrideBoss: 0
+  bossSettings:
+    BossHp: 0
+    PlayerHp: 0
+    CounterDamage: 0
+    AttackDamage: 0
+    QteSeconds: 0
+  performanceSections: []
+  tilePlaytest: 1
+  rhythmOnly: 1
+  symbolNotes: 0
+  tileVariant: 5
+  focusNextDrum: 1
+  musicGainDb: 0
+  tileMixCutoffHz: 22000
+  completePerformance: 1
+  challenges: []
+  overridePerformanceBalance: 0
+  performanceBalance:
+    RepeatGrace: 2
+    RepeatFloor: 0.36
+    GrooveFlow: 0.28
+    FillFlow: 0.58
+    VarietyFlow: 0.36
+    GrooveCap: 200
+    FillCap: 300
+    FillSectionCap: 85
+    FeverThreshold: 0.86
+    TimelineFeverThreshold: 0.65
+    FeverDuration: 8
+    FeverCooldown: 30

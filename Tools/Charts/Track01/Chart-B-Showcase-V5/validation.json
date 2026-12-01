@@ -1,0 +1,59 @@
+{
+  "status": "IMPORTED_TEST_COMPARISON",
+  "title": "TRACK 01 - CHART B",
+  "recordId": "rimshot-track01-chart-b-showcase-v5",
+  "sourceMetadataPreserved": "V5 source title/recordId retain V4 strings so only approved gameplay field differs. Registration metadata renamed separately.",
+  "onlySourceDataChange": {
+    "path": "lifts[1].lead",
+    "from": 4,
+    "to": 1.6
+  },
+  "v4Sha256": "e38f4849c8e072d2117bc95f9dbb93cd25fc4aeeb64c9144624d360f4b1ea739",
+  "v5Sha256": "13c0a805d10bdc97df37d9b7322396e9c3ec10e798dc5a36e592bced20f694fe",
+  "bpm": 150,
+  "offset": 0,
+  "ordinary": 721,
+  "normal": 687,
+  "soft": 20,
+  "power": 14,
+  "rollTargets": 6,
+  "liftTargets": 4,
+  "totalTargets": 731,
+  "firstLift": {
+    "prepareStart": 8.300444,
+    "target": 10.300444,
+    "leadSeconds": 2,
+    "leadBeats": 5
+  },
+  "roll": {
+    "start": 63.109072,
+    "last": 64.109072,
+    "stepSeconds": 0.2,
+    "stepBeats": 0.5,
+    "hits": 6,
+    "instrument": "Snare"
+  },
+  "secondLift": {
+    "prepareStart": 75.510698,
+    "target": 77.110698,
+    "leadSeconds": 1.6,
+    "leadBeats": 4
+  },
+  "importErrors": [],
+  "ordinaryNotesUnchanged": true,
+  "allMappingPreserved": true,
+  "tests": {
+    "chartB": 31,
+    "importRegression": 35,
+    "chartA": 25,
+    "otherRegression": 108,
+    "total": 199
+  },
+  "questVerified": false,
+  "limits": [
+    "Seconds meaning confirmed; musical intention inferred only from source/request, not independent listening",
+    "First target0.019987seconds has minimal initial preview",
+    "Quest pose/sync/playability unverified",
+    "No new3D B variant created; B uses existing central falling mode"
+  ]
+}
