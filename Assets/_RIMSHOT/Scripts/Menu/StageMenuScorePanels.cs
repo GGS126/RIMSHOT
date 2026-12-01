@@ -237,6 +237,7 @@ namespace Rimshot
 
         private void ShowResult(SongEndReason reason, bool best)
         {
+            if (depthRoot != null) depthRoot.gameObject.SetActive(false);
             ResetRhythmHud();
             ResetTilePlaytestHud();
             scoreHud.gameObject.SetActive(false);

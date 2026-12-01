@@ -212,6 +212,7 @@ namespace Rimshot
 
         private void OnDestroy()
         {
+            DestroyDepthTiles();
             pause?.Dispose();
             if (score != null) score.TileResolved -= OnTileResolved;
             if (techniqueGuide != null) Destroy(techniqueGuide.gameObject);

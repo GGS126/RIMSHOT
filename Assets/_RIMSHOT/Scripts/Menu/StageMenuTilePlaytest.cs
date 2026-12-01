@@ -25,7 +25,7 @@ namespace Rimshot
         private readonly int[] lastHealth = { -1, -1 };
         private readonly float[] damageUntil = new float[2];
         private bool movingSongHasBattle;
-        private bool HasLargeJudgment => training || music.Song.GuideVariant is TileVariant.LargeJudgment or TileVariant.CentralFalling;
+        private bool HasLargeJudgment => training || music.Song.GuideVariant is TileVariant.LargeJudgment or TileVariant.CentralFalling or TileVariant.DepthApproach;
         private bool IsMovingTileSong => !music.Song.SymbolNotes &&
             (music.Song.GuideVariant == TileVariant.Original || HasLargeJudgment);
         private readonly RhythmNoteShape[] approachOutlines = new RhythmNoteShape[5];
@@ -44,7 +44,7 @@ namespace Rimshot
 
         private void CreateTilePlaytestHud()
         {
-            if (!training && music.Song.GuideVariant == TileVariant.CentralFalling) { CreateFallingHud(); return; }
+            if (!training && music.Song.GuideVariant is TileVariant.CentralFalling or TileVariant.DepthApproach) { CreateFallingHud(); if (music.Song.GuideVariant == TileVariant.DepthApproach) CreateDepthTiles(); return; }
             tilePanel = NewPanel("Tile Playtest", 620, 154, new Vector3(0f, 1.34f, 1.95f), 2);
             tilePanel.localScale = Vector3.one * .0017f;
             if (!training) RegisterHud(tilePanel);
@@ -206,7 +206,7 @@ namespace Rimshot
 
         private void UpdateTilePlaytestHud()
         {
-            if (fallingNotes != null) { UpdateFallingHud(); return; }
+            if (fallingNotes != null) { UpdateFallingHud(); if (depthRoot != null) UpdateDepthTiles(); return; }
             var visible = !paused && music.State == MusicState.Playing && (qte == null || (!qte.IsActive && qte.Authored == null)) && battle.Phase != BattlePhase.Recovery;
             var integrated = music.Song.GuideVariant == TileVariant.IntegratedHud;
             var showStatus = integrated && !paused && music.State == MusicState.Playing;
