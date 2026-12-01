@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,9 +10,9 @@ namespace Rimshot
         internal static bool TutorialRequested;
         public static int VenueIndex { get; private set; }
         public static bool UseArcadeVenue => VenueIndex == 1;
-        public static string VenueName => VenueIndex == 1 ? "ARCADE LIVE" : VenueIndex == 2 ? "NEON PULSE" : "기존 아레나";
-        public static string VenueScene => VenueIndex == 1 ? "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" : VenueIndex == 2 ? "Assets/_RIMSHOT/Scenes/NeonPulse.unity" : "Assets/_RIMSHOT/Scenes/DrumPrototype.unity";
-        private void ToggleVenue() { VenueIndex=(VenueIndex+1)%3; RefreshSongSelection(); }
+        public static string VenueName => VenueIndex == 1 ? "ARCADE LIVE" : VenueIndex == 2 ? "NEON PULSE" : VenueIndex == 3 ? "NEON PULSE+" : "기존 아레나";
+        public static string VenueScene => VenueIndex == 1 ? "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" : VenueIndex == 2 ? "Assets/_RIMSHOT/Scenes/NeonPulse.unity" : VenueIndex == 3 ? "Assets/_RIMSHOT/Scenes/NeonPulsePlus.unity" : "Assets/_RIMSHOT/Scenes/DrumPrototype.unity";
+        private void ToggleVenue() { VenueIndex=(VenueIndex+1)%4; RefreshSongSelection(); }
         public static bool PerformancePaused { get; private set; }
         [SerializeField] private UnityEngine.UI.Button playButton;
         [SerializeField] private BossBattle battle;

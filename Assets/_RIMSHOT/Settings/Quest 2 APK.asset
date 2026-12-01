@@ -28,6 +28,8 @@ MonoBehaviour:
     m_path: Assets/_RIMSHOT/Scenes/ArcadeLive.unity
   - m_enabled: 1
     m_path: Assets/_RIMSHOT/Scenes/NeonPulse.unity
+  - m_enabled: 1
+    m_path: Assets/_RIMSHOT/Scenes/NeonPulsePlus.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

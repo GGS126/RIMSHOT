@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using Unity.XR.CoreUtils;
 using UnityEngine;
@@ -30,7 +30,7 @@ namespace Rimshot
 
         private static void SetUp(Scene scene, LoadSceneMode mode)
         {
-            if (scene.path != ScenePath && scene.path != "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonPulse.unity")
+            if (scene.path != ScenePath && scene.path != "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonPulse.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonPulsePlus.unity")
                 return;
 
             var root = new GameObject("RIMSHOT Editor Playtest");
