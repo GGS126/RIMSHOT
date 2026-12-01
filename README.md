@@ -1,8 +1,24 @@
+![RIMSHOT — VR Drum Rhythm Game](docs/images/RIMSHOT-cover.png)
+
 # 🥁 RIMSHOT (림샷)
 
 **Meta Quest 2에서 실제 드럼처럼 연주하는 VR 리듬 게임.**
 
 RIMSHOT은 Meta Quest 2에서 두 컨트롤러를 드럼 스틱처럼 사용하는 1인 개발 프로젝트입니다. 최신 대표 채보 CHART B는3D 접근형 일반 타일을 연주하는 방식이며 보스·QTE·피버 이벤트를 추가하지 않습니다. 이전 보스전 프로토타입은 기존 콘텐츠로 보존합니다.
+
+## 다운로드하고 실행하기
+
+**[Quest 2 실행 APK 다운로드](https://github.com/GGS126/RIMSHOT/releases/tag/rimshot-submission-2026-12-02)**
+
+1. Releases에서 `RIMSHOT-NeonLive-AutoDemo.apk`를 내려받습니다. Windows용 실행 파일이 아니라 **Meta Quest 2용 Android APK**입니다.
+2. 개발자 모드와 USB 디버깅이 허용된 Quest 2를 연결하고 기기 안의 연결 승인을 확인합니다.
+3. PC의 Android Platform Tools로 `adb install -r "RIMSHOT-NeonLive-AutoDemo.apk"`를 실행합니다. 기존 앱 데이터는 유지합니다.
+4. 기기의 알 수 없는 출처 앱에서 RIMSHOT을 실행하거나 `adb shell am start -n com.rimshot.drumprototype/com.unity3d.player.UnityPlayerGameActivity`를 사용합니다.
+5. CHART B와 NEON LIVE를 선택합니다. 기본값은 **자동 시연**입니다. 실제 입력으로 연주하려면 설정 → 리듬 설정 → 자동 시연 끄기 후 곡을 새로 시작합니다.
+
+APK에는 게임 실행에 필요한 빌드 리소스가 포함돼 Unity 설치가 필요 없습니다. APK 다운로드에는 이 비공개 저장소 접근 권한이 필요합니다. 실제 기기 호환성과 플레이 체감은 설치 환경에서 확인해야 합니다.
+
+**소스 받기:** Code → Download ZIP 또는 `git clone https://github.com/GGS126/RIMSHOT.git`. Unity 프로젝트이므로 압축을 풀고 Unity Hub에서 엽니다. 라이선스로 제외한 Asset Store 원본·파생 자산은 포함되지 않아 Git 소스만으로 최종 외형 전체를 똑같이 복원할 수는 없습니다. 게임 실행만 필요하면 위 APK를 사용하세요. [최종 인계](docs/최종-프로젝트-인계.md).
 
 ## 최종 대표 버전 — 2026-12-02
 
@@ -18,7 +34,7 @@ RIMSHOT은 Meta Quest 2에서 두 컨트롤러를 드럼 스틱처럼 사용하�
 
 ## 보관 및 복원
 
-APK는 Git에 포함하지 않고 PC outputs에 보관한다. 로컬 Asset Store 자산도 라이선스 때문에 공개 저장소에서 제외한다. 프로젝트 폴더와 로컬 자산 백업을 함께 유지해야 현재 외형을 복원할 수 있다. 상세 경로와 미검증 사항은 [최종 인계](docs/최종-프로젝트-인계.md)를 따른다.
+APK는 Git 파일 이력에 넣지 않고 [GitHub Releases](https://github.com/GGS126/RIMSHOT/releases/tag/rimshot-submission-2026-12-02)와 PC outputs에 보관한다. 로컬 Asset Store 자산도 라이선스 때문에 공개 저장소에서 제외한다. 프로젝트 폴더와 로컬 자산 백업을 함께 유지해야 현재 외형을 복원할 수 있다. 상세 경로와 미검증 사항은 [최종 인계](docs/최종-프로젝트-인계.md)를 따른다.
 
 ## Unity에서 열기
 
