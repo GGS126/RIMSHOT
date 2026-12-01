@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: rimshot-track01-chart-b-showcase-v5
   m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
   title: TRACK 01 - CHART B
-  clip: {fileID: 8300000, guid: b733ca76de464ba45964139f4dba9b4c, type: 3}
+  clip: {fileID: 8300000, guid: 2ef85f50bfb18d44b967629c1602245d, type: 3}
   bpm: 150
   firstBeatOffset: 0
   timeline: []
