@@ -16,6 +16,7 @@ namespace Rimshot
         private UnityEngine.UI.Text selectionTitle;
         private UnityEngine.UI.Text selectionDetails;
         private UnityEngine.UI.Text selectionRecord;
+        private UnityEngine.UI.Text venueCaption;
         private RectTransform scoreHud;
         private UnityEngine.UI.Text pointsLabel;
         private UnityEngine.UI.Text targetLabel;
@@ -54,7 +55,7 @@ namespace Rimshot
                     catalog = catalog.Append(rhythmSong).ToArray();
             var previousIndex = System.Array.FindIndex(catalog, song => song.RecordId == lastPlayedRecordId);
             songIndex = previousIndex >= 0 ? previousIndex : Mathf.Max(0, System.Array.FindIndex(catalog, s => s.RhythmOnly));
-            selectionPanel = NewPanel("Song Selection", 850, 535, new Vector3(0, 1.55f, 2.30f), 4);
+            selectionPanel = NewPanel("Song Selection", 850, 595, new Vector3(0, 1.55f, 2.30f), 4);
             Label(selectionPanel, "곡 선택", 0, 212, 750, 58, 43);
             selectionTitle = Label(selectionPanel, "", 0, 122, 720, 70, 42);
             selectionDetails = Label(selectionPanel, "", 0, 51, 750, 50, 28);
@@ -65,8 +66,9 @@ namespace Rimshot
                 MakeButton(selectionPanel, ">", 340, 122, 74, () => ChangeSong(1));
             }
             if (catalog.Length > 0)
-                MakeButton(selectionPanel, "이 곡으로 시작", 0, -111, 440, StartSelectedSong);
-            MakeButton(selectionPanel, "뒤로", 0, -197, 330, () =>
+                MakeButton(selectionPanel, "이 곡으로 시작", 0, -139, 440, StartSelectedSong);
+            venueCaption=MakeButton(selectionPanel,"",0,-77,600,ToggleVenue,38).GetComponentInChildren<UnityEngine.UI.Text>();
+            MakeButton(selectionPanel, "뒤로", 0, -225, 330, () =>
             {
                 selectionPanel.gameObject.SetActive(false);
                 home.SetActive(true);
@@ -86,6 +88,7 @@ namespace Rimshot
                 selectionTitle.text = "등록된 곡이 없습니다";
                 return;
             }
+            if(venueCaption!=null)venueCaption.text=UseArcadeVenue ? "공연장 · ARCADE LIVE  ◀ 전환 ▶" : "공연장 · 기존 아레나  ◀ 전환 ▶";
             var song = catalog[songIndex];
             var seconds = Mathf.RoundToInt((float)song.Duration);
             var record = SongRecords.Read(song);

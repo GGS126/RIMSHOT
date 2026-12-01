@@ -24,6 +24,8 @@ MonoBehaviour:
     m_path: Assets/_RIMSHOT/Scenes/MainMenu.unity
   - m_enabled: 1
     m_path: Assets/_RIMSHOT/Scenes/DrumPrototype.unity
+  - m_enabled: 1
+    m_path: Assets/_RIMSHOT/Scenes/ArcadeLive.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

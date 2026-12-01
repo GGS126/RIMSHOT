@@ -8,6 +8,8 @@ namespace Rimshot
     public sealed partial class StageMenuPanels : MonoBehaviour
     {
         internal static bool TutorialRequested;
+        public static bool UseArcadeVenue { get; private set; }
+        private void ToggleVenue() { UseArcadeVenue=!UseArcadeVenue; RefreshSongSelection(); }
         public static bool PerformancePaused { get; private set; }
         [SerializeField] private UnityEngine.UI.Button playButton;
         [SerializeField] private BossBattle battle;
@@ -42,6 +44,7 @@ namespace Rimshot
         private static void ResetRoute()
         {
             TutorialRequested = false;
+            UseArcadeVenue = false;
             combatPracticeRequested = false;
             openTutorialMenuOnLoad = false;
             CalibrationRequested = false;

@@ -30,7 +30,7 @@ namespace Rimshot
 
         private static void SetUp(Scene scene, LoadSceneMode mode)
         {
-            if (scene.path != ScenePath)
+            if (scene.path != ScenePath && scene.path != "Assets/_RIMSHOT/Scenes/ArcadeLive.unity")
                 return;
 
             var root = new GameObject("RIMSHOT Editor Playtest");
