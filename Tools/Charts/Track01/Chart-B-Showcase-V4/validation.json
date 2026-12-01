@@ -1,0 +1,141 @@
+{
+  "status": "REJECTED_BY_EXISTING_IMPORTER_NOT_REGISTERED",
+  "titleRequested": "TRACK 01 - CHART B",
+  "sourceSha256": "e38f4849c8e072d2117bc95f9dbb93cd25fc4aeeb64c9144624d360f4b1ea739",
+  "bpm": 150,
+  "timeUnit": "seconds",
+  "offset": 0,
+  "ordinaryNotes": 721,
+  "techniques": {
+    "NORMAL": 687,
+    "SOFT": 20,
+    "POWER": 14
+  },
+  "instruments": {
+    "Tom1": 37,
+    "Kick": 168,
+    "HiHat": 346,
+    "Snare": 118,
+    "Crash": 14,
+    "Tom2": 24,
+    "LeftCrash": 14
+  },
+  "rolls": [
+    {
+      "start": 63.109072,
+      "step": 0.2,
+      "hits": 6,
+      "instrument": "Snare"
+    }
+  ],
+  "lifts": [
+    {
+      "position": 10.300444,
+      "lead": 2
+    },
+    {
+      "position": 77.110698,
+      "lead": 4
+    }
+  ],
+  "expectedTargetsBeforeConflict": 731,
+  "errors": [
+    "lifts[1] overlaps 13 ordinary notes including GOOD judgement margins"
+  ],
+  "protectedWindowSeconds": [
+    72.960698,
+    77.260698
+  ],
+  "conflictingOrdinaryNotes": [
+    {
+      "index": 572,
+      "position": 73.109715,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 573,
+      "position": 73.109715,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 574,
+      "position": 73.309582,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 575,
+      "position": 73.309582,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 576,
+      "position": 73.50945,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 577,
+      "position": 73.709317,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 578,
+      "position": 73.709317,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 579,
+      "position": 73.920086,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 580,
+      "position": 73.920086,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 581,
+      "position": 74.009118,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 582,
+      "position": 74.109052,
+      "instrument": "HiHat",
+      "technique": "SOFT"
+    },
+    {
+      "index": 583,
+      "position": 74.30892,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "index": 584,
+      "position": 74.30892,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    }
+  ],
+  "runtimeBypassRisk": "StageScore.BuildLiftTargets removes these13 ordinary targets; bypass not performed",
+  "proposedNotApplied": {
+    "liftIndex": 1,
+    "field": "lead",
+    "old": 4,
+    "candidate": 1.6,
+    "reason": "4beats at150BPM =1.6seconds, giving requested75.510698 preparation to77.110698 hit",
+    "ordinaryConflictsWithCandidate": 0
+  },
+  "dataModified": false,
+  "songDataCreated": false,
+  "questVerified": false
+}
