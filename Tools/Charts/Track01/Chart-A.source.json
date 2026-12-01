@@ -1,0 +1,3763 @@
+{
+  "schemaVersion": 1,
+  "title": "RIMSHOT - Track 01",
+  "recordId": "rimshot-track01-v5",
+  "difficulty": "HARD",
+  "timeUnit": "seconds",
+  "bpm": 150,
+  "firstBeatOffset": 0,
+  "notes": [
+    {
+      "position": 0.00362,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 0.070418,
+      "instrument": "Crash",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 0.220713,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 0.28751,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 0.387707,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 0.688296,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 3.902861,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 5.105718,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 5.605718,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 5.805718,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 6.006432,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 6.107147,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 6.207861,
+      "instrument": "LeftCrash",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 6.308575,
+      "instrument": "LeftCrash",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 6.407861,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 6.606432,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 6.705718,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 6.806432,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 7.108575,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 7.108575,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 10.314289,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 10.314289,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 13.114289,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 13.214289,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 13.514289,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 13.514289,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 13.914289,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 13.914289,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.114289,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.214289,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.314289,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.314289,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.515717,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.616432,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.717146,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.717146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 14.918574,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.019289,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 15.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.220003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 16.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.320003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.420003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.720003,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 17.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 17.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.620003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 18.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.820003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 19.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.120003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 20.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 20.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.020003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 21.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.220003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.520003,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 22.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 22.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.120003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 23.220003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.420003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 23.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.620003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.820003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 23.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 23.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.020003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.220003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 24.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.420003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.620003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 24.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.820003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 24.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.020003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 25.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.220003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.420003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 25.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.620003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.820003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 25.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 26.020003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 26.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 26.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 26.518574,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 26.61786,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 26.717146,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 26.817146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 26.917146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.017146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.117146,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.117146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.217146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.317146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.417146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.517146,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.617146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.717146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 27.817146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.017146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.117146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.217146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.317146,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.417146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.517146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.617146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.717146,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.717146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.817146,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 28.917146,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.017146,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.117146,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.21786,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.318574,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.419289,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 29.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.020003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.220003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.320003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 30.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 30.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.020003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.220003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 31.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.020003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.220003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.320003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 32.420003,
+      "instrument": "Crash",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 32.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.220003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.320003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.420003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 33.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.220003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.320003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.420003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.520003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 34.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.720003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 34.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 34.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.220003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.320003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.420003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.620003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 35.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.320003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 36.420003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.520003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.620003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.720003,
+      "instrument": "Crash",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 36.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.120003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 37.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.620003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.820003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 37.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.020003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.220003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.420003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.620003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 38.720003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 38.820003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 39.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 40.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.620003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.820003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 41.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.020003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.820003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 42.920003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.020003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.120003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 43.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.820003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 43.920003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.020003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.820003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 44.920003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.020003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.220003,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 45.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 45.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.020003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.220003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 46.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.020003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.220003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.320003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 47.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 47.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.020003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.220003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.420003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 48.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.120003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 49.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 49.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 50.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 51.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 52.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 53.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.420003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.520003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.620003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 54.820003,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 54.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.620003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.820003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 55.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.620003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.820003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 56.920003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 57.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 57.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 58.020003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 58.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 58.220003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 58.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 58.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 58.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 59.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 59.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 59.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 59.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 59.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 59.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 60.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 60.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 60.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 60.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.520003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 61.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.121431,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.121431,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 62.32286,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.32286,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.52286,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.52286,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.72286,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.72286,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.92286,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 62.92286,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.12286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.22286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.32286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.42286,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 63.52286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.62286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.72286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.82286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 63.92286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.02286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.12286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.22286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.32286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.42286,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.72286,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.72286,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 64.921431,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 65.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 66.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 66.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 66.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 66.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 66.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 66.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 66.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.520003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 67.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 68.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 68.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 68.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 68.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 68.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 68.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 68.920003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 69.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 69.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 69.320003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 69.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 69.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 69.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 69.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 69.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 70.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 70.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 70.320003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 70.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 70.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 70.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 70.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.520003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 71.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.120003,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 72.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 72.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 73.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 74.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 74.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 74.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 74.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 77.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 77.220003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 77.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 77.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 77.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 77.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 77.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 78.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 78.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 78.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 78.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 78.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 78.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 78.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 79.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 80.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 80.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 80.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 80.320003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 80.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 80.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 80.720003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 80.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.120003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.720003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 81.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 82.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 82.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 82.420003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 82.520003,
+      "instrument": "Snare",
+      "technique": "SOFT"
+    },
+    {
+      "position": 82.620003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 82.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 82.820003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 82.920003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.020003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.220003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.420003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.520003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.620003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 83.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.120003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.220003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.320003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.520003,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 84.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.820003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 84.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.320003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.420003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.520003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.520003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.620003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.820003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 85.920003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 85.920003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.120003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.320003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.420003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.520003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.620003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.720003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 86.920003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 87.020003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.420003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.520003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 87.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.720003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.820003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.920003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 87.920003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.020003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.220003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.320003,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 88.320003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.520003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.620003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.720003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.720003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.820003,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 88.920003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.020003,
+      "instrument": "Tom1",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.120003,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.120003,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.321432,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.321432,
+      "instrument": "Crash",
+      "technique": "POWER"
+    },
+    {
+      "position": 89.422146,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.52286,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.623574,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.724289,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.825003,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 89.925717,
+      "instrument": "Snare",
+      "technique": "POWER"
+    },
+    {
+      "position": 89.925717,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 90.127145,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 90.22786,
+      "instrument": "HiHat",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 90.328574,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 93.128574,
+      "instrument": "Snare",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 93.227526,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 93.524384,
+      "instrument": "Tom2",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 93.524384,
+      "instrument": "Kick",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 94.320003,
+      "instrument": "LeftCrash",
+      "technique": "POWER"
+    },
+    {
+      "position": 94.370003,
+      "instrument": "Crash",
+      "technique": "NORMAL"
+    },
+    {
+      "position": 94.420003,
+      "instrument": "LeftCrash",
+      "technique": "NORMAL"
+    }
+  ],
+  "rolls": [],
+  "lifts": []
+}

@@ -1,0 +1,46 @@
+{
+  "testOnly": true,
+  "title": "TRACK 01 - CHART A",
+  "recordId": "rimshot-track01-chart-a-autochart-v1",
+  "sourceRecordId": "rimshot-track01-v5",
+  "sourceJsonSha256": "05a3297d75f5295ba22d732d47bf8576ab7ba2bf1652919b2d39280a8ee46483",
+  "audioSha256": "9220156ba30dccf82867ee3abf4847ee109e61525d86763a0f7c745d7cbf26d3",
+  "durationSeconds": 98.8,
+  "bpmFromChart": 150,
+  "firstBeatOffsetFromChart": 0,
+  "notes": 750,
+  "instruments": {
+    "LeftCrash": 14,
+    "Crash": 13,
+    "Kick": 149,
+    "Snare": 154,
+    "HiHat": 274,
+    "Tom1": 60,
+    "Tom2": 86
+  },
+  "techniques": {
+    "POWER": 30,
+    "NORMAL": 708,
+    "SOFT": 12
+  },
+  "rolls": 0,
+  "lifts": 0,
+  "firstTargetSeconds": 0.00362,
+  "lastTargetSeconds": 94.420003,
+  "sameTimeInstrumentDuplicates": 0,
+  "minimumSameInstrumentIntervalSeconds": 0.1,
+  "maximumFloatConversionErrorMs": 0.003,
+  "warnings": [
+    "First target at 3.62ms: no practical preview at start; intentionally unchanged.",
+    "248 same-instrument adjacent intervals below 140ms: overlapping timing windows; no chart modification.",
+    "Maximum 32 targets in 2.5sec; at 0.5x 5sec horizon can contain58 versus32 displayed cues. Scoring targets retained, preview limited.",
+    "BPM150 and offset0 are supplied metadata, not confirmed by listening.",
+    "Quest sync and playability unverified."
+  ],
+  "tests": {
+    "chartImport": 35,
+    "chartA": 25,
+    "regression": 108,
+    "total": 168
+  }
+}

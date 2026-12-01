@@ -75,7 +75,7 @@ namespace Rimshot
         private void OnEnd(SongEndReason reason)=>Clear();
         public void Clear()
         {
-            foreach(var wave in waves)if(wave!=null){wave.Active=false;wave.Renderer.enabled=false;}
+            foreach(var wave in waves)if(wave!=null){wave.Active=false;if(wave.Renderer!=null)wave.Renderer.enabled=false;}
             foreach(var renderer in preparation)if(renderer!=null)renderer.enabled=false;
             foreach(var trail in trails)if(trail!=null)trail.enabled=false;
             Array.Fill(lastSlot,-1);Array.Fill(lastHit,double.NegativeInfinity);Array.Clear(trailUntil,0,2);
@@ -153,7 +153,7 @@ namespace Rimshot
             foreach(var wave in waves)
             {
                 if(!wave.Active)continue;float age=(float)(music.Position-wave.Start)/wave.Life;
-                if(age>=1f||age<0){wave.Active=false;wave.Renderer.enabled=false;continue;}
+                if(age>=1f||age<0){wave.Active=false;if(wave.Renderer!=null)wave.Renderer.enabled=false;continue;}
                 float radius=Mathf.Lerp(.035f,wave.Radius,Mathf.SmoothStep(0,1,age));wave.Transform.localScale=Vector3.one*radius;
                 var tint=wave.Color;tint.a=wave.Amount*gain*(1-age)*(1-age);properties.SetColor(Tint,tint);wave.Renderer.SetPropertyBlock(properties);
                 wave.Renderer.enabled=gain>0;if(wave.Renderer.enabled)ActiveWaves++;
