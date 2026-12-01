@@ -1,0 +1,286 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
+  m_Name: rimshot-technique-practice-v1
+  m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
+  title: "\uD0C0\uC77C \uC5F0\uC2B5 \xB7 120 BPM"
+  clip: {fileID: 8300000, guid: aff8a4e7e03afce4cb6b07ed28c04dec, type: 3}
+  bpm: 120
+  firstBeatOffset: 0.25
+  timeline: []
+  recordId: rimshot-technique-practice-v1
+  difficulty: "\uAE30\uB2A5 \uD655\uC778"
+  notes:
+  - beat: 4
+    instrument: 1
+    technique: 0
+  - beat: 5
+    instrument: 2
+    technique: 0
+  - beat: 6
+    instrument: 1
+    technique: 0
+  - beat: 7
+    instrument: 2
+    technique: 0
+  - beat: 8
+    instrument: 1
+    technique: 0
+  - beat: 9
+    instrument: 2
+    technique: 0
+  - beat: 10
+    instrument: 1
+    technique: 0
+  - beat: 11
+    instrument: 2
+    technique: 0
+  - beat: 12
+    instrument: 1
+    technique: 0
+  - beat: 13
+    instrument: 2
+    technique: 0
+  - beat: 14
+    instrument: 1
+    technique: 0
+  - beat: 15
+    instrument: 2
+    technique: 0
+  - beat: 16
+    instrument: 1
+    technique: 0
+  - beat: 17
+    instrument: 2
+    technique: 0
+  - beat: 18
+    instrument: 1
+    technique: 0
+  - beat: 19
+    instrument: 2
+    technique: 0
+  - beat: 20
+    instrument: 1
+    technique: 0
+  - beat: 21
+    instrument: 2
+    technique: 0
+  - beat: 22
+    instrument: 1
+    technique: 0
+  - beat: 23
+    instrument: 2
+    technique: 0
+  - beat: 24
+    instrument: 1
+    technique: 0
+  - beat: 28
+    instrument: 2
+    technique: 1
+  - beat: 30
+    instrument: 2
+    technique: 1
+  - beat: 32
+    instrument: 2
+    technique: 1
+  - beat: 34
+    instrument: 2
+    technique: 1
+  - beat: 36
+    instrument: 2
+    technique: 1
+  - beat: 38
+    instrument: 2
+    technique: 1
+  - beat: 40
+    instrument: 2
+    technique: 1
+  - beat: 42
+    instrument: 2
+    technique: 1
+  - beat: 44
+    instrument: 2
+    technique: 1
+  - beat: 48
+    instrument: 2
+    technique: 2
+  - beat: 50
+    instrument: 7
+    technique: 2
+  - beat: 52
+    instrument: 2
+    technique: 2
+  - beat: 54
+    instrument: 5
+    technique: 2
+  - beat: 56
+    instrument: 2
+    technique: 2
+  - beat: 58
+    instrument: 7
+    technique: 2
+  - beat: 60
+    instrument: 2
+    technique: 2
+  - beat: 62
+    instrument: 5
+    technique: 2
+  - beat: 64
+    instrument: 2
+    technique: 2
+  - beat: 82
+    instrument: 2
+    technique: 0
+  - beat: 84
+    instrument: 3
+    technique: 0
+  - beat: 86
+    instrument: 4
+    technique: 0
+  - beat: 96
+    instrument: 2
+    technique: 0
+  - beat: 98
+    instrument: 2
+    technique: 1
+  - beat: 100
+    instrument: 3
+    technique: 0
+  - beat: 102
+    instrument: 5
+    technique: 2
+  - beat: 104
+    instrument: 2
+    technique: 1
+  - beat: 106
+    instrument: 2
+    technique: 2
+  - beat: 116
+    instrument: 1
+    technique: 0
+  - beat: 117
+    instrument: 2
+    technique: 0
+  - beat: 118
+    instrument: 3
+    technique: 0
+  - beat: 119
+    instrument: 4
+    technique: 0
+  - beat: 120
+    instrument: 1
+    technique: 0
+  - beat: 121
+    instrument: 2
+    technique: 0
+  - beat: 122
+    instrument: 3
+    technique: 0
+  - beat: 123
+    instrument: 4
+    technique: 0
+  - beat: 124
+    instrument: 1
+    technique: 0
+  - beat: 125
+    instrument: 2
+    technique: 0
+  - beat: 126
+    instrument: 3
+    technique: 0
+  - beat: 127
+    instrument: 4
+    technique: 0
+  - beat: 128
+    instrument: 1
+    technique: 0
+  - beat: 129
+    instrument: 2
+    technique: 0
+  - beat: 130
+    instrument: 3
+    technique: 0
+  - beat: 131
+    instrument: 4
+    technique: 0
+  - beat: 132
+    instrument: 1
+    technique: 0
+  - beat: 133
+    instrument: 2
+    technique: 0
+  - beat: 134
+    instrument: 3
+    technique: 0
+  - beat: 135
+    instrument: 4
+    technique: 0
+  - beat: 136
+    instrument: 1
+    technique: 0
+  - beat: 137
+    instrument: 2
+    technique: 0
+  - beat: 138
+    instrument: 3
+    technique: 0
+  - beat: 139
+    instrument: 4
+    technique: 0
+  - beat: 140
+    instrument: 5
+    technique: 2
+  lifts:
+  - Beat: 92
+    LeadBeats: 4
+  - Beat: 112
+    LeadBeats: 4
+  rolls:
+  - StartBeat: 68
+    StepBeats: 0.5
+    Hits: 8
+    Instrument: 2
+  - StartBeat: 76
+    StepBeats: 0.5
+    Hits: 8
+    Instrument: 3
+  overrideBoss: 0
+  bossSettings:
+    BossHp: 0
+    PlayerHp: 0
+    CounterDamage: 0
+    AttackDamage: 0
+    QteSeconds: 0
+  performanceSections: []
+  tilePlaytest: 1
+  rhythmOnly: 1
+  symbolNotes: 0
+  tileVariant: 5
+  focusNextDrum: 1
+  musicGainDb: 0
+  tileMixCutoffHz: 4200
+  completePerformance: 1
+  challenges: []
+  overridePerformanceBalance: 0
+  performanceBalance:
+    RepeatGrace: 2
+    RepeatFloor: 0.36
+    GrooveFlow: 0.28
+    FillFlow: 0.58
+    VarietyFlow: 0.36
+    GrooveCap: 200
+    FillCap: 300
+    FillSectionCap: 85
+    FeverThreshold: 0.86
+    TimelineFeverThreshold: 0.65
+    FeverDuration: 8
+    FeverCooldown: 30
