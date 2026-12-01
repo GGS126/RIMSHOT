@@ -30,7 +30,7 @@ namespace Rimshot
 
         private static void SetUp(Scene scene, LoadSceneMode mode)
         {
-            if (scene.path != ScenePath && scene.path != "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonPulse.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonPulsePlus.unity")
+            if (scene.path != ScenePath && scene.path != "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonPulse.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonPulsePlus.unity" && scene.path != "Assets/_RIMSHOT/Scenes/NeonLive.unity")
                 return;
 
             var root = new GameObject("RIMSHOT Editor Playtest");
