@@ -8,11 +8,7 @@ namespace Rimshot
     {
         private const int SnareTiles = 4;
         private const int KitTiles = 5;
-        private const int FlowPractice = 6;
-        private const int BossWarning = 7;
-        private const int CounterPractice = 8;
-        private const int FeverPractice = 9;
-        private const int Complete = 10;
+        private const int Complete = 7;
         private const int FirstTileBeat = 4;
         private const int TileBeatSpacing = 2;
         private static readonly DrumType[] SnarePattern = { DrumType.Snare, DrumType.Snare, DrumType.Snare };
@@ -20,7 +16,7 @@ namespace Rimshot
         private static readonly string[] Titles =
         {
             "스틱 조작", "악기 익히기", "자유 연주", "박자 맞추기",
-            "스네어 타일", "악기 전환", "FLOW 쌓기", "보스 공격 예고", "반격 패턴", "피버", "연습 완료"
+            "3D 스네어 타일", "3D 악기 전환", "플레이와 결과", "연습 완료"
         };
 
         private StageMenuPanels menu;
@@ -108,9 +104,7 @@ namespace Rimshot
             rhythm.SetBeatOrigin(AudioSettings.dspTime + 0.4);
             lastBeat = -1;
             initialFlow = flow.Current;
-            if (step == BossWarning) battle.PrepareSongAttack();
-            if (step == CounterPractice) battle.StartSongChallenge();
-            var showBoss = step is BossWarning or CounterPractice;
+            var showBoss = false;
             foreach (var visual in bossRenderers)
                 visual.forceRenderingOff = !showBoss;
             guide.position = showBoss ? new Vector3(-1.50f, 2.08f, 2.6f) : centerPosition;
@@ -150,7 +144,6 @@ namespace Rimshot
                 ResetStep(retry);
                 return;
             }
-            if (step == CounterPractice) battle.AdvanceSong(Time.deltaTime);
             if (IsTilePractice && tilePracticeInterrupted)
             {
                 ResetStep();
@@ -158,7 +151,7 @@ namespace Rimshot
             }
             var now = AudioSettings.dspTime;
             if (IsTilePractice) UpdateTilePractice(now);
-            if (step != 3 && step != FlowPractice && !IsTilePractice) return;
+            if (step != 3 && !IsTilePractice) return;
             var beat = (long)Math.Floor(rhythm.GetBeatPosition(now));
             if (beat < 0 || beat == lastBeat) return;
             lastBeat = beat;
@@ -228,17 +221,8 @@ namespace Rimshot
             else Refresh();
         }
 
-        private void OnFlow(float value)
-        {
-            if (!resetting && step == FlowPractice && value >= initialFlow + 5f) CompleteAction();
-        }
-
-        private void OnQte(bool success)
-        {
-            if (step != CounterPractice) return;
-            // Change steps after the current result dispatch finishes.
-            pendingStep = success ? step + 1 : step;
-        }
+        private void OnFlow(float value) { }
+        private void OnQte(bool success) { }
 
         private void Refresh(bool retry = false)
         {
@@ -249,19 +233,15 @@ namespace Rimshot
                 1 => $"일곱 패드를 각각 쳐 보세요. 킥은 오른손 트리거 또는 B로도 울릴 수 있어요.\nPC: A S D F G H Space  {instruments.Count} / {pads.Length}",
                 2 => $"아무 악기나 네 번 연주하세요.  {hits} / 4",
                 3 => $"메트로놈에 맞춰 PERFECT 또는 GOOD을 세 번 내세요.  {hits} / 3",
-                SnareTiles when retry => "놓친 타일이 있어요. 스네어 3타를 다시 연습합니다.\n타일이 왼쪽 선에 닿을 때 스네어를 치세요.",
-                SnareTiles => "스네어 타일이 오른쪽에서 옵니다.\n타일이 왼쪽 판정선에 닿는 순간 스네어를 치세요.",
+                SnareTiles when retry => "놓친 타일이 있어요. 스네어 3타를 다시 연습합니다.\n앞쪽 판정 지점에 도착할 때 스네어를 치세요.",
+                SnareTiles => "스네어 타일이 전방에서 다가옵니다.\n앞쪽 판정 지점에 도착할 때 스네어를 치세요.",
                 KitTiles when retry => "놓친 타일이 있어요. 같은 순서로 다시 연습합니다.\n하이햇 → 스네어 → 탐 1",
                 KitTiles => "타일에 적힌 악기를 보면서 손을 옮겨 보세요.\n하이햇 → 스네어 → 탐 1",
-                FlowPractice => "박자에 맞춰 FLOW를 5 올리세요. 쉬면 FLOW가 줄어듭니다.",
-                BossWarning => "주황색 예고와 남은 박자를 보며 반격을 준비하세요.\n다음을 누르면 직접 반격을 연습합니다.",
-                CounterPractice when retry => "반격 실패 · 같은 패턴을 다시 연습합니다.\n강조된 악기를 순서대로 치세요.",
-                CounterPractice => "시간 안에 강조된 악기를 순서대로 치세요.\n패턴을 완료하면 다음 단계로 넘어갑니다.",
-                FeverPractice => "FLOW가 90%에 도달하거나 곡의 지정 구간이 오면 피버가 발동합니다.\n타격 효과와 관객 반응이 강해집니다.",
-                _ => "연습을 마쳤습니다. 홈으로를 눌러 첫 화면으로 돌아가세요."
+                6 => "일반 모드: PERFECT/GOOD은 콤보 증가, MISS는 초기화됩니다.\n자동 시연은 별도 자동 판정이며 최고 기록을 저장하지 않습니다.",
+                _ => "연습 완료! 홈으로에서 AFTERSHOCK와 NEON LIVE를 선택하세요.\n직접 연주는 설정 → 리듬 설정에서 자동 시연을 끄세요."
             };
             previous.gameObject.SetActive(step > 0);
-            next.gameObject.SetActive(step is 0 or BossWarning or FeverPractice);
+            next.gameObject.SetActive(step is 0 or 6);
         }
     }
 }

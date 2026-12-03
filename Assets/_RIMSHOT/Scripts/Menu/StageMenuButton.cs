@@ -7,7 +7,7 @@ namespace Rimshot
     public sealed class StageMenuButton : MonoBehaviour
     {
         private const string MenuScene = "Assets/_RIMSHOT/Scenes/MainMenu.unity";
-        private const string StageScene = "Assets/_RIMSHOT/Scenes/DrumPrototype.unity";
+        private const string StageScene = "Assets/_RIMSHOT/Scenes/NeonLive.unity";
 
         [SerializeField] private Camera view;
         [SerializeField] private TrackedPose leftHand;

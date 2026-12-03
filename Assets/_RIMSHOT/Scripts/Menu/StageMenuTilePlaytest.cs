@@ -44,6 +44,7 @@ namespace Rimshot
 
         private void CreateTilePlaytestHud()
         {
+            if (training) { CreateFallingHud(); CreateDepthTiles(); ResetTutorialTiles(); return; }
             if (!training && music.Song.GuideVariant is TileVariant.CentralFalling or TileVariant.DepthApproach) { CreateFallingHud(); if (music.Song.GuideVariant == TileVariant.DepthApproach) CreateDepthTiles(); return; }
             tilePanel = NewPanel("Tile Playtest", 620, 154, new Vector3(0f, 1.34f, 1.95f), 2);
             tilePanel.localScale = Vector3.one * .0017f;
@@ -119,13 +120,18 @@ namespace Rimshot
             scoreHud.GetComponent<Canvas>().enabled = false;
         }
 
-        internal void ResetTutorialTiles() => ResetTilePlaytestHud();
+        internal void ResetTutorialTiles()
+        {
+            ResetTilePlaytestHud();
+            if (depthRoot != null) depthRoot.gameObject.SetActive(false);
+        }
 
         internal void ShowTutorialJudgment(DrumType instrument, RhythmGrade grade, double offsetSeconds) =>
             OnTileResolved(instrument, grade, offsetSeconds);
 
         internal void ShowTutorialTiles(DrumType[] pattern, int first, double seconds, double spacing)
         {
+            if (training && depthRoot != null) { ShowTutorialDepth(pattern, first, seconds, spacing); return; }
             var count = 0;
             for (var i = first; i < pattern.Length && count < tileCues.Length; i++)
             {
@@ -142,18 +148,8 @@ namespace Rimshot
 
         private void AddTileComparisonButtons()
         {
-            var moving = IsMovingTileSong && !HasLargeJudgment;
-            var ring = MakeButton(pausePanel, "", moving ? -196f : -145f, -187f, moving ? 184f : 266f, () => { }, 43f);
-            var mix = MakeButton(pausePanel, "", moving ? 0f : 145f, -187f, moving ? 184f : 266f, () => { }, 43f);
-            if (moving)
-            {
-                var hud = MakeButton(pausePanel, "", 196f, -187f, 184f, () => { }, 43f);
-                ConfigureComparisonButton(hud, PlayerSettings.Option.TileStatusHud, "HUD · 기존", "HUD · 상태 표시");
-                ring.GetComponentInChildren<Text>().resizeTextForBestFit = true;
-                mix.GetComponentInChildren<Text>().resizeTextForBestFit = true;
-            }
-            ConfigureComparisonButton(ring, PlayerSettings.Option.TileRing, "드럼 안내 링 · 끔", "드럼 안내 링 · 켬");
-            ConfigureComparisonButton(mix, PlayerSettings.Option.TileMix, "배경음 · 기본", "배경음 · 타격 강조");
+            var ring = MakeButton(pausePanel, "", 0, -187f, 440f, () => { }, 43f);
+            ConfigureComparisonButton(ring, PlayerSettings.Option.TileRing, "목표 드럼 안내 · 끔", "목표 드럼 안내 · 켬");
         }
 
         private static void ConfigureComparisonButton(Button button, PlayerSettings.Option option, string off, string on)

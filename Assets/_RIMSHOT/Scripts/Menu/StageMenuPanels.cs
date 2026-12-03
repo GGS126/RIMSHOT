@@ -8,11 +8,13 @@ namespace Rimshot
     public sealed partial class StageMenuPanels : MonoBehaviour
     {
         internal static bool TutorialRequested;
+        internal const string FinalSongPath = "Music/Imported/rimshot-track01-chart-b-showcase-v5";
+        internal static SongData FinalSong => Resources.Load<SongData>(FinalSongPath);
         public static int VenueIndex { get; private set; } = 4;
-        public static bool UseArcadeVenue => VenueIndex == 1;
-        public static string VenueName => VenueIndex == 1 ? "ARCADE LIVE" : VenueIndex == 2 ? "NEON PULSE" : VenueIndex == 3 ? "NEON PULSE+" : VenueIndex == 4 ? "NEON LIVE" : "기존 아레나";
-        public static string VenueScene => VenueIndex == 1 ? "Assets/_RIMSHOT/Scenes/ArcadeLive.unity" : VenueIndex == 2 ? "Assets/_RIMSHOT/Scenes/NeonPulse.unity" : VenueIndex == 3 ? "Assets/_RIMSHOT/Scenes/NeonPulsePlus.unity" : VenueIndex == 4 ? "Assets/_RIMSHOT/Scenes/NeonLive.unity" : "Assets/_RIMSHOT/Scenes/DrumPrototype.unity";
-        private void ToggleVenue() { VenueIndex=(VenueIndex+1)%5; RefreshSongSelection(); }
+        public static bool UseArcadeVenue => false;
+        public static string VenueName => "NEON LIVE";
+        public static string VenueScene => "Assets/_RIMSHOT/Scenes/NeonLive.unity";
+        private void ToggleVenue() { VenueIndex = 4; RefreshSongSelection(); }
         public static bool PerformancePaused { get; private set; }
         [SerializeField] private UnityEngine.UI.Button playButton;
         [SerializeField] private BossBattle battle;
@@ -79,7 +81,7 @@ namespace Rimshot
                 TutorialRequested = false;
                 if (!training && !calibration)
                 {
-                    music.SelectSong(selectedSong);
+                    music.SelectSong(selectedSong != null && selectedSong.RecordId == "rimshot-track01-chart-b-showcase-v5" ? selectedSong : FinalSong);
                     combatPractice = combatPracticeRequested && selectedSong != null && music.Song == selectedSong;
                 }
                 combatPracticeRequested = false;
@@ -87,6 +89,7 @@ namespace Rimshot
             }
             if (training)
             {
+                music.SelectSong(FinalSong);
                 music.enabled = false;
                 navigator.ShowPointer = false;
                 var battleHud = GetComponent<Canvas>();
@@ -113,7 +116,7 @@ namespace Rimshot
             }
             else if (training)
             {
-                var panel = NewPanel("Tutorial HUD", 890, 244, new Vector3(0, 2.03f, 2.25f), 2);
+                var panel = NewPanel("Tutorial HUD", 890, 244, new Vector3(0, 2.95f, 3.4f), 2);
                 var title = Label(panel, "", 0, 80, 850, 42, 32);
                 var instruction = Label(panel, "", 0, 17, 850, 82, 25);
                 var previous = MakeButton(panel, "이전", -272, -77, 245, () => GetComponent<StageTutorial>().Previous());
@@ -162,8 +165,8 @@ namespace Rimshot
                 tutorialMenu = NewPanel("Tutorial Menu", 720, 415, new Vector3(0f, 1.55f, 2.30f), 4);
                 Label(tutorialMenu, "튜토리얼", 0, 141, 640, 62, 42);
                 MakeButton(tutorialMenu, "기본 조작 연습", 0, 43, 480, navigator.OpenTutorial);
-                var practice = MakeButton(tutorialMenu, "보스전 연습", 0, -37, 480, StartCombatPractice);
-                practice.interactable = combatPracticeSong != null && combatPracticeSong.Clip != null;
+                Label(tutorialMenu, "7개 악기 · 3D 타일 · 일반 타격 판정", 0, -31, 660, 38, 25);
+                Label(tutorialMenu, "자동 시연과 관계없이 직접 타격으로 연습합니다", 0, -76, 680, 32, 21);
                 MakeButton(tutorialMenu, "뒤로", 0, -135, 280, () =>
                 {
                     tutorialMenu.gameObject.SetActive(false);

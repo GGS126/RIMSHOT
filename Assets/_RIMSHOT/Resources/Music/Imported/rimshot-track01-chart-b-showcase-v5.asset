@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb4533bedbc5b64da29235d99360289, type: 3}
   m_Name: rimshot-track01-chart-b-showcase-v5
   m_EditorClassIdentifier: Assembly-CSharp::Rimshot.SongData
-  title: TRACK 01 - CHART B
+  title: AFTERSHOCK
   clip: {fileID: 8300000, guid: 2ef85f50bfb18d44b967629c1602245d, type: 3}
   bpm: 150
   firstBeatOffset: 0
@@ -2069,7 +2069,6 @@ MonoBehaviour:
   performanceSections: []
   tilePlaytest: 1
   rhythmOnly: 1
-  presentationAssist: 0
   symbolNotes: 0
   tileVariant: 6
   focusNextDrum: 1

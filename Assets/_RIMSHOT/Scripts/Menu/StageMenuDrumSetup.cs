@@ -66,7 +66,7 @@ namespace Rimshot
             setupPanel = NewPanel("Drum Setup", 658, 622, new Vector3(1.58f, 1.62f, 1.92f), 4);
             setupPanel.localScale = Vector3.one * .00215f;
             setupPanel.rotation = Quaternion.Euler(0f, 39f, 0f);
-            Label(setupPanel, "드럼 배치", 0, 267, 600, 55, 39);
+            Label(setupPanel, "드럼 배치 · NEON LIVE", 0, 267, 600, 55, 35);
             setupStatus = Label(setupPanel, "", 0, 216, 620, 48, 27);
             MakeButton(setupPanel, "전체 키트", -153, 159, 276, () => SelectSetupTarget(-1));
             MakeButton(setupPanel, "개별 악기", 153, 159, 276, () => SelectSetupTarget(selectedPad));
@@ -74,7 +74,7 @@ namespace Rimshot
             MakeButton(setupPanel, "다음 악기", 0, 103, 179, () => CycleSetupPad(1), 48);
             MakeButton(setupPanel, "선택 복원", 212, 103, 179, ResetSetupTarget, 48);
 
-            Label(setupPanel, "그립으로 잡아 이동  ·  엄지스틱으로 각도 조절", 0, 56, 635, 35, 24);
+            Label(setupPanel, "그립: 이동 · 엄지스틱: 각도 · 저장 후 연주에 적용", 0, 56, 635, 35, 24);
             if (kit.CurrentPreset == DrumKitHeight.Preset.Custom) customDraft = kit.CaptureLayout();
             for (var i = 0; i < 4; i++)
             {

@@ -42,17 +42,9 @@ namespace Rimshot
 
         private void CreateSongSelection()
         {
-            catalog = (songs ?? System.Array.Empty<SongData>())
-                .Where(s => s != null && s.Clip != null && s.Duration > 0).Distinct().ToArray();
-#if UNITY_EDITOR
-            var combatTest = UnityEditor.AssetDatabase.LoadAssetAtPath<SongData>(
-                "Assets/_RIMSHOT/Audio/Music/Combat Playtest.asset");
-            if (combatTest != null && combatTest.Clip != null && !catalog.Contains(combatTest))
-                catalog = catalog.Append(combatTest).ToArray();
-#endif
-            foreach (var rhythmSong in Resources.LoadAll<SongData>("Music").OrderBy(s => s.Title))
-                if (rhythmSong != null && rhythmSong.Clip != null && rhythmSong.Duration > 0 && !catalog.Contains(rhythmSong))
-                    catalog = catalog.Append(rhythmSong).ToArray();
+            var finalSong = FinalSong;
+            catalog = finalSong != null && finalSong.Clip != null && finalSong.Duration > 0
+                ? new[] { finalSong } : System.Array.Empty<SongData>();
             var previousIndex = System.Array.FindIndex(catalog, song => song.RecordId == lastPlayedRecordId);
             var representative = System.Array.FindIndex(catalog, s => s.RecordId == "rimshot-track01-chart-b-showcase-v5");
             songIndex = previousIndex >= 0 ? previousIndex : representative >= 0 ? representative : Mathf.Max(0, System.Array.FindIndex(catalog, s => s.RhythmOnly));
@@ -61,7 +53,7 @@ namespace Rimshot
             selectionTitle = Label(selectionPanel, "", 0, 122, 555, 78, 34);
             selectionDetails = Label(selectionPanel, "", 0, 51, 750, 50, 28);
             selectionRecord = Label(selectionPanel, "", 0, -18, 740, 74, 27);
-            if (catalog.Length > 1)
+            if (catalog.Length > 0)
             {
                 MakeButton(selectionPanel, "<", -340, 122, 74, () => ChangeSong(-1));
                 MakeButton(selectionPanel, ">", 340, 122, 74, () => ChangeSong(1));
@@ -89,12 +81,12 @@ namespace Rimshot
                 selectionTitle.text = "등록된 곡이 없습니다";
                 return;
             }
-            if(venueCaption!=null)venueCaption.text="공연장 · " + VenueName + "  ◀ 전환 ▶";
+            if(venueCaption!=null)venueCaption.text="공연장 선택 · " + VenueName + "  (1 / 1)";
             var song = catalog[songIndex];
             var seconds = Mathf.RoundToInt((float)song.Duration);
             var record = SongRecords.Read(song);
             selectionTitle.text = song.Title;
-            selectionDetails.text = $"{(song.RhythmOnly ? "연주 모드" : "기존 스테이지")}    ·    {song.Bpm:0.#} BPM    ·    {seconds / 60}:{seconds % 60:00}    ·    {song.Difficulty}";
+            selectionDetails.text = $"최종곡 · {(song.RhythmOnly ? "연주 모드" : "기존 스테이지")}    ·    {song.Bpm:0.#} BPM    ·    {seconds / 60}:{seconds % 60:00}    ·    {song.Difficulty}";
             selectionRecord.text = record.Played
                 ? $"최고 점수  {record.Score:N0}     최고 랭크  {record.Rank}"
                 : "처음 플레이하는 곡";

@@ -41,8 +41,8 @@ namespace Rimshot
             {
                 techniqueGuide=NewPanel("Technique Guide",850,590,new Vector3(0,1.55f,2f),5);
                 Label(techniqueGuide,"타일 연주 안내",0,246,760,52,38);
-                var titles=new[]{"모든 타일은 일반 타격","악기 색과 레인을 확인","판정선에서 타격","연속 성공하면 콤보","자유 타격도 가능"};
-                var bodies=new[]{"강타·약타·양손 준비 같은 별도 조건은 없습니다.","타일에 해당하는 실제 드럼을 편하게 칩니다.","3D 타일이 앞쪽 판정 지점에 도착할 때 칩니다.","PERFECT/GOOD은 콤보 증가, MISS는 초기화됩니다.","추가 타격으로 소리는 나지만 지정 노트만 채점합니다."};
+                var titles=new[]{"모든 타일은 일반 타격","악기 색과 레인을 확인","판정선에서 타격","일반 모드의 콤보","자동 시연은 별도 모드"};
+                var bodies=new[]{"강타·약타·양손 준비 같은 별도 조건은 없습니다.","타일에 해당하는 실제 드럼을 편하게 칩니다.","3D 타일이 앞쪽 판정 지점에 도착할 때 칩니다.","PERFECT/GOOD은 콤보 증가, MISS는 초기화됩니다.","자동 판정 · 3 MISS · 최고 기록 미저장. 설정에서 끌 수 있습니다."};
                 for(int i=0;i<5;i++)
                 {
                     var title=Label(techniqueGuide,titles[i],0,172-i*70,780,34,25);title.fontStyle=FontStyle.Bold;

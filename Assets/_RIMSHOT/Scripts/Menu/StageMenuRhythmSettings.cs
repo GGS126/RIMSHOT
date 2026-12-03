@@ -29,7 +29,7 @@ namespace Rimshot
             rhythmSettingsPanel = NewPanel("Rhythm Settings", 810, 500, new Vector3(0, 1.55f, 2.1f), 4);
             Label(rhythmSettingsPanel, "리듬 설정", 0, 202, 740, 52, 40);
             var options = new[] { PlayerSettings.Option.NoteSpeed, PlayerSettings.Option.VisualTiming, PlayerSettings.Option.Timing };
-            var labels = new[] { "타일 속도", "표시 타이밍", "입력 판정 보정" };
+            var labels = new[] { "3D 타일 속도", "표시 타이밍", "입력 판정 보정" };
             for (int i = 0; i < options.Length; i++)
             {
                 var option = options[i]; float y = 125 - i * 60;

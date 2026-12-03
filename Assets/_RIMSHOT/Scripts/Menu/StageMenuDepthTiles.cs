@@ -74,6 +74,7 @@ namespace Rimshot
             foreach(var image in depthFlatImages)image.enabled=false;
             foreach(var label in fallingNoteLabels)label.enabled=false;
             if(!visible)return;
+            fallingBattle.enabled = music.IsStarting || PlayerSettings.Get(PlayerSettings.Option.HudCombo) >= .5f;
             int combo=score.Combo;
             if(depthLastCombo!=combo){depthComboText=$"{combo:N0} COMBO";depthLastCombo=combo;}
             SetText(fallingBattle,music.IsStarting?$"준비 {Mathf.Max(1,Mathf.CeilToInt((float)music.StartCountdown))}":depthComboText);
